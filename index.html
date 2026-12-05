@@ -811,7 +811,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
   </div></div>
   <div style="max-width:960px;margin:0 auto;padding:16px;">
     <div style="position:relative;margin-bottom:16px;">
-      <input type="text" id="practiceSearch" placeholder="&#x1F50D; Search topics &mdash; calculus, history, biology, rhetoric, government, psychology, statistics, chemistry&hellip;" oninput="practiceFilter()" style="font-size:1rem;padding:14px 18px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);width:100%;"/>
+      <input type="text" id="practiceSearch" placeholder="&#x1F50D; Search anything — DBQ, mitosis, Reaganomics, series convergence, Plessy, acid-base, Mongols, rhetoric&hellip;" oninput="practiceFilter()" style="font-size:1rem;padding:14px 18px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);width:100%;"/>
     </div>
     <div id="practiceFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
       <button class="pf-btn active" onclick="practiceSetFilter('all',this)">All</button>
@@ -4177,6 +4177,26 @@ function practiceFilter() {
  var container = document.getElementById('practiceResults');
  if(!container) return;
 
+ // Build aliases: common terms → subject keys or dept names
+ var _aliases = {
+  'apush':'ap-us-hist','us history':'ap-us-hist','us hist':'ap-us-hist','american history':'ap-us-hist',
+  'ap world':'ap-world','world history':'ap-world','whap':'ap-world',
+  'ap gov':'ap-gov','government':'ap-gov','gov':'ap-gov','civics':'ap-gov','politics':'ap-gov',
+  'ap psych':'ap-psych','psychology':'ap-psych','psych':'ap-psych',
+  'ap bio':'ap-bio','biology':'ap-bio','bio':'ap-bio',
+  'ap chem':'ap-chem','chemistry':'ap-chem','chem':'ap-chem',
+  'ap lang':'ap-lang','english language':'ap-lang','lang':'ap-lang','rhetoric':'ap-lang',
+  'ap lit':'ap-lit','english literature':'ap-lit','lit':'ap-lit',
+  'ap stats':'ap-stats','statistics':'ap-stats','stats':'ap-stats',
+  'ap calc':'ap-calc-bc','calculus':'ap-calc-bc','calc':'ap-calc-bc',
+  'ap calc ab':'ap-calc-ab','calc ab':'ap-calc-ab',
+  'ap calc bc':'ap-calc-bc','calc bc':'ap-calc-bc',
+  'ap hug':'ap-hug','human geo':'ap-hug','human geography':'ap-hug','hug':'ap-hug','geography':'ap-hug',
+  'ap physics 1':'ap-physics-1','physics 1':'ap-physics-1',
+  'ap physics c':'ap-physics-c','physics c':'ap-physics-c',
+  'hs physics':'hs-physics','high school physics':'hs-physics',
+ };
+
  var matched = practiceTopics.filter(function(t) {
   if(_practiceFilter !== 'all') {
    var meta = _subjectMeta[t.subject || ''];
@@ -4184,12 +4204,25 @@ function practiceFilter() {
    if(dept !== _practiceFilter) return false;
   }
   if(!_practiceQuery) return true;
-  var haystack = (t.name + ' ' + (t.tags||[]).join(' ')).toLowerCase();
-  return haystack.includes(_practiceQuery);
+  var q = _practiceQuery;
+
+  // Check if query is an alias for a subject — show all topics in that subject
+  var aliasTarget = _aliases[q];
+  if(aliasTarget) {
+   var subj = t.subject || (t.level==='ap'?'ap-physics-c':'hs-physics');
+   return subj === aliasTarget || subj.startsWith(aliasTarget.replace(/-bc$/,'').replace(/-ab$/,''));
+  }
+
+  // Build a comprehensive haystack including:
+  // name, tags, subject label, question text, answer text (stripped of HTML)
+  var subjectLabel = (_subjectMeta[t.subject||'']||{}).label || '';
+  var qText = (t.questions||[]).map(function(x){ return (x.q||'') + ' ' + ((x.a||'').replace(/<[^>]+>/g,' ')); }).join(' ');
+  var haystack = (t.name + ' ' + (t.tags||[]).join(' ') + ' ' + subjectLabel + ' ' + qText).toLowerCase();
+  return haystack.includes(q);
  });
 
  if(matched.length === 0) {
-  container.innerHTML = '<div class="practice-empty"><div class="practice-empty-icon">🔍</div><div style="font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:6px;">No topics match &ldquo;'+(_practiceQuery||_practiceFilter)+'&rdquo;</div><div style="font-size:.82rem;">Try searching by subject: calculus, history, biology, rhetoric, statistics, psychology&hellip;</div></div>';
+  container.innerHTML = '<div class="practice-empty"><div class="practice-empty-icon">🔍</div><div style="font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:6px;">No topics match &ldquo;'+(_practiceQuery||_practiceFilter)+'&rdquo;</div><div style="font-size:.82rem;">Try a subject name, keyword, or concept — e.g. &ldquo;DBQ&rdquo;, &ldquo;mitosis&rdquo;, &ldquo;Reaganomics&rdquo;, &ldquo;supply side&rdquo;, &ldquo;series convergence&rdquo;</div></div>';
   return;
  }
 
