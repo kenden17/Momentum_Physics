@@ -7,7 +7,7 @@ var extra = [
 // ============================================================
 // AP CALCULUS AB — 4 new dense topics
 // ============================================================
-{subject:'ap-calc-ab',id:'calc-ab-limits-advanced',level:'ap',icon:'📐',
+{subject:'ap-calc-ab',id:'calc-ab-limits-advanced',level:'ap',icon:'—',
  name:'AP Calc AB — Limits: Advanced Techniques',
  tags:['L\'Hopital','indeterminate','squeeze theorem','one-sided','continuity','IVT','algebraic manipulation','trig limit','infinity'],
  videos:[
@@ -28,7 +28,7 @@ var extra = [
   {q:'Evaluate lim(x→0⁺) ln(x).',a:'As x→0 from the right, ln(x)→<strong>−∞</strong>. Vertical asymptote at x=0.'},
   {q:'lim(x→1) (x³−1)/(x−1) — evaluate without L\'Hôpital.',a:'Factor: (x−1)(x²+x+1)/(x−1) = x²+x+1. At x=1: 1+1+1 = <strong>3</strong>.'},
  ]
-},{subject:'ap-calc-ab',id:'calc-ab-derivative-applications',level:'ap',icon:'📉',
+},{subject:'ap-calc-ab',id:'calc-ab-derivative-applications',level:'ap',icon:'—',
  name:'AP Calc AB — Derivative Applications: Rates & Motion',
  tags:['average rate of change','instantaneous rate','increasing decreasing','particle motion','position velocity acceleration','speed','MVT'],
  videos:[
@@ -70,7 +70,7 @@ var extra = [
   {q:'∫ sin(x)cos(x) dx. (Use substitution or identity.)',a:'Let u=sin x, du=cos x dx: ∫u du=u²/2+C = <strong>sin²(x)/2+C</strong>. (Equivalently −cos²(x)/2+C or −(1/4)cos(2x)+C.)'},
   {q:'∫₀³ |x−2| dx',a:'Split at x=2: ∫₀²(2−x)dx+∫₂³(x−2)dx=[2x−x²/2]₀²+[x²/2−2x]₂³=(4−2)+(4.5−6−2+4)=2+0.5=<strong>2.5</strong>'},
  ]
-},{subject:'ap-calc-ab',id:'calc-ab-frq-practice',level:'ap',icon:'📝',
+},{subject:'ap-calc-ab',id:'calc-ab-frq-practice',level:'ap',icon:'—',
  name:'AP Calc AB — FRQ Practice & Exam Strategy',
  tags:['FRQ','justify','show work','scoring','tabular data','graph reading','calculator','Part A','Part B','exam tips'],
  videos:[
@@ -159,7 +159,7 @@ var extra = [
   {q:'Total distance traveled by x=cos t, y=sin t from t=0 to t=2π.',a:'Speed=√(sin²t+cos²t)=1. L=∫₀^(2π)1 dt=<strong>2π</strong> (circumference of unit circle).'},
   {q:'x=t²+2t, y=t²−2t. Where does the curve cross itself?',a:'At the same point for two different t values. Set x equal and y equal: t₁²+2t₁=t₂²+2t₂ and t₁²−2t₁=t₂²−2t₂. Subtract: 4t₁=4t₂ OR adding: 2t₁²=2t₂² → t₁=−t₂. With t₁=−t₂ in first eq: −t₂²+2(−t₂)=t₂²+2t₂ → −2t₂²−4t₂=0 → t₂=0 or t₂=−2. Cross at t=0 and t=−2: point <strong>(0,0)</strong>.'},
  ]
-},{subject:'ap-calc-bc',id:'calc-bc-differential-equations-full',level:'ap',icon:'📊',
+},{subject:'ap-calc-bc',id:'calc-bc-differential-equations-full',level:'ap',icon:'—',
  name:'AP Calc BC — Differential Equations (Full Coverage)',
  tags:['separable','Euler','slope field','logistic','exponential','linear DE','Newton cooling','population','initial value problem'],
  videos:[
@@ -185,7 +185,7 @@ var extra = [
 // ============================================================
 // AP STATISTICS — 5 new dense topics
 // ============================================================
-{subject:'ap-stats',id:'stats-probability-rules',level:'ap',icon:'🎲',
+{subject:'ap-stats',id:'stats-probability-rules',level:'ap',icon:'—',
  name:'AP Statistics — Probability Rules & Counting',
  tags:['addition rule','multiplication rule','conditional','complement','Bayes','permutation','combination','sample space','tree diagram','Venn'],
  videos:[
@@ -206,7 +206,7 @@ var extra = [
   {q:'4 cards drawn from a standard deck without replacement. P(all hearts)?',a:'P=(13/52)(12/51)(11/50)(10/49)=17160/6497400≈<strong>0.00264</strong>'},
   {q:'Using tree diagrams: 60% chance of rain. If rain: 20% late. If no rain: 5% late. P(late)?',a:'P(late)=P(late|rain)P(rain)+P(late|no rain)P(no rain)=0.20·0.60+0.05·0.40=0.12+0.02=<strong>0.14</strong>'},
  ]
-},{subject:'ap-stats',id:'stats-distributions-detail',level:'ap',icon:'📊',
+},{subject:'ap-stats',id:'stats-distributions-detail',level:'ap',icon:'—',
  name:'AP Statistics — Binomial, Geometric & Normal in Depth',
  tags:['binomial','geometric','normal','z-score','standardize','percentile','empirical rule','inverse normal','binomcdf','normalcdf'],
  videos:[
@@ -227,7 +227,7 @@ var extra = [
   {q:'Can the binomial distribution have a negative value? Why or why not?',a:'<strong>No</strong>. The binomial counts successes in n trials, which must be between 0 and n inclusive. It is a discrete distribution on {0,1,...,n}.'},
   {q:'X~Geometric(p=0.2). What is the probability that the first success occurs on an even-numbered trial?',a:'P(X=2)+P(X=4)+...=∑(0.8)^(2k−1)(0.2) for k=1,2,... = 0.8·0.2/(1−0.64)=0.16/0.36=<strong>4/9≈0.444</strong>'},
  ]
-},{subject:'ap-stats',id:'stats-inference-proportions',level:'ap',icon:'📈',
+},{subject:'ap-stats',id:'stats-inference-proportions',level:'ap',icon:'—',
  name:'AP Statistics — Inference for Proportions',
  tags:['z-test','one-proportion','two-proportion','confidence interval','margin of error','conditions','Random Normal Independent','p-hat','standard error'],
  videos:[
@@ -248,7 +248,7 @@ var extra = [
   {q:'What does "statistically significant at α=0.01" mean for a proportion test?',a:'The p-value is less than 0.01 — the data would be very unlikely (< 1% chance) if H₀ were true. We <strong>reject H₀ with strong evidence</strong>.'},
   {q:'CI for a proportion vs. CI for a mean — what distributional difference exists?',a:'Proportions use the <strong>z-distribution</strong> (normal approximation). Means use the <strong>t-distribution</strong> (unless σ known) because sample standard deviation adds extra uncertainty.'},
  ]
-},{subject:'ap-stats',id:'stats-inference-means',level:'ap',icon:'📐',
+},{subject:'ap-stats',id:'stats-inference-means',level:'ap',icon:'—',
  name:'AP Statistics — Inference for Means',
  tags:['t-test','one-sample t','two-sample t','paired t','t-distribution','degrees of freedom','t-interval','p-value','conditions'],
  videos:[
@@ -269,7 +269,7 @@ var extra = [
   {q:'A t-test yields t=3.1 with df=19. α=0.05, two-tailed. What is your conclusion?',a:'t*(df=19, two-tailed 0.05)=2.093. Since 3.1 > 2.093, <strong>reject H₀</strong>. Sufficient evidence to conclude the population mean differs from μ₀.'},
   {q:'What is a Type I error in the context of testing whether a new drug lowers blood pressure?',a:'Concluding the drug <strong>works when it actually doesn\'t</strong> — a false positive. The drug gets approved unnecessarily. P(Type I error) = α.'},
  ]
-},{subject:'ap-stats',id:'stats-regression-inference',level:'ap',icon:'📉',
+},{subject:'ap-stats',id:'stats-regression-inference',level:'ap',icon:'—',
  name:'AP Statistics — Inference for Regression',
  tags:['regression','t-test for slope','confidence interval for slope','SE of slope','null hypothesis for slope','residuals','conditions for inference'],
  videos:[
@@ -294,7 +294,7 @@ var extra = [
 // ============================================================
 // AP BIOLOGY — 5 new dense topics
 // ============================================================
-{subject:'ap-bio',id:'bio-meiosis-genetics',level:'ap',icon:'🧬',
+{subject:'ap-bio',id:'bio-meiosis-genetics',level:'ap',icon:'—',
  name:'AP Biology — Meiosis & Mendelian Genetics',
  tags:['meiosis','crossing over','independent assortment','Mendel','monohybrid','dihybrid','incomplete dominance','codominance','sex-linked','chi-square'],
  videos:[
@@ -315,7 +315,7 @@ var extra = [
   {q:'Explain why sex-linked traits appear more frequently in males.',a:'Males are <strong>hemizygous</strong> (XY) — they have only one X chromosome. A single recessive allele on X is expressed because there is no second X to mask it.'},
   {q:'A test cross crosses an unknown dominant phenotype with:',a:'A <strong>homozygous recessive (aa)</strong> individual. The offspring ratio reveals the genotype: all dominant → AA; 1:1 → Aa.'},
  ]
-},{subject:'ap-bio',id:'bio-evolution-evidence',level:'ap',icon:'🦕',
+},{subject:'ap-bio',id:'bio-evolution-evidence',level:'ap',icon:'—',
  name:'AP Biology — Evidence for Evolution',
  tags:['fossil record','comparative anatomy','homologous','analogous','vestigial','biogeography','molecular evidence','cytochrome c','DNA','phylogeny','cladogram'],
  videos:[
@@ -336,7 +336,7 @@ var extra = [
   {q:'Analogous vs. homologous: a dolphin\'s flipper and a shark\'s pectoral fin are:',a:'<strong>Analogous</strong> — both adapted for swimming but evolved independently. Dolphins are mammals (derived from land ancestors); sharks are fish. Similar function, different origin.'},
   {q:'How does the existence of endogenous retroviruses in both human and chimpanzee genomes at identical locations support common descent?',a:'These viral DNA insertions are essentially random. <strong>Finding them at identical genomic locations indicates both species inherited them from a common ancestor</strong> after the virus integrated.'},
  ]
-},{subject:'ap-bio',id:'bio-population-ecology',level:'ap',icon:'🌿',
+},{subject:'ap-bio',id:'bio-population-ecology',level:'ap',icon:'—',
  name:'AP Biology — Population Ecology & Community Ecology',
  tags:['population density','carrying capacity','logistic growth','exponential growth','density dependent','density independent','predation','competition','symbiosis','succession','trophic levels'],
  videos:[
@@ -357,7 +357,7 @@ var extra = [
   {q:'Metapopulation theory describes:',a:'A <strong>population of populations</strong> connected by immigration and emigration. Local extinction of a subpopulation can be rescued by colonization from another. Important for conservation biology.'},
   {q:'Explain why coral reefs are highly productive despite existing in nutrient-poor ("oceanic desert") water.',a:'Coral reefs depend heavily on <strong>mutualistic symbiosis with zooxanthellae</strong> (photosynthetic algae) living in coral tissue, plus tight nutrient cycling with minimal loss. High biodiversity and efficient recycling compensate for low external nutrients.'},
  ]
-},{subject:'ap-bio',id:'bio-human-impact',level:'ap',icon:'🌎',
+},{subject:'ap-bio',id:'bio-human-impact',level:'ap',icon:'—',
  name:'AP Biology — Human Impact & Conservation',
  tags:['biodiversity','habitat fragmentation','invasive species','extinction','conservation','ecosystem services','eutrophication','bioaccumulation','biomagnification','climate change','sustainability'],
  videos:[
@@ -378,7 +378,7 @@ var extra = [
   {q:'Explain the ecological principle: "you can\'t do just one thing."',a:'Ecosystems are <strong>highly interconnected</strong> — changing one component cascades through the system. Removing a predator, adding a toxin, or changing one species\' abundance triggers ripple effects throughout trophic levels.'},
   {q:'Three main strategies for biodiversity conservation:',a:'(1) <strong>Protected areas</strong> (national parks, reserves). (2) <strong>Ex situ conservation</strong> (zoos, seed banks). (3) <strong>Restoration ecology</strong> (re-establishing degraded ecosystems). All three are needed.'},
  ]
-},{subject:'ap-bio',id:'bio-plant-physiology',level:'ap',icon:'🌱',
+},{subject:'ap-bio',id:'bio-plant-physiology',level:'ap',icon:'—',
  name:'AP Biology — Plant Biology & Physiology',
  tags:['plant hormones','auxin','gibberellin','cytokinin','abscisic acid','ethylene','phototropism','gravitropism','transpiration','xylem','phloem','stomata','guard cells','alternation of generations'],
  videos:[
@@ -404,7 +404,7 @@ var extra = [
 // ============================================================
 // AP CHEMISTRY — 5 new dense topics
 // ============================================================
-{subject:'ap-chem',id:'chem-periodic-trends',level:'ap',icon:'⚛️',
+{subject:'ap-chem',id:'chem-periodic-trends',level:'ap',icon:'—',
  name:'AP Chemistry — Periodic Trends & Electron Configuration',
  tags:['atomic radius','ionization energy','electron affinity','electronegativity','shielding','effective nuclear charge','Zeff','Aufbau','Hund','Pauli','exceptions Cr Cu'],
  videos:[
@@ -425,7 +425,7 @@ var extra = [
   {q:'How many orbitals are in a d subshell? How many electrons can it hold?',a:'<strong>5 orbitals</strong>, each holding 2 electrons = <strong>10 electrons maximum</strong>. The five d orbitals have the same energy (degenerate) in a free atom.'},
   {q:'Second ionization energy is always greater than the first because:',a:'After the first electron is removed, the remaining electrons are <strong>held more tightly</strong> (same nuclear charge, fewer electrons, greater Zeff per electron). Large jumps occur when you remove a core electron.'},
  ]
-},{subject:'ap-chem',id:'chem-bonding-structure',level:'ap',icon:'🔗',
+},{subject:'ap-chem',id:'chem-bonding-structure',level:'ap',icon:'—',
  name:'AP Chemistry — Bonding, Structure & IMF',
  tags:['Lewis structure','formal charge','resonance','VSEPR','hybridization','sp sp2 sp3','sigma pi bonds','molecular polarity','London dispersion','dipole-dipole','hydrogen bonding','network solid'],
  videos:[
@@ -446,7 +446,7 @@ var extra = [
   {q:'Why can\'t we draw a Lewis structure for XeF₄ following the octet rule?',a:'Xe is in Period 3+ and can expand its octet using <strong>d orbitals</strong>. XeF₄ has 4 bonding pairs + 2 lone pairs on Xe = 6 electron pairs total → <strong>square planar</strong> molecular geometry.'},
   {q:'What is the shape and polarity of H₂O? Explain the bond angle.',a:'2 bonding pairs + 2 lone pairs → <strong>bent geometry</strong>, ~104.5°. The two lone pairs repel more strongly than bonding pairs, compressing the angle below tetrahedral (109.5°). Net dipole → <strong>polar molecule</strong>.'},
  ]
-},{subject:'ap-chem',id:'chem-reaction-types',level:'ap',icon:'⚗️',
+},{subject:'ap-chem',id:'chem-reaction-types',level:'ap',icon:'—',
  name:'AP Chemistry — Reaction Types & Prediction',
  tags:['synthesis','decomposition','single replacement','double replacement','combustion','acid-base','redox','precipitation','net ionic','activity series','solubility rules'],
  videos:[
@@ -467,7 +467,7 @@ var extra = [
   {q:'Solubility rule: all nitrate salts are:',a:'<strong>Soluble</strong>. No exceptions. This is one of the most useful solubility rules — if you have NO₃⁻, the salt dissolves.'},
   {q:'Lewis acid-base theory: in AlCl₃ + Cl⁻ → AlCl₄⁻, identify the Lewis acid and Lewis base.',a:'AlCl₃ <strong>accepts</strong> an electron pair from Cl⁻ → AlCl₃ is the <strong>Lewis acid</strong>. Cl⁻ <strong>donates</strong> the electron pair → Cl⁻ is the <strong>Lewis base</strong>.'},
  ]
-},{subject:'ap-chem',id:'chem-thermochem-entropy',level:'ap',icon:'🌡️',
+},{subject:'ap-chem',id:'chem-thermochem-entropy',level:'ap',icon:'—',
  name:'AP Chemistry — Thermochemistry & Entropy',
  tags:['calorimetry','specific heat','heat of fusion','heat of vaporization','bond enthalpy','Hess law','standard enthalpy','entropy','Gibbs free energy','spontaneity','temperature dependence'],
  videos:[
@@ -488,7 +488,7 @@ var extra = [
   {q:'A reaction has ΔH<0 and ΔS>0. What can you say about spontaneity?',a:'<strong>Always spontaneous at all temperatures</strong>. ΔG=ΔH−TΔS: both terms are negative (or become more negative as T increases) → ΔG<0 always.'},
   {q:'Specific heat of metals is lower than water. What does this mean practically?',a:'Metals <strong>heat up and cool down faster</strong> per joule added/removed. Water\'s high specific heat makes it an excellent thermal buffer in biological systems and climate regulation.'},
  ]
-},{subject:'ap-chem',id:'chem-equilibrium-full',level:'ap',icon:'⚖️',
+},{subject:'ap-chem',id:'chem-equilibrium-full',level:'ap',icon:'—',
  name:'AP Chemistry — Chemical Equilibrium & Le Chatelier',
  tags:['equilibrium expression','Kc','Kp','reaction quotient Q','ICE table','Le Chatelier','shifting equilibrium','temperature effect','pressure effect','catalyst','Haber process'],
  videos:[

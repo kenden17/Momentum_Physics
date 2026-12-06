@@ -1982,9 +1982,9 @@ function renderGuide(key) {
   const hdr = document.createElement('div');
   hdr.innerHTML = `<div class="guides-course-title">${g.title}</div>
     <div class="guides-course-meta">
-      <span>&#x1F4C5; ${g.exam}</span>
-      <span>&#x1F4CA; National pass rate: ${g.passRate}</span>
-      <span>&#x1F4D6; ${g.chapters.length} chapters</span>
+      <span>${g.exam}</span>
+      <span>Pass rate: ${g.passRate}</span>
+      <span>${g.chapters.length} chapters</span>
     </div>`;
   content.appendChild(hdr);
   content.appendChild(list);

@@ -6,7 +6,7 @@ var extra = [
 // ============================================================
 // AP U.S. HISTORY — 5 new dense topics
 // ============================================================
-{subject:'ap-us-hist',id:'apush-colonial-society',level:'ap',icon:'📜',
+{subject:'ap-us-hist',id:'apush-colonial-society',level:'ap',icon:'—',
  name:'APUSH — Colonial Society & Conflict',
  tags:['Puritan','Great Awakening','Enlightenment','colonial assemblies','King Philip\'s War','Pueblo Revolt','Stono Rebellion','Great Awakening','indentured servants','class tensions'],
  videos:[
@@ -27,7 +27,7 @@ var extra = [
   {q:'Mercantile restrictions (Navigation Acts) most affected which colonial region and why?',a:'<strong>New England and Middle Colonies</strong> — their commercial economies required trade with multiple partners. Southern tobacco planters were also affected but had a more direct relationship with the British market.'},
   {q:'Connect the Great Awakening to the American Revolution.',a:'Both promoted <strong>questioning of established authority</strong>. The Awakening taught ordinary people to judge for themselves (religious autonomy); this directly primed colonial political consciousness to challenge British authority.'},
  ]
-},{subject:'ap-us-hist',id:'apush-industrialization-labor',level:'ap',icon:'📜',
+},{subject:'ap-us-hist',id:'apush-industrialization-labor',level:'ap',icon:'—',
  name:'APUSH — Industrialization, Immigration & Labor (1865-1920)',
  tags:['industrialization','immigration','labor movement','unions','Knights of Labor','AFL','strikes','Pullman','Homestead','tenements','Social Darwinism','Carnegie','Rockefeller','muckrakers'],
  videos:[
@@ -48,7 +48,7 @@ var extra = [
   {q:'Upton Sinclair\'s "The Jungle" (1906) intended to expose worker exploitation but instead led to:',a:'The <strong>Pure Food and Drug Act and Meat Inspection Act (1906)</strong>. The public responded to the disgusting meat descriptions, not the plight of immigrant workers — Sinclair said he "aimed at the public\'s heart and hit it in the stomach."'},
   {q:'Connect the Gilded Age to the Progressive Era: what was the causal relationship?',a:'The <strong>Gilded Age\'s extreme inequality, corruption, and corporate abuses</strong> directly generated the Progressive Era\'s reform impulse. Muckrakers exposed problems the Gilded Age created; Progressives legislated solutions.'},
  ]
-},{subject:'ap-us-hist',id:'apush-foreign-policy',level:'ap',icon:'📜',
+},{subject:'ap-us-hist',id:'apush-foreign-policy',level:'ap',icon:'—',
  name:'APUSH — US Foreign Policy from Imperialism to Cold War',
  tags:['imperialism','Spanish-American War','Philippines','Open Door','Monroe Doctrine','Roosevelt Corollary','WWI neutrality','Wilson','League of Nations','Marshall Plan','containment','NATO','Korean War'],
  videos:[
@@ -69,7 +69,7 @@ var extra = [
   {q:'Détente (Nixon/Kissinger, 1969-1979) represented:',a:'A <strong>pragmatic relaxation of Cold War tensions</strong> — recognizing Communist China, negotiating SALT arms control agreements with USSR. Based on realpolitik rather than ideology.'},
   {q:'Connect US foreign policy from Monroe Doctrine to present: what is the continuous thread?',a:'<strong>Protecting US economic and strategic interests while using changing ideological justifications</strong> — manifest destiny, civilizing mission, containment, democracy promotion. The specific justification changes; the underlying interest in stability and open markets persists.'},
  ]
-},{subject:'ap-us-hist',id:'apush-women-movements',level:'ap',icon:'📜',
+},{subject:'ap-us-hist',id:'apush-women-movements',level:'ap',icon:'—',
  name:'APUSH — Women, Minorities & Social Movements',
  tags:['women\'s suffrage','19th amendment','Seneca Falls','NAACP','Marcus Garvey','Booker T Washington','DuBois','Niagara Movement','Civil Rights','Betty Friedan','NOW','ERA','AIM','Cesar Chavez'],
  videos:[
@@ -90,7 +90,7 @@ var extra = [
   {q:'Three waves of feminism: briefly characterize each.',a:'<strong>1st wave</strong> (1848-1920): suffrage focus. <strong>2nd wave</strong> (1960s-1980s): equality in workplace, reproductive rights, ERA. <strong>3rd wave</strong> (1990s-present): intersectionality, diverse identities, anti-essentialism.'},
   {q:'The Great Migration (1910-1970): cause, scale, and consequences.',a:'6 million Black Americans moved from the Jim Crow South to Northern and Western cities. Caused by <strong>economic opportunity + escape from racial terror</strong>. Consequences: urbanization of Black America, Harlem Renaissance, political power in Northern cities, Northern racial tensions and housing segregation.'},
  ]
-},{subject:'ap-us-hist',id:'apush-writing-skills-2',level:'ap',icon:'📝',
+},{subject:'ap-us-hist',id:'apush-writing-skills-2',level:'ap',icon:'—',
  name:'APUSH — Advanced Writing: Complexity & Argument',
  tags:['complexity','argument','evidence','continuity change','comparison','causation','periodization','LEQ','DBQ','outside evidence','thesis sophistication'],
  videos:[
@@ -115,7 +115,7 @@ var extra = [
 // ============================================================
 // AP WORLD HISTORY — 4 new dense topics
 // ============================================================
-{subject:'ap-world',id:'world-causation-change',level:'ap',icon:'🌍',
+{subject:'ap-world',id:'world-causation-change',level:'ap',icon:'—',
  name:'AP World — Causation, Change & Historical Thinking',
  tags:['causation','continuity','change','contextualization','periodization','comparison','CCOT','historical thinking','evidence','argument'],
  videos:[
@@ -135,7 +135,7 @@ var extra = [
   {q:'Three types of primary sources and their limitations for AP World:',a:'(1) <strong>Official records</strong>: reflect elite/state perspective. (2) <strong>Travelers\' accounts</strong>: outsider perspective, potential bias. (3) <strong>Religious texts</strong>: prescriptive (what should be), not necessarily descriptive (what was). Must source critically.'},
   {q:'AP World FRQ SAQ asks you to describe, explain, or evaluate. What is the difference?',a:'<strong>Describe</strong>: state what happened (no analysis needed). <strong>Explain</strong>: state AND provide historical reasoning (cause or significance). <strong>Evaluate</strong>: assess the degree or importance, make a judgment with evidence.'},
  ]
-},{subject:'ap-world',id:'world-trade-networks',level:'ap',icon:'🚢',
+},{subject:'ap-world',id:'world-trade-networks',level:'ap',icon:'—',
  name:'AP World — Global Trade Networks & Economic Systems',
  tags:['Atlantic trade','Indian Ocean','Silk Road','Trans-Saharan','commodity','capitalism','mercantilism','plantation economy','tribute','labor systems','Bretton Woods','WTO'],
  videos:[
@@ -156,7 +156,7 @@ var extra = [
   {q:'The WTO (1995) and free trade ideology argue:',a:'Removing trade barriers allows each country to specialize in comparative advantages, <strong>increasing global efficiency and wealth</strong>. Critics argue it benefits wealthy countries more and undermines labor/environmental standards in developing nations.'},
   {q:'Connect the Atlantic slave trade to modern global racial inequality.',a:'The slave trade was <strong>the economic foundation of Western industrialization</strong>. It simultaneously created the racial ideology (Black inferiority) to justify it and the economic deprivation of Africa. These dual legacies — white wealth and Black impoverishment — structure modern global inequality.'},
  ]
-},{subject:'ap-world',id:'world-state-formation',level:'ap',icon:'🏰',
+},{subject:'ap-world',id:'world-state-formation',level:'ap',icon:'—',
  name:'AP World — State Formation, Empires & Governance',
  tags:['empire','bureaucracy','legitimacy','Mandate of Heaven','divine kingship','Confucianism','feudalism','absolutism','democracy','nationalism','decolonization','sovereignty'],
  videos:[
@@ -181,7 +181,7 @@ var extra = [
 // ============================================================
 // AP GOVERNMENT & POLITICS — 3 new dense topics
 // ============================================================
-{subject:'ap-gov',id:'gov-political-ideology',level:'ap',icon:'🏛️',
+{subject:'ap-gov',id:'gov-political-ideology',level:'ap',icon:'—',
  name:'AP Gov — Political Ideology & Public Opinion',
  tags:['liberal','conservative','libertarian','authoritarian','ideology','public opinion','political socialization','generational effects','education','religion','gender gap','polling'],
  videos:[
@@ -202,7 +202,7 @@ var extra = [
   {q:'Realignment vs. dealignment:',a:'<strong>Realignment</strong>: a major group switches party allegiances durably (New Deal coalition; Southern realignment). <strong>Dealignment</strong>: voters\' overall partisan attachment weakens — more independents, more split-ticket voting. Scholars debate whether we\'re in a realignment or dealignment era.'},
   {q:'Why do politicians pay more attention to concentrated, organized interests than to diffuse public opinion?',a:'<strong>Collective action problem</strong>: organized groups overcome free-rider problems, mobilize resources, and engage persistently. Diffuse publics rarely organize around any single issue. A concentrated interest (oil industry) will always outlobby the general public (consumers).'},
  ]
-},{subject:'ap-gov',id:'gov-legislative-process',level:'ap',icon:'🏛️',
+},{subject:'ap-gov',id:'gov-legislative-process',level:'ap',icon:'—',
  name:'AP Gov — The Legislative Process in Detail',
  tags:['bill','committee','markup','floor vote','conference','cloture','filibuster','veto','override','appropriations','authorization','reconciliation','earmark'],
  videos:[
@@ -223,7 +223,7 @@ var extra = [
   {q:'Why can the Senate block legislation more effectively than the House?',a:'The Senate\'s <strong>filibuster and unanimous consent requirements</strong> give individual senators enormous leverage. The House operates by simple majority; the Senate requires 60 votes for most significant legislation.'},
   {q:'The "nuclear option" in Senate procedure refers to:',a:'Changing Senate rules by a <strong>simple majority vote</strong> (51 votes) rather than the traditional 2/3 required for rule changes. Used in 2013 (judicial nominees below SCOTUS) and 2017 (SCOTUS nominees) to end filibusters on nominations.'},
  ]
-},{subject:'ap-gov',id:'gov-executive-power',level:'ap',icon:'🏛️',
+},{subject:'ap-gov',id:'gov-executive-power',level:'ap',icon:'—',
  name:'AP Gov — Presidential Power & the Executive Branch',
  tags:['executive orders','signing statements','executive privilege','impoundment','veto','clemency','commander in chief','national security','cabinet','EOP','NSC','OMB'],
  videos:[
@@ -249,7 +249,7 @@ var extra = [
 // ============================================================
 // AP PSYCHOLOGY — 3 new dense topics
 // ============================================================
-{subject:'ap-psych',id:'psych-abnormal-diagnoses',level:'ap',icon:'🧠',
+{subject:'ap-psych',id:'psych-abnormal-diagnoses',level:'ap',icon:'—',
  name:'AP Psychology — Abnormal Psychology & DSM Diagnoses',
  tags:['anxiety disorders','OCD','PTSD','schizophrenia','depression','bipolar','personality disorders','somatic','dissociative','DSM-5','culture','stigma','diagnostic criteria'],
  videos:[
@@ -269,7 +269,7 @@ var extra = [
   {q:'The diathesis-stress model of mental disorder proposes:',a:'Mental disorders arise from the <strong>interaction of a vulnerability (diathesis)</strong> — genetic, biological, or psychological — <strong>with environmental stressors</strong>. Neither alone is sufficient; both are necessary.'},
   {q:'Three types of hallucinations by modality:',a:'<strong>Auditory</strong> (most common in schizophrenia — hearing voices). <strong>Visual</strong> (more common in substance-induced or neurological conditions). <strong>Tactile</strong> (feeling things on/under the skin — common in cocaine withdrawal).'},
  ]
-},{subject:'ap-psych',id:'psych-cognition-memory',level:'ap',icon:'💭',
+},{subject:'ap-psych',id:'psych-cognition-memory',level:'ap',icon:'—',
  name:'AP Psychology — Memory, Forgetting & Cognition',
  tags:['encoding','storage','retrieval','short-term','long-term','working memory','episodic','semantic','procedural','priming','interference','flashbulb','reconsolidation','schema'],
  videos:[
@@ -290,7 +290,7 @@ var extra = [
   {q:'Serial position effect: free recall of a list shows:',a:'<strong>Primacy effect</strong>: first items recalled well (transferred to long-term memory). <strong>Recency effect</strong>: last items recalled well (still in working memory). Middle items are recalled worst.'},
   {q:'Schema theory explains why we distort memories because:',a:'Schemas are <strong>mental frameworks for understanding the world</strong>. We encode new information by fitting it to existing schemas. When information doesn\'t fit, we unconsciously alter it to match our schema — causing systematic distortion.'},
  ]
-},{subject:'ap-psych',id:'psych-biopsych-detail',level:'ap',icon:'🧠',
+},{subject:'ap-psych',id:'psych-biopsych-detail',level:'ap',icon:'—',
  name:'AP Psychology — Neuroscience & Biological Bases',
  tags:['action potential','synapse','neurotransmitters','agonist','antagonist','endocrine system','hormones','brain structures','cerebral cortex','limbic','brainstem','lobes','plasticity','neurogenesis'],
  videos:[
@@ -316,7 +316,7 @@ var extra = [
 // ============================================================
 // AP ENGLISH LANGUAGE — 3 new dense topics
 // ============================================================
-{subject:'ap-lang',id:'lang-close-reading',level:'ap',icon:'📚',
+{subject:'ap-lang',id:'lang-close-reading',level:'ap',icon:'—',
  name:'AP Lang — Close Reading & Passage Analysis',
  tags:['close reading','passage analysis','syntax','diction','tone','structure','transitions','paragraph organization','point of view','rhetorical situation','purpose'],
  videos:[
@@ -336,7 +336,7 @@ var extra = [
   {q:'What is the difference between analyzing diction and simply identifying vocabulary?',a:'Identifying: "The author uses the word \'decimated.\'" Analyzing: "The author\'s choice of \'decimated\' — with its Latin military connotation — frames the economic disaster as <strong>violent and systematic rather than accidental</strong>, indicting those responsible."'},
   {q:'To analyze an author\'s tone precisely, distinguish between:',a:'The author\'s <strong>attitude toward the subject</strong> (tone) and attitude toward the audience (relationship). Both are worth analyzing. A tone can be simultaneously sardonic toward the subject and empathetic toward the audience.'},
  ]
-},{subject:'ap-lang',id:'lang-argument-essay-craft',level:'ap',icon:'✍️',
+},{subject:'ap-lang',id:'lang-argument-essay-craft',level:'ap',icon:'—',
  name:'AP Lang — Crafting the Argument Essay',
  tags:['argument essay','thesis','body paragraph','evidence types','anecdote','statistics','authority','counterargument','refutation','conclusion','sophistication','voice'],
  videos:[
@@ -361,7 +361,7 @@ var extra = [
 // ============================================================
 // AP HUMAN GEOGRAPHY — 3 new dense topics
 // ============================================================
-{subject:'ap-hug',id:'hug-migration-patterns',level:'ap',icon:'✈️',
+{subject:'ap-hug',id:'hug-migration-patterns',level:'ap',icon:'—',
  name:'AP Human Geo — Migration: Patterns, Types & Consequences',
  tags:['voluntary migration','forced migration','refugee','IDP','chain migration','step migration','guest workers','brain drain','remittances','assimilation','acculturation','Ravenstein\'s Laws'],
  videos:[
@@ -381,7 +381,7 @@ var extra = [
   {q:'Environmental refugees (climate migrants) present a legal challenge because:',a:'The 1951 Refugee Convention does not include <strong>environmental causes</strong> as grounds for refugee status. People fleeing rising seas (Pacific islands), desertification, or drought have no international legal protection as refugees.'},
   {q:'Net migration rate = ? Interpret a rate of −5 for a country.',a:'Net migration rate = (immigrants − emigrants)/population × 1000. A rate of <strong>−5 means 5 more people per 1,000 are leaving than arriving</strong>. This reduces population growth and may indicate economic hardship or political instability.'},
  ]
-},{subject:'ap-hug',id:'hug-urban-models-detailed',level:'ap',icon:'🏙️',
+},{subject:'ap-hug',id:'hug-urban-models-detailed',level:'ap',icon:'—',
  name:'AP Human Geo — Urban Models & Land Use (Detailed)',
  tags:['bid-rent theory','Burgess','Hoyt','multiple nuclei','Latin American','Southeast Asian','galactic city','bid rent','zoning','land use','urban sprawl','new urbanism','TOD'],
  videos:[
@@ -401,7 +401,7 @@ var extra = [
   {q:'Three measures of urban density:',a:'(1) <strong>Gross density</strong>: total population/total land. (2) <strong>Net density</strong>: population/residential land only. (3) <strong>Floor-area ratio</strong>: building square footage/land area. Each measures a different aspect of urban intensity.'},
   {q:'The Great Inversion (Ehrenhalt) describes:',a:'The reversal of the postwar pattern: <strong>higher-income residents are returning to city centers while lower-income residents are displaced to suburbs</strong>. Gentrification is driving this inversion in many American and European cities.'},
  ]
-},{subject:'ap-hug',id:'hug-geographic-tools',level:'ap',icon:'🗺️',
+},{subject:'ap-hug',id:'hug-geographic-tools',level:'ap',icon:'—',
  name:'AP Human Geo — Geographic Tools & Spatial Thinking',
  tags:['GIS','remote sensing','GPS','choropleth','dot map','isoline','cartogram','mental map','scale','projection','Mercator','equal area','spatial interaction','distance decay'],
  videos:[
