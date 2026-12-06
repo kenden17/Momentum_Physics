@@ -378,7 +378,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
 .practice-topic-card:hover{border-color:var(--accent);}
 .practice-topic-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;transition:background var(--trans);}
 .practice-topic-header:hover{background:var(--surface2);}
-.practice-topic-icon{font-size:1rem;flex-shrink:0;width:28px;height:28px;border-radius:6px;background:var(--surface2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);}
+.practice-topic-icon{display:none;}
 .practice-topic-info{flex:1;min-width:0;}
 .practice-topic-name{font-size:.95rem;font-weight:700;color:var(--text);}
 .practice-topic-meta{font-size:.72rem;color:var(--muted);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;}
@@ -4280,7 +4280,6 @@ function buildTopicCard(t, meta) {
 
  return '<div class="practice-topic-card" id="tc_'+t.id+'" style="--topic-accent:'+meta.color+';">'
   +'<div class="practice-topic-header" onclick="toggleTopicCard(\''+t.id+'\')" style="border-left:3px solid '+meta.color+';">'
-  +'<span class="practice-topic-icon" style="color:'+meta.color+';border-color:'+meta.color+'22;background:'+meta.color+'12;">'+t.icon+'</span>'
   +'<div class="practice-topic-info">'
   +'<div class="practice-topic-name">'+t.name+'</div>'
   +'<div class="practice-topic-meta">'+badge+'<span>'+(t.questions||[]).length+' problems</span><span>'+(t.videos||[]).length+' videos</span></div>'
