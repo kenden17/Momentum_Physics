@@ -138,7 +138,7 @@ var extra = [
   {q:'The series ∑(−1)ⁿ/(n²+1) converges. The partial sum through n=3 is used. Bound the error.',a:'Error ≤ first neglected term = 1/(4²+1) = 1/17 ≈ <strong>0.0588</strong>'},
   {q:'Differentiate the series for arctan(x) term-by-term to verify the formula for 1/(1+x²).',a:'d/dx[x−x³/3+x⁵/5−···]=1−x²+x⁴−···=∑(−1)ⁿx^(2n)=<strong>1/(1+x²)</strong> for |x|<1. ✓'},
  ]
-},{subject:'ap-calc-bc',id:'calc-bc-parametric-detailed',level:'ap',icon:'↗️',
+},{subject:'ap-calc-bc',id:'calc-bc-parametric-detailed',level:'ap',icon:'—',
  name:'AP Calc BC — Parametric Equations (Complete)',
  tags:['parametric','dy/dx','d2y/dx2','arc length','speed','acceleration vector','horizontal tangent','vertical tangent','eliminate parameter'],
  videos:[
