@@ -1,0 +1,520 @@
+// content2.js — additional practice questions for all non-physics subjects
+// Appended to practiceTopics array via push after the array is defined.
+
+(function(){
+var extra = [
+
+// ============================================================
+// AP CALCULUS AB — 4 new dense topics
+// ============================================================
+{subject:'ap-calc-ab',id:'calc-ab-limits-advanced',level:'ap',icon:'📐',
+ name:'AP Calc AB — Limits: Advanced Techniques',
+ tags:['L\'Hopital','indeterminate','squeeze theorem','one-sided','continuity','IVT','algebraic manipulation','trig limit','infinity'],
+ videos:[
+  {label:'AP Calculus AB: Limits (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-limits-new'},
+  {label:'L\'Hôpital\'s Rule (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-diff-contextual-applications-new/ab-4-7/v/l-hopital-s-rule-introduction'},
+ ],
+ questions:[
+  {q:'Evaluate lim(x→0) sin(5x)/x.',a:'Write as 5·sin(5x)/(5x). As x→0, sin(5x)/(5x)→1. <strong>Limit = 5</strong>.'},
+  {q:'Evaluate lim(x→∞) (2x³−x)/(3x³+5x²).',a:'Divide numerator and denominator by x³: (2−1/x²)/(3+5/x) → <strong>2/3</strong>.'},
+  {q:'Apply L\'Hôpital\'s Rule to lim(x→0) (eˣ−1)/x.',a:'0/0 form. Differentiate top and bottom: eˣ/1 → <strong>1</strong>.'},
+  {q:'Evaluate lim(x→0) (1−cos x)/x².',a:'L\'Hôpital twice: sin x/(2x) → cos x/2 → <strong>1/2</strong>.'},
+  {q:'For f(x) = {x²+1 if x<2; ax−1 if x≥2}, find a so that f is continuous at x=2.',a:'Left limit: 4+1=5. Right limit: 2a−1. Set equal: 2a−1=5 → <strong>a=3</strong>.'},
+  {q:'Does lim(x→0) x·sin(1/x) exist? Find it.',a:'|sin(1/x)|≤1 so |x·sin(1/x)|≤|x|→0. Squeeze theorem: <strong>limit=0</strong>.'},
+  {q:'Evaluate lim(x→4) (x−4)/(√x−2).',a:'Multiply by (√x+2)/(√x+2): (x−4)(√x+2)/(x−4) = √x+2 → <strong>4</strong>.'},
+  {q:'f(x) has f(1)=−3 and f(5)=7. What does IVT guarantee?',a:'f is continuous (assumed). IVT guarantees there exists c∈(1,5) where <strong>f(c)=0</strong> (and in fact any value between −3 and 7).'},
+  {q:'Evaluate lim(x→−∞) (x+√(x²+3x)).',a:'Multiply by conjugate: 3x/(x−√(x²+3x)). As x→−∞, factor −|x|: 3x/(x+|x|·√(1+3/x)). Since x<0, |x|=−x, denom→2x. Result: 3x/2x = <strong>3/2</strong>.'},
+  {q:'State the difference between lim(x→c) f(x)=L and f(c)=L.',a:'The limit describes what f(x) <strong>approaches</strong> as x nears c — f(c) may not equal L or even exist. f(c)=L is the actual value. Continuity requires both to exist and be equal.'},
+  {q:'Evaluate lim(x→0⁺) ln(x).',a:'As x→0 from the right, ln(x)→<strong>−∞</strong>. Vertical asymptote at x=0.'},
+  {q:'lim(x→1) (x³−1)/(x−1) — evaluate without L\'Hôpital.',a:'Factor: (x−1)(x²+x+1)/(x−1) = x²+x+1. At x=1: 1+1+1 = <strong>3</strong>.'},
+ ]
+},{subject:'ap-calc-ab',id:'calc-ab-derivative-applications',level:'ap',icon:'📉',
+ name:'AP Calc AB — Derivative Applications: Rates & Motion',
+ tags:['average rate of change','instantaneous rate','increasing decreasing','particle motion','position velocity acceleration','speed','MVT'],
+ videos:[
+  {label:'AP Calc AB: Derivative Applications',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-diff-contextual-applications-new'},
+  {label:'AP Calc: Motion Problems',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-applications-of-integration-new/ab-7-2/v/total-distance-with-integration'},
+ ],
+ questions:[
+  {q:'s(t)=t³−12t²+36t. Find v(t) and a(t).',a:'v(t)=3t²−24t+36. a(t)=6t−24.'},
+  {q:'Using s(t) above, when is the particle moving right?',a:'v(t)=3(t²−8t+12)=3(t−2)(t−6)>0. Moving right on <strong>(0,2)∪(6,∞)</strong>.'},
+  {q:'Using s(t) above, when is the particle speeding up?',a:'Speeding up when v and a have the same sign. v>0,a>0 on (4,6)? Check: v at t=5: 3(25)−120+36=−9<0. v<0,a>0 on (2,4). v<0 and a<0: none in (0,6). Actually speeding up: <strong>(2,4)</strong> (both negative) and <strong>(6,∞)</strong> (both positive after t=6).'},
+  {q:'Average rate of change of f(x)=x²−3x on [1,4].',a:'(f(4)−f(1))/(4−1) = (16−12−(1−3))/3 = (4+2)/3 = <strong>2</strong>.'},
+  {q:'MVT guarantees a c in (1,4) where f\'(c)=2 (from above). Find it.',a:'f\'(x)=2x−3=2 → x=5/2. c=<strong>5/2</strong>, which is in (1,4). ✓'},
+  {q:'A rock is thrown upward with h(t)=−16t²+64t+5. When does it reach maximum height?',a:'h\'(t)=−32t+64=0 → t=<strong>2 s</strong>. Max height=−64+128+5=69 ft.'},
+  {q:'s(t)=4t³−t⁴. Find when the particle has maximum velocity.',a:'v(t)=12t²−4t³. a(t)=24t−12t²=12t(2−t)=0 → t=0 or t=2. a changes +→− at t=2. <strong>Max velocity at t=2</strong>: v(2)=48−32=16.'},
+  {q:'f(x)=x⁴−8x² on [−3,3]. Find all absolute extrema.',a:'f\'=4x³−16x=4x(x²−4)=0 → x=0,±2. f(0)=0, f(2)=16−32=−16, f(−2)=−16, f(±3)=81−72=9. <strong>Abs max=9 at x=±3; abs min=−16 at x=±2</strong>.'},
+  {q:'Rolle\'s Theorem requires: f continuous on [a,b], differentiable on (a,b), and what third condition?',a:'<strong>f(a)=f(b)</strong>. Then there exists c in (a,b) where f\'(c)=0.'},
+  {q:'A 10 cm ice cube melts. Its volume V=(side)³. If the side shrinks at 0.5 cm/min, how fast is V decreasing when side=6 cm?',a:'dV/dt=3s²·ds/dt=3(36)(−0.5)=<strong>−54 cm³/min</strong>.'},
+  {q:'Explain what it means for f\'\'(c)=0 at a critical point.',a:'The second derivative test is <strong>inconclusive</strong>. Must use the first derivative test. Example: f(x)=x⁴ has f\'\'(0)=0 but x=0 is still a minimum.'},
+  {q:'f\'(x)>0 for all x∈ℝ. What can you conclude about f?',a:'f is <strong>strictly increasing on all of ℝ</strong> — it never decreases and therefore has no local extrema.'},
+ ]
+},{subject:'ap-calc-ab',id:'calc-ab-integration-techniques',level:'ap',icon:'∫',
+ name:'AP Calc AB — Integration: All Techniques',
+ tags:['u-substitution','definite integral','properties','trig integrals','exponential','logarithm','FTC','area','net change'],
+ videos:[
+  {label:'AP Calculus AB Integration (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new'},
+  {label:'U-Substitution (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-9/v/u-substitution-intro'},
+ ],
+ questions:[
+  {q:'∫ (3x²+4x−1) dx',a:'<strong>x³+2x²−x+C</strong>'},
+  {q:'∫ eˣ(eˣ+1)² dx',a:'u=eˣ+1, du=eˣdx. ∫u²du=u³/3+C = <strong>(eˣ+1)³/3+C</strong>'},
+  {q:'∫₀^π sin(x)dx',a:'[−cos x]₀^π = −cos π+cos 0 = 1+1 = <strong>2</strong>'},
+  {q:'∫ x/(x²+4) dx',a:'u=x²+4, du=2x dx. (1/2)∫du/u = <strong>(1/2)ln(x²+4)+C</strong>'},
+  {q:'∫₁⁴ (1/√x) dx',a:'∫x^(−1/2)dx=[2√x]₁⁴=2(2)−2(1)=<strong>2</strong>'},
+  {q:'∫ sec²(3x) dx',a:'u=3x. (1/3)∫sec²u du = <strong>(1/3)tan(3x)+C</strong>'},
+  {q:'∫₋₂² x³ dx',a:'x³ is an odd function. ∫_{−a}^{a} (odd) dx = <strong>0</strong>.'},
+  {q:'∫ (5eˣ − 2/x) dx',a:'<strong>5eˣ − 2 ln|x| + C</strong>'},
+  {q:'∫₀² (2x+3) dx using the geometric interpretation.',a:'Rectangle + triangle: rectangle 3×2=6, triangle ½(2)(4)=4. Total = <strong>10</strong>. Verify: [x²+3x]₀²=(4+6)=10. ✓'},
+  {q:'d/dx[∫₂^(x⁴) cos(t³) dt]',a:'FTC+chain rule: cos(x¹²)·4x³ = <strong>4x³cos(x¹²)</strong>'},
+  {q:'∫ sin(x)cos(x) dx. (Use substitution or identity.)',a:'Let u=sin x, du=cos x dx: ∫u du=u²/2+C = <strong>sin²(x)/2+C</strong>. (Equivalently −cos²(x)/2+C or −(1/4)cos(2x)+C.)'},
+  {q:'∫₀³ |x−2| dx',a:'Split at x=2: ∫₀²(2−x)dx+∫₂³(x−2)dx=[2x−x²/2]₀²+[x²/2−2x]₂³=(4−2)+(4.5−6−2+4)=2+0.5=<strong>2.5</strong>'},
+ ]
+},{subject:'ap-calc-ab',id:'calc-ab-frq-practice',level:'ap',icon:'📝',
+ name:'AP Calc AB — FRQ Practice & Exam Strategy',
+ tags:['FRQ','justify','show work','scoring','tabular data','graph reading','calculator','Part A','Part B','exam tips'],
+ videos:[
+  {label:'AP Calculus AB Exam Overview',url:'https://www.khanacademy.org/math/ap-calculus-ab'},
+  {label:'AP Calc AB FRQ Walkthrough',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-applications-of-integration-new'},
+ ],
+ questions:[
+  {q:'A table gives f values: f(1)=2, f(3)=6, f(5)=10. Estimate ∫₁⁵f(x)dx with the trapezoid rule.',a:'T=(2/2)[f(1)+2f(3)+f(5)]=(1)[2+12+10]=<strong>24</strong>'},
+  {q:'The graph of f\'is given. f\'(2)=0 and f\' changes from − to + at x=2. Justify that f has a local minimum.',a:'"By the First Derivative Test, since f\'changes from negative to positive at x=2, <strong>f has a local minimum at x=2</strong>." Full sentences required.'},
+  {q:'FRQ says "find the value of k such that ∫₀ᵏ 2x dx = 9." Find k.',a:'[x²]₀ᵏ=k²=9 → <strong>k=3</strong>'},
+  {q:'On the no-calculator section, simplify d/dx[∫₀^(x²) e^(t²) dt] at x=1.',a:'Chain rule: e^(x⁴)·2x. At x=1: <strong>2e</strong>'},
+  {q:'What must you write to earn "justification" credit for a local max at x=4?',a:'State: "f\'(4)=0 AND f\' changes from positive to negative at x=4, so by the First Derivative Test f has a local maximum at x=4." <strong>Must reference sign change explicitly.</strong>'},
+  {q:'A particle moves so that its velocity for t≥0 is v(t)=t²−5t+4. Find total distance on [0,3].',a:'v=0 at t=1,4. On [0,1]: v>0. On [1,3]: v<0. Total dist=∫₀¹v dt+|∫₁³v dt|=[t³/3−5t²/2+4t]₀¹+|...₁³|=(1/3−5/2+4)+|(9−45/2+12)−(1/3−5/2+4)|=(11/6)+|−3/2−11/6|=(11/6)+(8/3)=<strong>11/6+16/6=27/6=9/2</strong>'},
+  {q:'Given f(0)=3 and f\'(x)=x²+1, find f(2).',a:'f(2)=f(0)+∫₀²(x²+1)dx=3+[x³/3+x]₀²=3+(8/3+2)=3+14/3=<strong>23/3</strong>'},
+  {q:'Volume of solid with circular cross sections perpendicular to x-axis, radius=f(x)=√x, 0≤x≤4.',a:'A(x)=π(√x)²=πx. V=∫₀⁴πx dx=π[x²/2]₀⁴=<strong>8π</strong>'},
+  {q:'f is concave down on (1,5) and f\'(3)=0. What type of extremum does f have at x=3?',a:'f\'(3)=0 and f\'\'<0 (concave down) → by Second Derivative Test, f has a <strong>local maximum at x=3</strong>.'},
+  {q:'Explain the difference between "f\'(c)=0" and "f has a local extremum at c."',a:'f\'(c)=0 is a <strong>necessary but not sufficient</strong> condition for a local extremum. f\'(c)=0 identifies a critical point — it may be a max, min, or neither (inflection). Must apply FDT or SDT to classify.'},
+  {q:'A table: t=0,2,4,6; v(t)=0,3,1,−2. Estimate ∫₀⁶v(t)dt with LRAM (Δt=2).',a:'LRAM=2[v(0)+v(2)+v(4)]=2[0+3+1]=<strong>8</strong>'},
+  {q:'What is the difference between displacement and total distance for a particle from t=0 to t=5?',a:'Displacement=∫₀⁵v(t)dt (signed, can be negative). Total distance=∫₀⁵|v(t)|dt (always non-negative). They differ when the particle changes direction.'},
+ ]
+},
+
+// ============================================================
+// AP CALCULUS BC — 4 new dense topics
+// ============================================================
+{subject:'ap-calc-bc',id:'calc-bc-integration-parts-pf',level:'ap',icon:'∫',
+ name:'AP Calc BC — Integration by Parts & Partial Fractions',
+ tags:['integration by parts','LIATE','partial fractions','repeated roots','irreducible quadratic','tabular method','reduction formula'],
+ videos:[
+  {label:'Integration by Parts (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-integration-new/bc-6-11/v/deriving-integration-by-parts-formula'},
+  {label:'Partial Fractions (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-integration-new/bc-6-13/v/partial-fraction-expansion-1'},
+ ],
+ questions:[
+  {q:'Evaluate ∫ x·sin(x) dx.',a:'u=x, dv=sin x dx. du=dx, v=−cos x. = −x cos x + ∫cos x dx = <strong>−x cos x + sin x + C</strong>'},
+  {q:'Evaluate ∫ x²·eˣ dx using tabular method.',a:'Differentiate x²: 2x, 2, 0. Integrate eˣ: eˣ, eˣ, eˣ. Sum with alternating signs: x²eˣ−2xeˣ+2eˣ = <strong>eˣ(x²−2x+2)+C</strong>'},
+  {q:'Evaluate ∫ ln(x) dx.',a:'u=ln x, dv=dx. du=1/x dx, v=x. = x ln x − ∫1 dx = <strong>x ln x − x + C</strong>'},
+  {q:'Decompose 1/((x−1)(x+2)) into partial fractions.',a:'A/(x−1)+B/(x+2). Multiply: A(x+2)+B(x−1)=1. x=1: 3A=1→A=1/3. x=−2: −3B=1→B=−1/3. So <strong>1/(3(x−1))−1/(3(x+2))</strong>'},
+  {q:'Evaluate ∫ 1/((x−1)(x+2)) dx.',a:'Using decomposition above: (1/3)ln|x−1|−(1/3)ln|x+2|+C = <strong>(1/3)ln|(x−1)/(x+2)|+C</strong>'},
+  {q:'Evaluate ∫ x/((x+1)²) dx.',a:'Partial fractions: A/(x+1)+B/(x+1)². Multiply: A(x+1)+B=x. A=1, B=−1. ∫[1/(x+1)−1/(x+1)²]dx = <strong>ln|x+1|+1/(x+1)+C</strong>'},
+  {q:'Evaluate ∫₀¹ x·eˣ dx.',a:'IBP: [xeˣ−eˣ]₀¹ = (e−e)−(0−1) = <strong>1</strong>'},
+  {q:'LIATE rule: for ∫ x·cos(x) dx, what should u be?',a:'LIATE: Logs, Inverse trig, Algebraic, Trig, Exponential. Algebraic (x) comes before Trig (cos), so <strong>u=x</strong>, dv=cos x dx.'},
+  {q:'Evaluate ∫ arctan(x) dx.',a:'IBP: u=arctan x, dv=dx. du=1/(1+x²)dx, v=x. = x arctan x − ∫x/(1+x²)dx = x arctan x − (1/2)ln(1+x²) + C = <strong>x arctan x − (1/2)ln(1+x²) + C</strong>'},
+  {q:'Decompose (3x+1)/((x²+1)(x−2)).',a:'Form: (Ax+B)/(x²+1) + C/(x−2). Multiply: (Ax+B)(x−2)+C(x²+1)=3x+1. x=2: 5C=7→C=7/5. Equate x²: A+C=0→A=−7/5. Constant: −2B+C=1→−2B=1−7/5=−2/5→B=1/5. So <strong>(−7x/5+1/5)/(x²+1)+7/(5(x−2))</strong>'},
+  {q:'Evaluate ∫ sin(x)·e^x dx.',a:'IBP twice (or use the "going in circles" trick). Let I=∫eˣsin x dx. IBP: eˣ sin x−∫eˣcos x dx. IBP again: eˣ sin x−eˣ cos x−I. 2I=eˣ(sin x−cos x). I=<strong>eˣ(sin x−cos x)/2+C</strong>'},
+  {q:'∫ x³·ln(x) dx',a:'u=ln x, dv=x³dx. du=1/x dx, v=x⁴/4. = (x⁴/4)ln x − ∫(x³/4)dx = (x⁴/4)ln x − x⁴/16 + C = <strong>x⁴(4 ln x−1)/16+C</strong>'},
+ ]
+},{subject:'ap-calc-bc',id:'calc-bc-series-applications',level:'ap',icon:'Σ',
+ name:'AP Calc BC — Power Series & Error Bounds',
+ tags:['power series','interval of convergence','radius of convergence','Lagrange error','alternating series error','Taylor polynomial','approximation','error bound'],
+ videos:[
+  {label:'AP Calc BC: Power Series (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-series-new/bc-10-14/v/power-series-intro'},
+  {label:'Taylor Series Error Bounds',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-series-new/bc-10-12/v/error-or-remainder-of-a-taylor-polynomial-approximation'},
+ ],
+ questions:[
+  {q:'Find the radius of convergence of ∑(n=0→∞) xⁿ/n.',a:'Ratio test: |x|·n/(n+1)→|x|. Converges for <strong>|x|<1</strong>; R=1.'},
+  {q:'The power series for 1/(1−x) = ∑xⁿ. Write the series for 1/(1+x²) and use it to find the series for arctan(x).',a:'1/(1+x²)=∑(−1)ⁿx^(2n). Integrating: arctan(x)=<strong>∑(−1)ⁿ x^(2n+1)/(2n+1) = x−x³/3+x⁵/5−···</strong>'},
+  {q:'Use the 3rd-degree Maclaurin polynomial for eˣ to estimate e^(0.1). Bound the error.',a:'P₃(0.1)=1+0.1+0.01/2+0.001/6≈<strong>1.10517</strong>. Lagrange error: |e^c|·(0.1)⁴/4! ≤ e·(0.0001)/24 ≈ 0.0000113.'},
+  {q:'Alternating series estimation: |∑error|≤ what?',a:'For a convergent alternating series, the error in truncating after n terms is bounded by the <strong>absolute value of the first neglected term</strong>.'},
+  {q:'Find the interval of convergence of ∑(n=1→∞) (x−3)ⁿ/n.',a:'Ratio test: |x−3|. Converges for |x−3|<1 → 2<x<4. Check endpoints: x=4: ∑1/n (diverges). x=2: ∑(−1)ⁿ/n (converges). <strong>Interval: [2,4)</strong>'},
+  {q:'Write the Taylor series for f(x)=cos(x) centered at x=π/2.',a:'f(π/2)=0, f\'(π/2)=−1, f\'\'(π/2)=0, f\'\'\'(π/2)=1. cos(x)=<strong>−(x−π/2)+(x−π/2)³/6−(x−π/2)⁵/120+···</strong> = ∑(−1)ⁿ(x−π/2)^(2n+1)/(2n+1)! · sign pattern starting negative.'},
+  {q:'Estimate ∫₀^(0.4) eˣ² dx using the first two nonzero terms of the Maclaurin series. Bound the error.',a:'eˣ²=1+x²+x⁴/2+... ∫₀^0.4(1+x²)dx=[x+x³/3]₀^0.4=0.4+0.064/3≈<strong>0.4213</strong>. Error≤∫₀^0.4 x⁴/2 dx=(0.4)⁵/10≈0.0001.'},
+  {q:'The Maclaurin series for sin(x) is x−x³/6+x⁵/120−···. Use it to find lim(x→0) sin(x)/x.',a:'sin(x)/x=1−x²/6+x⁴/120−···→<strong>1</strong> as x→0. Series confirms the standard limit.'},
+  {q:'Find a power series for f(x)=x²·sin(x) using the known sin(x) series.',a:'Multiply sin(x)=x−x³/6+x⁵/120−··· by x²: <strong>x³−x⁵/6+x⁷/120−···</strong>'},
+  {q:'What is the Lagrange error bound formula?',a:'|Rₙ(x)| ≤ <strong>M·|x−a|^(n+1) / (n+1)!</strong> where M = max|f^(n+1)(c)| on the interval between a and x.'},
+  {q:'The series ∑(−1)ⁿ/(n²+1) converges. The partial sum through n=3 is used. Bound the error.',a:'Error ≤ first neglected term = 1/(4²+1) = 1/17 ≈ <strong>0.0588</strong>'},
+  {q:'Differentiate the series for arctan(x) term-by-term to verify the formula for 1/(1+x²).',a:'d/dx[x−x³/3+x⁵/5−···]=1−x²+x⁴−···=∑(−1)ⁿx^(2n)=<strong>1/(1+x²)</strong> for |x|<1. ✓'},
+ ]
+},{subject:'ap-calc-bc',id:'calc-bc-parametric-detailed',level:'ap',icon:'↗️',
+ name:'AP Calc BC — Parametric Equations (Complete)',
+ tags:['parametric','dy/dx','d2y/dx2','arc length','speed','acceleration vector','horizontal tangent','vertical tangent','eliminate parameter'],
+ videos:[
+  {label:'Parametric Equations (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-advanced-functions-new/bc-9-2/v/parametric-equations-1'},
+  {label:'Parametric Calculus (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-advanced-functions-new/bc-9-4/v/first-derivative-of-parametric-equations'},
+ ],
+ questions:[
+  {q:'x=t²+1, y=2t−3. Find dy/dx.',a:'dy/dx=(dy/dt)/(dx/dt)=2/(2t)=<strong>1/t</strong>'},
+  {q:'x=t², y=t³. Find d²y/dx² and state where the curve is concave up.',a:'dy/dx=3t/2. d²y/dx²=(d/dt[3t/2])/(dx/dt)=(3/2)/(2t)=3/(4t). Concave up when d²y/dx²>0: <strong>t>0</strong>.'},
+  {q:'x=4cos t, y=3sin t. Eliminate the parameter to find the Cartesian equation.',a:'cos t=x/4, sin t=y/3. cos²t+sin²t=1: <strong>x²/16+y²/9=1</strong> (ellipse)'},
+  {q:'Find the speed of the particle x=t², y=t³ at t=1.',a:'Speed=√((dx/dt)²+(dy/dt)²)=√(4+9)=<strong>√13</strong>'},
+  {q:'x=sin t, y=cos(2t). Find horizontal tangent points.',a:'dy/dt=−2sin(2t)=0 → 2t=0,π,2π,... → t=0,π/2,π... . Check dx/dt=cos t≠0. Horizontal tangents at t=0,π/2,π,...; points <strong>(0,1),(1,−1),(0,1),...</strong>'},
+  {q:'x=t−sin t, y=1−cos t (cycloid). Find dy/dx and simplify.',a:'dy/dx=(sin t)/(1−cos t). Using half-angle: <strong>cot(t/2)</strong>'},
+  {q:'Arc length of x=3t², y=2t³ from t=0 to t=2.',a:'L=∫₀²√(36t²+36t⁴)dt=∫₀²6t√(1+t²)dt. u=1+t², du=2t dt. =3∫₁⁵√u du=3·(2/3)[u^(3/2)]₁⁵=2(5√5−1)≈<strong>20.47</strong>'},
+  {q:'x(t)=t²−4t, y(t)=t³−3t². Find where the curve has a vertical tangent.',a:'dx/dt=2t−4=0 → t=2. dy/dt at t=2: 3(4)−6(4)=12−24=−12≠0. <strong>Vertical tangent at t=2</strong>: point (4−8,8−12)=(−4,−4).'},
+  {q:'The position is r(t)=⟨t²,t³⟩. Find the velocity and acceleration vectors.',a:'v(t)=⟨2t,3t²⟩. a(t)=⟨2,6t⟩. At t=2: v=⟨4,12⟩, a=⟨2,12⟩.'},
+  {q:'x=e^t, y=e^(2t). Eliminate t and find the Cartesian equation.',a:'x=eᵗ → t=ln x. y=e^(2t)=(eᵗ)²=<strong>x²</strong> for x>0.'},
+  {q:'Total distance traveled by x=cos t, y=sin t from t=0 to t=2π.',a:'Speed=√(sin²t+cos²t)=1. L=∫₀^(2π)1 dt=<strong>2π</strong> (circumference of unit circle).'},
+  {q:'x=t²+2t, y=t²−2t. Where does the curve cross itself?',a:'At the same point for two different t values. Set x equal and y equal: t₁²+2t₁=t₂²+2t₂ and t₁²−2t₁=t₂²−2t₂. Subtract: 4t₁=4t₂ OR adding: 2t₁²=2t₂² → t₁=−t₂. With t₁=−t₂ in first eq: −t₂²+2(−t₂)=t₂²+2t₂ → −2t₂²−4t₂=0 → t₂=0 or t₂=−2. Cross at t=0 and t=−2: point <strong>(0,0)</strong>.'},
+ ]
+},{subject:'ap-calc-bc',id:'calc-bc-differential-equations-full',level:'ap',icon:'📊',
+ name:'AP Calc BC — Differential Equations (Full Coverage)',
+ tags:['separable','Euler','slope field','logistic','exponential','linear DE','Newton cooling','population','initial value problem'],
+ videos:[
+  {label:'Differential Equations (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-differential-equations-new'},
+  {label:'Logistic Growth (Khan Academy)',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-differential-equations-new/bc-7-9/v/logistic-growth-article'},
+ ],
+ questions:[
+  {q:'Solve dy/dx = x²y with y(0)=2.',a:'dy/y=x²dx. ln|y|=x³/3+C. y(0)=2→C=ln2. <strong>y=2e^(x³/3)</strong>'},
+  {q:'Solve dy/dx = (1+y²)/(1+x²) using separation.',a:'dy/(1+y²)=dx/(1+x²). arctan y=arctan x+C. <strong>y=tan(arctan x+C)</strong>'},
+  {q:'dP/dt=0.05P(1−P/1000), P(0)=50. What is P as t→∞?',a:'Logistic model. The population approaches the carrying capacity K=<strong>1000</strong>.'},
+  {q:'For the logistic model above, at what population P is dP/dt maximum?',a:'dP/dt is maximized at <strong>P=K/2=500</strong>.'},
+  {q:'Euler method: dy/dx=y−x, y(0)=2, h=0.5. Find y(0.5) and y(1).',a:'Step 1: slope=2−0=2. y(0.5)=2+0.5(2)=3. Step 2: slope=3−0.5=2.5. y(1)=3+0.5(2.5)=<strong>4.25</strong>'},
+  {q:'Newton\'s Law of Cooling: dT/dt=−k(T−Tₑ), T(0)=100, Tₑ=20. If T(5)=60, find T(10).',a:'T−Tₑ=80e^(−kt). At t=5: 40=80e^(−5k)→k=ln2/5. At t=10: T−20=80e^(−2ln2)=80/4=20. <strong>T(10)=40°</strong>'},
+  {q:'Sketch behavior of solutions to dy/dx = y(y−2). What are the equilibria and their stability?',a:'Equilibria: y=0 and y=2. For y<0: dy/dx>0 (increasing). For 0<y<2: dy/dx<0 (decreasing toward 0). For y>2: dy/dx>0 (increasing away from 2). <strong>y=0 is stable; y=2 is unstable</strong>.'},
+  {q:'Solve: dP/dt=kP, P(0)=P₀. If the population doubles in 10 years, find k.',a:'P=P₀eᵏᵗ. 2P₀=P₀e^(10k) → k=ln2/10 ≈ <strong>0.0693/year</strong>'},
+  {q:'What does a slope field tell you that an algebraic solution does not?',a:'The slope field shows the <strong>qualitative behavior of all solutions simultaneously</strong> — the family of curves, equilibria, and stability — without solving the DE algebraically.'},
+  {q:'For dy/dx = x/y, sketch the slope field behavior along the x-axis (y=0) and y-axis (x=0).',a:'Along x-axis (y=0): slope undefined — vertical tangents. Along y-axis (x=0): slope=0 — horizontal tangents. Solution curves are <strong>circles x²+y²=C</strong>.'},
+  {q:'Solve the initial value problem: dy/dx = e^(x+y), y(0)=0.',a:'e^(−y)dy=eˣdx. −e^(−y)=eˣ+C. At y=0,x=0: −1=1+C→C=−2. e^(−y)=2−eˣ → <strong>y=−ln(2−eˣ)</strong>'},
+  {q:'Euler\'s method consistently over- or underestimates based on what?',a:'If f is <strong>concave up</strong>, Euler underestimates. If <strong>concave down</strong>, it overestimates. This is because Euler uses tangent-line (linear) approximations.'},
+ ]
+},
+
+// ============================================================
+// AP STATISTICS — 5 new dense topics
+// ============================================================
+{subject:'ap-stats',id:'stats-probability-rules',level:'ap',icon:'🎲',
+ name:'AP Statistics — Probability Rules & Counting',
+ tags:['addition rule','multiplication rule','conditional','complement','Bayes','permutation','combination','sample space','tree diagram','Venn'],
+ videos:[
+  {label:'AP Stats: Probability (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/probability-library'},
+  {label:'Counting & Combinations',url:'https://www.khanacademy.org/math/statistics-probability/probability-library/combinations-permutations/v/permutations'},
+ ],
+ questions:[
+  {q:'P(A)=0.5, P(B)=0.4, P(A∩B)=0.2. Find P(A∪B).',a:'P(A∪B)=P(A)+P(B)−P(A∩B)=0.5+0.4−0.2=<strong>0.7</strong>'},
+  {q:'Are A and B independent given the data above?',a:'Check: P(A)·P(B)=0.5·0.4=0.2=P(A∩B). <strong>Yes, A and B are independent</strong>.'},
+  {q:'P(A|B)= ? if P(A∩B)=0.12 and P(B)=0.3.',a:'P(A|B)=P(A∩B)/P(B)=0.12/0.3=<strong>0.4</strong>'},
+  {q:'In how many ways can a committee of 3 be chosen from 8 people?',a:'C(8,3)=8!/(3!5!)=56. <strong>56 ways</strong>'},
+  {q:'In how many ways can first, second, third place be awarded to 10 runners?',a:'P(10,3)=10·9·8=<strong>720 ways</strong>'},
+  {q:'A bag has 4 red and 6 blue. Two drawn without replacement. P(both red)?',a:'P=(4/10)·(3/9)=12/90=<strong>2/15</strong>'},
+  {q:'Bayes\' Theorem: P(A|B)=P(B|A)P(A)/P(B). Medical test: sensitivity=0.95, specificity=0.90, prevalence=0.01. P(disease|positive test)?',a:'P(+|D)=0.95, P(D)=0.01. P(+)=0.95·0.01+0.10·0.99=0.0095+0.099=0.1085. P(D|+)=0.0095/0.1085≈<strong>0.0876 ≈ 8.76%</strong>. Surprisingly low — base rate matters.'},
+  {q:'Mutually exclusive events: P(A∪B)= ?',a:'P(A)+P(B). No subtraction because P(A∩B)=0.'},
+  {q:'The complement rule: P(Aᶜ)=1−P(A). P(at least one success in 3 independent trials with p=0.3)?',a:'P(at least 1)=1−P(none)=1−(0.7)³=1−0.343=<strong>0.657</strong>'},
+  {q:'X has P(X=0)=0.2, P(X=1)=0.5, P(X=2)=0.3. Find E(X) and Var(X).',a:'E(X)=0·0.2+1·0.5+2·0.3=0+0.5+0.6=<strong>1.1</strong>. E(X²)=0+0.5+1.2=1.7. Var=1.7−1.21=<strong>0.49</strong>'},
+  {q:'4 cards drawn from a standard deck without replacement. P(all hearts)?',a:'P=(13/52)(12/51)(11/50)(10/49)=17160/6497400≈<strong>0.00264</strong>'},
+  {q:'Using tree diagrams: 60% chance of rain. If rain: 20% late. If no rain: 5% late. P(late)?',a:'P(late)=P(late|rain)P(rain)+P(late|no rain)P(no rain)=0.20·0.60+0.05·0.40=0.12+0.02=<strong>0.14</strong>'},
+ ]
+},{subject:'ap-stats',id:'stats-distributions-detail',level:'ap',icon:'📊',
+ name:'AP Statistics — Binomial, Geometric & Normal in Depth',
+ tags:['binomial','geometric','normal','z-score','standardize','percentile','empirical rule','inverse normal','binomcdf','normalcdf'],
+ videos:[
+  {label:'Binomial Distribution (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library/binomial-random-variables/v/binomial-distribution'},
+  {label:'Normal Distributions (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data/normal-distributions-library/v/introduction-to-the-normal-distribution'},
+ ],
+ questions:[
+  {q:'X~B(15,0.4). Find P(X≤2) using the binomial formula.',a:'P(X=0)+P(X=1)+P(X=2)=C(15,0)(0.4)⁰(0.6)¹⁵+C(15,1)(0.4)¹(0.6)¹⁴+C(15,2)(0.4)²(0.6)¹³=0.00047+0.00470+0.02194≈<strong>0.0271</strong>'},
+  {q:'X~Geometric(p=0.25). Find P(X=4).',a:'P(X=4)=(1−0.25)³(0.25)=(0.75)³(0.25)=0.421875·0.25≈<strong>0.1055</strong>'},
+  {q:'Heights are N(66,3²) inches. What percent are above 72 inches?',a:'z=(72−66)/3=2. P(Z>2)=1−0.9772=<strong>2.28%</strong>'},
+  {q:'Find the 25th percentile of N(100,15²).',a:'z at 25th percentile ≈ −0.674. x=100+15(−0.674)=<strong>89.9</strong>'},
+  {q:'What conditions let you use a normal approximation to binomial?',a:'<strong>np≥10 and n(1−p)≥10</strong>. The distribution is approximately N(np, np(1−p)).'},
+  {q:'X~B(100,0.3). Using normal approximation, find P(X>35).',a:'μ=30, σ=√21≈4.58. z=(35−30)/4.58≈1.09. P(Z>1.09)=1−0.8621=<strong>0.1379</strong>'},
+  {q:'X~Geometric(p=0.1). What is P(X>5)?',a:'P(X>5)=P(first success after 5th trial)=(1−p)⁵=(0.9)⁵=<strong>0.5905</strong>'},
+  {q:'For X~N(50,10²), find c such that P(X<c)=0.90.',a:'z=1.28 for 90th percentile. c=50+10(1.28)=<strong>62.8</strong>'},
+  {q:'X~B(n,p). σ=√(np(1−p)). If n=200 and p=0.5, find σ.',a:'σ=√(200·0.5·0.5)=√50=<strong>5√2≈7.07</strong>'},
+  {q:'What does it mean for a distribution to be right-skewed vs. a normal distribution?',a:'In a right-skewed distribution, the <strong>mean > median > mode</strong>; long right tail. In a normal distribution, mean=median=mode. The normal distribution is symmetric about the mean.'},
+  {q:'Can the binomial distribution have a negative value? Why or why not?',a:'<strong>No</strong>. The binomial counts successes in n trials, which must be between 0 and n inclusive. It is a discrete distribution on {0,1,...,n}.'},
+  {q:'X~Geometric(p=0.2). What is the probability that the first success occurs on an even-numbered trial?',a:'P(X=2)+P(X=4)+...=∑(0.8)^(2k−1)(0.2) for k=1,2,... = 0.8·0.2/(1−0.64)=0.16/0.36=<strong>4/9≈0.444</strong>'},
+ ]
+},{subject:'ap-stats',id:'stats-inference-proportions',level:'ap',icon:'📈',
+ name:'AP Statistics — Inference for Proportions',
+ tags:['z-test','one-proportion','two-proportion','confidence interval','margin of error','conditions','Random Normal Independent','p-hat','standard error'],
+ videos:[
+  {label:'One-Proportion Z-Test (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample/tests-about-proportions-one-sample/v/p-value-from-z-table'},
+  {label:'Two-Proportion Inference (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/significance-tests-two-sample/two-sample-z-test-for-proportions/v/two-proportion-z-test'},
+ ],
+ questions:[
+  {q:'A poll of n=400 finds p̂=0.55. Build a 95% CI for p.',a:'SE=√(0.55·0.45/400)=√(0.000619)≈0.0249. CI: 0.55±1.96(0.0249)=<strong>(0.501, 0.599)</strong>'},
+  {q:'Interpret: "We are 95% confident the true proportion is between 0.501 and 0.599."',a:'If this procedure were repeated with many samples, <strong>95% of the resulting intervals would contain the true population proportion</strong>. This interval may or may not contain it.'},
+  {q:'To reduce the margin of error by half, what must you do to n?',a:'ME=z*√(p̂(1−p̂)/n). To halve ME, multiply n by <strong>4</strong>.'},
+  {q:'One-proportion z-test: H₀: p=0.5, Hₐ: p>0.5. n=200, p̂=0.56. Find z.',a:'z=(0.56−0.50)/√(0.5·0.5/200)=0.06/0.0354=<strong>1.70</strong>'},
+  {q:'p-value for z=1.70 (one-tailed)?',a:'P(Z>1.70)=1−0.9554=<strong>0.0446</strong>. Since 0.0446<0.05, reject H₀.'},
+  {q:'State the Normal condition for a two-proportion z-test.',a:'Both samples must satisfy: <strong>n₁p̂₁≥10, n₁(1−p̂₁)≥10, n₂p̂₂≥10, n₂(1−p̂₂)≥10</strong>.'},
+  {q:'Two drugs: Drug A: 90/150 success. Drug B: 75/120 success. Is there a significant difference?',a:'p̂A=0.60, p̂B=0.625. p̂c=(90+75)/(150+120)=165/270=0.611. SE=√(0.611·0.389·(1/150+1/120))≈0.0609. z=(0.60−0.625)/0.0609≈<strong>−0.41</strong>. Not significant.'},
+  {q:'What is a pooled proportion and when do you use it?',a:'p̂c=(x₁+x₂)/(n₁+n₂). Used in a <strong>two-proportion z-test</strong> (not CI) because under H₀ (p₁=p₂), it is the best estimate of the common proportion.'},
+  {q:'A 90% CI for p is (0.42, 0.58). What is p̂ and the margin of error?',a:'p̂=(0.42+0.58)/2=<strong>0.50</strong>. ME=(0.58−0.42)/2=<strong>0.08</strong>.'},
+  {q:'You want a margin of error of 0.03 at 95% confidence. You have no prior estimate of p. What is the minimum n?',a:'Use p̂=0.5 (worst case). n≥(1.96/0.03)²·0.25=4268·0.25=<strong>1067</strong>. Round up: n=1068.'},
+  {q:'What does "statistically significant at α=0.01" mean for a proportion test?',a:'The p-value is less than 0.01 — the data would be very unlikely (< 1% chance) if H₀ were true. We <strong>reject H₀ with strong evidence</strong>.'},
+  {q:'CI for a proportion vs. CI for a mean — what distributional difference exists?',a:'Proportions use the <strong>z-distribution</strong> (normal approximation). Means use the <strong>t-distribution</strong> (unless σ known) because sample standard deviation adds extra uncertainty.'},
+ ]
+},{subject:'ap-stats',id:'stats-inference-means',level:'ap',icon:'📐',
+ name:'AP Statistics — Inference for Means',
+ tags:['t-test','one-sample t','two-sample t','paired t','t-distribution','degrees of freedom','t-interval','p-value','conditions'],
+ videos:[
+  {label:'One-Sample T-Test (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample/tests-about-a-mean/v/small-sample-hypothesis-test'},
+  {label:'Two-Sample T-Test (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/significance-tests-two-sample/two-sample-t-test-for-means/v/two-sample-t-test'},
+ ],
+ questions:[
+  {q:'One-sample t-test: x̄=48.5, μ₀=50, s=6, n=25. Find t and df.',a:'t=(48.5−50)/(6/5)=−1.5/1.2=<strong>−1.25</strong>. df=n−1=<strong>24</strong>.'},
+  {q:'For t=−1.25, df=24, two-tailed test: p-value range?',a:'Using t-table: |t|=1.25 is between t*(0.20) and t*(0.25) for df=24. <strong>p-value > 0.20</strong>. Fail to reject H₀.'},
+  {q:'Three conditions for a one-sample t-test:',a:'<strong>Random</strong>: SRS or randomized experiment. <strong>Normal</strong>: n≥30 OR population approximately normal (or no strong skew). <strong>Independent</strong>: n < 10% of population.'},
+  {q:'Build a 95% t-interval: x̄=72, s=8, n=16.',a:'t*(df=15)=2.131. ME=2.131·(8/4)=2.131·2=4.26. CI: <strong>(67.74, 76.26)</strong>'},
+  {q:'Paired t-test: differences d = {2,5,−1,3,4}. Test H₀: μd=0 vs Hₐ: μd>0.',a:'d̄=13/5=2.6. sd=√[(4+1+1+1+4)/4·(1/5·∑d²−d̄²)]... Directly: s²=[(4+25+1+9+16)−5(2.6)²]/4=(55−33.8)/4=5.3. sd≈2.302. t=2.6/(2.302/√5)=2.6/1.03=<strong>2.52</strong>. df=4.'},
+  {q:'Why use paired t instead of two-sample t for before/after measurements?',a:'Pairing <strong>controls for subject-to-subject variability</strong> — each subject serves as their own control. The paired test is more powerful because it removes that source of variation.'},
+  {q:'Two-sample t-test: x̄₁=85, s₁=10, n₁=30; x̄₂=79, s₂=12, n₂=35. Find t.',a:'SE=√(100/30+144/35)=√(3.33+4.11)=√7.44≈2.73. t=(85−79)/2.73≈<strong>2.20</strong>'},
+  {q:'What is the Welch-Satterthwaite approximation used for?',a:'Calculating <strong>degrees of freedom for the two-sample t-test</strong> when σ₁≠σ₂ (not pooled). AP Stats students can use the minimum of (n₁−1, n₂−1) as a conservative estimate.'},
+  {q:'CI interpretation: "We are 90% confident the true mean difference is between −2 and 8." What can you NOT conclude?',a:'You CANNOT conclude the true mean difference is 3 (the midpoint). You also cannot say "90% probability the true mean is in this interval" — the true mean is fixed, not random. The interval either contains it or not.'},
+  {q:'Power of a test increases when:',a:'(1) <strong>Larger sample size n</strong>. (2) <strong>Larger effect size</strong> (bigger true difference). (3) <strong>Larger α</strong>. (4) <strong>Smaller σ</strong>. Power = 1 − P(Type II error) = P(correctly rejecting false H₀).'},
+  {q:'A t-test yields t=3.1 with df=19. α=0.05, two-tailed. What is your conclusion?',a:'t*(df=19, two-tailed 0.05)=2.093. Since 3.1 > 2.093, <strong>reject H₀</strong>. Sufficient evidence to conclude the population mean differs from μ₀.'},
+  {q:'What is a Type I error in the context of testing whether a new drug lowers blood pressure?',a:'Concluding the drug <strong>works when it actually doesn\'t</strong> — a false positive. The drug gets approved unnecessarily. P(Type I error) = α.'},
+ ]
+},{subject:'ap-stats',id:'stats-regression-inference',level:'ap',icon:'📉',
+ name:'AP Statistics — Inference for Regression',
+ tags:['regression','t-test for slope','confidence interval for slope','SE of slope','null hypothesis for slope','residuals','conditions for inference'],
+ videos:[
+  {label:'Inference for Regression (Khan Academy)',url:'https://www.khanacademy.org/math/statistics-probability/advanced-statistics-library/regression-inference/v/regression-inference-overview'},
+ ],
+ questions:[
+  {q:'In regression inference, H₀: β=0 means what in context?',a:'There is <strong>no linear relationship</strong> between x and y in the population — x provides no linear predictive value for y.'},
+  {q:'The t-statistic for the slope is: t= ?',a:'t = <strong>(b − β₀) / SEb</strong> where b is the sample slope, β₀ is the hypothesized slope (usually 0), and SEb is the standard error of the slope.'},
+  {q:'Conditions for inference on regression slope:',a:'<strong>L</strong>inearity (scatter plot), <strong>I</strong>ndependence (10% rule or random), <strong>N</strong>ormal residuals (at each x), <strong>E</strong>qual variance (residual plot shows constant spread), <strong>R</strong>andom. (LINE-R)'},
+  {q:'Computer output: slope=2.4, SEb=0.8, n=25. Test H₀: β=0.',a:'t=2.4/0.8=3.0, df=23. p-value for t=3.0 with df=23 ≈ 0.006. <strong>Reject H₀</strong> — significant linear relationship.'},
+  {q:'A 95% CI for β using the data above.',a:'t*(df=23)≈2.069. CI: 2.4±2.069(0.8) = 2.4±1.655 = <strong>(0.745, 4.055)</strong>'},
+  {q:'What does a residual plot fanning out (increasing spread) tell you?',a:'It violates the <strong>equal variance condition</strong> (homoscedasticity). The standard errors and test statistics are unreliable. Inference for the regression slope is not valid.'},
+  {q:'r²=0.73 for a regression model. What does this mean for inference?',a:'73% of variation in y is explained by x. For inference purposes, r² alone doesn\'t determine whether the slope is significant — you need the <strong>t-test for slope</strong>. A high r² just means the linear model fits well.'},
+  {q:'The regression equation is ŷ=4+1.2x. The standard deviation of residuals (s) is 3.5. Interpret s.',a:'The typical prediction error is about <strong>±3.5 units</strong> — the actual y value is typically within ±3.5 of the predicted value.'},
+  {q:'Why can\'t you conclude causation from a significant regression slope?',a:'The relationship may be driven by a <strong>lurking (confounding) variable</strong>, or the direction of causation could be reversed. Only a randomized experiment establishes causation.'},
+  {q:'A p-value of 0.002 for the slope test means:',a:'If H₀ (β=0) were true, there would be only a 0.2% chance of getting a slope this extreme or more extreme by chance. <strong>Strong evidence against H₀</strong>.'},
+  {q:'What does the 95% CI for slope (0.745, 4.055) tell you?',a:'We are 95% confident that the <strong>true population slope β is between 0.745 and 4.055</strong>. Since 0 is not in the interval, there is significant linear relationship (consistent with the test).'},
+  {q:'Transforming data (log x or log y) in regression is done to:',a:'Achieve <strong>linearity</strong> (linearize a curved relationship) and/or <strong>equal variance</strong> (stabilize spread). After transformation, check the residual plot again to verify conditions are met.'},
+ ]
+},
+
+// ============================================================
+// AP BIOLOGY — 5 new dense topics
+// ============================================================
+{subject:'ap-bio',id:'bio-meiosis-genetics',level:'ap',icon:'🧬',
+ name:'AP Biology — Meiosis & Mendelian Genetics',
+ tags:['meiosis','crossing over','independent assortment','Mendel','monohybrid','dihybrid','incomplete dominance','codominance','sex-linked','chi-square'],
+ videos:[
+  {label:'Meiosis (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/heredity/meiosis-ap/v/phases-of-meiosis'},
+  {label:'Mendelian Genetics (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/heredity/mendelian-genetics-ap/v/monohybrid-cross'},
+ ],
+ questions:[
+  {q:'Meiosis produces haploid cells. How many cells result from one diploid cell, and what is their ploidy?',a:'<strong>4 haploid (n) cells</strong>. Each has half the chromosomes of the original diploid (2n) cell.'},
+  {q:'At what stage does crossing over occur? What is exchanged?',a:'<strong>Prophase I</strong>. Homologous chromosomes exchange segments at chiasmata, creating recombinant chromosomes with new allele combinations.'},
+  {q:'Mendel\'s Law of Independent Assortment applies when:',a:'Genes are on <strong>different chromosomes</strong> (or far apart on the same chromosome). Alleles of different genes assort independently during gamete formation.'},
+  {q:'AaBb × AaBb dihybrid cross: what fraction of offspring are expected to be AABB?',a:'Each gene independently: P(AA)=1/4, P(BB)=1/4. P(AABB)=1/16. <strong>1/16</strong>'},
+  {q:'Incomplete dominance: red (RR) × white (WW) → pink (RW). RW × RW produces what ratio?',a:'1 RR : 2 RW : 1 WW = <strong>1 red : 2 pink : 1 white</strong>'},
+  {q:'Codominance vs. incomplete dominance — key difference:',a:'<strong>Codominance</strong>: both alleles fully expressed simultaneously (AB blood type shows both A and B antigens). <strong>Incomplete dominance</strong>: a blended intermediate phenotype (pink flower).'},
+  {q:'A colorblind father and carrier mother. What fraction of sons are colorblind?',a:'X^c Y × X^C X^c. Sons get Y from father and either X^C or X^c from mother. P(colorblind son) = 1/2 of sons = <strong>1/2</strong>.'},
+  {q:'Chi-square test: expected 3:1 ratio in 200 offspring → expected 150 dominant, 50 recessive. Observed: 140, 60. χ²= ?',a:'χ²=(140−150)²/150+(60−50)²/50=100/150+100/50=0.667+2=<strong>2.667</strong>. df=1, critical value=3.84. Fail to reject — not significantly different from 3:1.'},
+  {q:'Polygenic inheritance produces continuous variation because:',a:'<strong>Multiple genes each contribute additively to the phenotype</strong>, producing a bell-shaped distribution. Human height, skin color, and intelligence are polygenic.'},
+  {q:'A linked gene is 20 cM from another. What does this mean?',a:'There is a <strong>20% recombination frequency</strong> between them — crossing over separates these alleles 20% of the time. Map distance in centimorgans = recombination frequency in %.'},
+  {q:'Explain why sex-linked traits appear more frequently in males.',a:'Males are <strong>hemizygous</strong> (XY) — they have only one X chromosome. A single recessive allele on X is expressed because there is no second X to mask it.'},
+  {q:'A test cross crosses an unknown dominant phenotype with:',a:'A <strong>homozygous recessive (aa)</strong> individual. The offspring ratio reveals the genotype: all dominant → AA; 1:1 → Aa.'},
+ ]
+},{subject:'ap-bio',id:'bio-evolution-evidence',level:'ap',icon:'🦕',
+ name:'AP Biology — Evidence for Evolution',
+ tags:['fossil record','comparative anatomy','homologous','analogous','vestigial','biogeography','molecular evidence','cytochrome c','DNA','phylogeny','cladogram'],
+ videos:[
+  {label:'Evidence for Evolution (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/natural-selection/evidence-for-evolution/v/fossil-record-evidence-for-evolution'},
+  {label:'Phylogenetic Trees (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/natural-selection/phylogeny/v/phylogenetic-trees'},
+ ],
+ questions:[
+  {q:'What do homologous structures reveal about two species?',a:'They share a <strong>common ancestor</strong> — the structure evolved in an ancestor and was inherited (possibly modified) by both descendants. Example: human arm, whale flipper, bat wing.'},
+  {q:'Analogous structures demonstrate:',a:'<strong>Convergent evolution</strong> — independent evolution of similar structures in unrelated lineages due to similar selective pressures. Example: wings in birds vs. insects.'},
+  {q:'Vestigial structures are evidence for evolution because:',a:'They are <strong>reduced or non-functional remnants of structures that were functional in ancestors</strong>, indicating descent with modification. Example: human tailbone (coccyx), whale pelvis bones.'},
+  {q:'Biogeography supports evolution because:',a:'Species distribution patterns match <strong>patterns of continental drift and isolation</strong> — closely related species are found on the same landmass or nearby islands, not randomly distributed.'},
+  {q:'Molecular evidence: cytochrome c amino acid sequences are more similar in closely related species. Why does this support common descent?',a:'Random mutations accumulate over time. <strong>Fewer differences = more recent common ancestor</strong>. This molecular clock approach is independent of morphological evidence.'},
+  {q:'A cladogram uses synapomorphies. Define this term.',a:'A <strong>shared derived character</strong> — a trait that evolved in a common ancestor and is shared by all its descendants. Used to group organisms in cladograms.'},
+  {q:'What is the difference between a cladogram and a traditional phylogenetic tree?',a:'A <strong>cladogram</strong> shows branching relationships based on derived characters only. A <strong>phylogenetic tree</strong> may also incorporate time and evolutionary rate. Both show evolutionary relationships.'},
+  {q:'Fossil transitional forms (like Tiktaalik) provide what type of evidence?',a:'<strong>Direct evidence</strong> of evolutionary change — organisms with intermediate characteristics between two groups (fish and tetrapods in Tiktaalik\'s case) demonstrating the transition.'},
+  {q:'Comparative embryology: early embryos of vertebrates show similar structures. What does this suggest?',a:'These shared developmental features suggest <strong>common ancestry</strong> — the developmental genetic pathways were conserved even as adult body plans diverged significantly.'},
+  {q:'The theory of evolution is "just a theory" — respond to this misconception.',a:'In science, "theory" means a <strong>well-substantiated explanation supported by multiple independent lines of evidence</strong>, not a guess or hypothesis. Evolution is the unifying theory of biology.'},
+  {q:'Analogous vs. homologous: a dolphin\'s flipper and a shark\'s pectoral fin are:',a:'<strong>Analogous</strong> — both adapted for swimming but evolved independently. Dolphins are mammals (derived from land ancestors); sharks are fish. Similar function, different origin.'},
+  {q:'How does the existence of endogenous retroviruses in both human and chimpanzee genomes at identical locations support common descent?',a:'These viral DNA insertions are essentially random. <strong>Finding them at identical genomic locations indicates both species inherited them from a common ancestor</strong> after the virus integrated.'},
+ ]
+},{subject:'ap-bio',id:'bio-population-ecology',level:'ap',icon:'🌿',
+ name:'AP Biology — Population Ecology & Community Ecology',
+ tags:['population density','carrying capacity','logistic growth','exponential growth','density dependent','density independent','predation','competition','symbiosis','succession','trophic levels'],
+ videos:[
+  {label:'Population Ecology (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/ecology-ap/population-ecology-ap/v/population-ecology-ck12'},
+  {label:'Community Ecology (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/ecology-ap/community-ecology-ap/v/community-ecology'},
+ ],
+ questions:[
+  {q:'Exponential growth model: dN/dt=rN. What does r represent?',a:'r = <strong>intrinsic rate of natural increase</strong> = birth rate − death rate. When r > 0: population grows. When r < 0: population shrinks.'},
+  {q:'Logistic model: dN/dt=rN[(K−N)/K]. As N→K, what happens to growth rate?',a:'(K−N)/K → 0, so <strong>growth rate approaches zero</strong>. The population stabilizes at K.'},
+  {q:'Density-dependent factors include:',a:'<strong>Competition, predation, parasitism, disease</strong> — effects intensify as population density increases, providing negative feedback that limits population size.'},
+  {q:'Density-independent factors include:',a:'<strong>Weather, natural disasters, temperature extremes</strong> — affect populations regardless of density. Can cause sudden population crashes independent of K.'},
+  {q:'Competitive exclusion principle states:',a:'Two species <strong>cannot occupy the same ecological niche indefinitely</strong>. One will competitively exclude the other. If they coexist, they must partition the niche (resource partitioning).'},
+  {q:'A food web with 4 trophic levels: grass → rabbit → fox → eagle. If foxes are removed, predict two effects.',a:'(1) <strong>Rabbit population increases</strong> (released from predation). (2) <strong>Grass population decreases</strong> (overgrazing by rabbits). This is a trophic cascade.'},
+  {q:'r-strategists vs. K-strategists: compare reproductive strategies.',a:'<strong>r-strategists</strong>: many offspring, little parental care, early maturity, short lifespan — maximize reproductive rate. <strong>K-strategists</strong>: few offspring, intensive parental investment, long lifespan — maximize offspring quality.'},
+  {q:'Primary productivity vs. secondary productivity:',a:'<strong>Primary</strong>: energy fixed by autotrophs via photosynthesis. <strong>Secondary</strong>: energy assimilated by heterotrophs from consuming other organisms. Secondary is always less (10% rule).'},
+  {q:'The intermediate disturbance hypothesis predicts:',a:'Species diversity is <strong>highest at intermediate levels of disturbance</strong> — too little disturbance allows competitive exclusion; too much prevents recolonization. Moderate disturbance maintains a diverse mosaic.'},
+  {q:'Mutualistic mycorrhizal fungi and plant roots: describe the exchange.',a:'Fungi receive <strong>carbohydrates (sugars)</strong> from the plant. The plant receives <strong>water and mineral nutrients</strong> (especially phosphorus) from the fungal hyphae network.'},
+  {q:'Metapopulation theory describes:',a:'A <strong>population of populations</strong> connected by immigration and emigration. Local extinction of a subpopulation can be rescued by colonization from another. Important for conservation biology.'},
+  {q:'Explain why coral reefs are highly productive despite existing in nutrient-poor ("oceanic desert") water.',a:'Coral reefs depend heavily on <strong>mutualistic symbiosis with zooxanthellae</strong> (photosynthetic algae) living in coral tissue, plus tight nutrient cycling with minimal loss. High biodiversity and efficient recycling compensate for low external nutrients.'},
+ ]
+},{subject:'ap-bio',id:'bio-human-impact',level:'ap',icon:'🌎',
+ name:'AP Biology — Human Impact & Conservation',
+ tags:['biodiversity','habitat fragmentation','invasive species','extinction','conservation','ecosystem services','eutrophication','bioaccumulation','biomagnification','climate change','sustainability'],
+ videos:[
+  {label:'Biodiversity & Conservation (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/ecology-ap/biodiversity-ap/v/biodiversity-and-natural-selection'},
+  {label:'Human Impact on Ecosystems',url:'https://www.khanacademy.org/science/ap-biology/ecology-ap/human-impact-on-ecosystems/v/human-impact-on-ecosystems'},
+ ],
+ questions:[
+  {q:'Habitat fragmentation threatens species by:',a:'Breaking continuous habitat into smaller, isolated patches — reducing carrying capacity, limiting gene flow, creating edge effects, and <strong>increasing extinction risk</strong> through isolation.'},
+  {q:'Invasive species succeed because they often:',a:'<strong>Lack natural predators, competitors, or pathogens</strong> in the new environment. They may also be generalists that reproduce quickly. Example: zebra mussels, kudzu, cane toads.'},
+  {q:'Biomagnification differs from bioaccumulation in that:',a:'<strong>Bioaccumulation</strong>: buildup of a toxin (e.g., DDT) in one organism over time. <strong>Biomagnification</strong>: concentration of toxin <em>increases</em> at each trophic level because predators eat many prey. Top predators get the highest doses.'},
+  {q:'Eutrophication is triggered by what nutrient, and what is the ecological consequence?',a:'Excess <strong>nitrogen and phosphorus</strong> from agricultural runoff → algal bloom → algae die → decomposers deplete O₂ → <strong>hypoxic dead zone</strong> kills fish and invertebrates.'},
+  {q:'Ecosystem services include:',a:'<strong>Provisioning</strong> (food, water, timber), <strong>Regulating</strong> (climate, flood control, pollination), <strong>Cultural</strong> (recreation, spiritual), <strong>Supporting</strong> (nutrient cycling, soil formation). All depend on biodiversity.'},
+  {q:'The extinction rate today is estimated to be how many times the background rate?',a:'<strong>100–1000 times the background rate</strong> — often called the sixth mass extinction. Driven by habitat loss, overexploitation, invasive species, pollution, and climate change.'},
+  {q:'Minimum viable population (MVP) concept:',a:'The <strong>smallest population size</strong> that has a reasonable chance of persisting long-term despite environmental variation, demographic stochasticity, and genetic problems. Below MVP, extinction risk is very high.'},
+  {q:'Why do island species have disproportionately high extinction rates?',a:'Islands have small population sizes, limited habitat, and no land connection for recolonization. <strong>Evolutionary history of reduced fear of predators</strong> makes them vulnerable to introduced predators.'},
+  {q:'Conservation corridors help fragmented populations by:',a:'Allowing <strong>gene flow and recolonization</strong> between isolated habitat patches — reducing inbreeding, maintaining genetic diversity, and allowing recovery after local extinction.'},
+  {q:'Deforestation in the Amazon affects global climate because:',a:'Forests sequester carbon dioxide, release oxygen, and <strong>drive regional precipitation cycles</strong> (transpiration releases water vapor). Deforestation releases stored carbon and disrupts rainfall patterns globally.'},
+  {q:'Explain the ecological principle: "you can\'t do just one thing."',a:'Ecosystems are <strong>highly interconnected</strong> — changing one component cascades through the system. Removing a predator, adding a toxin, or changing one species\' abundance triggers ripple effects throughout trophic levels.'},
+  {q:'Three main strategies for biodiversity conservation:',a:'(1) <strong>Protected areas</strong> (national parks, reserves). (2) <strong>Ex situ conservation</strong> (zoos, seed banks). (3) <strong>Restoration ecology</strong> (re-establishing degraded ecosystems). All three are needed.'},
+ ]
+},{subject:'ap-bio',id:'bio-plant-physiology',level:'ap',icon:'🌱',
+ name:'AP Biology — Plant Biology & Physiology',
+ tags:['plant hormones','auxin','gibberellin','cytokinin','abscisic acid','ethylene','phototropism','gravitropism','transpiration','xylem','phloem','stomata','guard cells','alternation of generations'],
+ videos:[
+  {label:'Plant Hormones (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/plant-biology'},
+  {label:'Plant Transport (Khan Academy)',url:'https://www.khanacademy.org/science/ap-biology/plant-biology/plant-transport-ap/v/plant-water-transport-ap-bio'},
+ ],
+ questions:[
+  {q:'Auxin causes phototropism by:',a:'Migrating to the <strong>shaded side of the shoot</strong>, causing cells there to elongate more than the lit side — bending the shoot toward light.'},
+  {q:'Gibberellins primarily affect:',a:'<strong>Stem elongation, seed germination, and fruit development</strong>. They promote cell elongation and division. Example: dwarf plants are deficient in gibberellins.'},
+  {q:'Abscisic acid (ABA) causes stomata to:',a:'<strong>Close</strong>. Under water stress, ABA triggers guard cells to lose turgor, closing the stomatal pore and reducing water loss through transpiration.'},
+  {q:'Ethylene causes:',a:'<strong>Fruit ripening, leaf abscission (dropping), and flower senescence</strong>. It is unique among plant hormones in being a gas, allowing it to act as a volatile signal.'},
+  {q:'Transpiration pull (cohesion-tension theory) moves water through the xylem by:',a:'Water evaporates from leaves (transpiration) → creates tension → pulls water column up through xylem by <strong>cohesion</strong> (H-bonding between water molecules) and adhesion to xylem walls.'},
+  {q:'Phloem transport (pressure flow hypothesis):',a:'Sugar loaded into phloem at the source (leaves) increases osmotic pressure → water enters → <strong>positive pressure pushes sugar-rich sap toward sink</strong> (roots, fruits). Requires energy for active loading.'},
+  {q:'Guard cells open stomata when:',a:'<strong>K⁺ ions are actively pumped into guard cells</strong> → water follows by osmosis → guard cells become turgid → pore opens. Light triggers K⁺ pumping.'},
+  {q:'Alternation of generations in plants involves:',a:'Alternation between <strong>diploid sporophyte</strong> (produces spores by meiosis) and <strong>haploid gametophyte</strong> (produces gametes by mitosis). In flowering plants, the sporophyte dominates.'},
+  {q:'C4 plants (maize, sugarcane) use bundle sheath cells to:',a:'<strong>Concentrate CO₂</strong> around RuBisCO — minimizing photorespiration. CO₂ is first fixed in mesophyll as C4 compounds, then released in bundle sheath cells at high concentration.'},
+  {q:'Mycorrhizal associations increase plant fitness by:',a:'Extending the effective root surface area enormously, dramatically increasing <strong>phosphorus and water absorption</strong>. In return, plants supply the fungi with carbohydrates.'},
+  {q:'Apical dominance is caused by:',a:'<strong>Auxin produced at the shoot apex</strong> suppressing lateral bud growth. Removing the apex (pruning) reduces auxin → lateral buds activate → bushier plant. Cytokinin counteracts this.'},
+  {q:'Three adaptations of xerophytes (desert plants):',a:'(1) <strong>Thick waxy cuticle</strong> (reduces water loss). (2) <strong>Sunken stomata</strong> (reduces evaporation). (3) <strong>CAM metabolism</strong> (open stomata at night, store CO₂, do Calvin Cycle during day).'},
+ ]
+},
+
+// ============================================================
+// AP CHEMISTRY — 5 new dense topics
+// ============================================================
+{subject:'ap-chem',id:'chem-periodic-trends',level:'ap',icon:'⚛️',
+ name:'AP Chemistry — Periodic Trends & Electron Configuration',
+ tags:['atomic radius','ionization energy','electron affinity','electronegativity','shielding','effective nuclear charge','Zeff','Aufbau','Hund','Pauli','exceptions Cr Cu'],
+ videos:[
+  {label:'Periodic Trends (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:atomic-structure-and-properties/x2eef969c74e0d802:periodic-trends/v/periodic-table-trends-atomic-radius'},
+  {label:'Electron Configuration (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:atomic-structure-and-properties/x2eef969c74e0d802:electron-configurations/v/electron-configurations'},
+ ],
+ questions:[
+  {q:'Effective nuclear charge (Zeff) = ?',a:'Zeff = Z − shielding constant (S). <strong>Zeff = Z − S</strong>. Core electrons shield outer electrons from the full nuclear charge; Zeff is the net positive charge felt by valence electrons.'},
+  {q:'Atomic radius increases down a group because:',a:'Each period adds a <strong>new electron shell</strong>, increasing the distance between valence electrons and the nucleus. Increased shielding also reduces the effective nuclear pull on valence electrons.'},
+  {q:'First ionization energy decreases down a group because:',a:'Valence electrons are <strong>farther from the nucleus and more shielded</strong> — easier to remove. The trend across a period (left to right) increases because Zeff increases.'},
+  {q:'Anomaly: O has lower first IE than N. Why?',a:'N has a half-filled 2p (↑ ↑ ↑) subshell with extra stability. O must pair one 2p electron (↑↓ ↑ ↑) — the pairing repulsion makes it <strong>easier to remove one electron from O</strong>.'},
+  {q:'Write the electron configuration for Fe (Z=26).',a:'<strong>[Ar] 3d⁶ 4s²</strong>'},
+  {q:'Write the electron configuration for Fe²⁺.',a:'Remove 2 electrons from the highest-energy subshell (4s first). <strong>[Ar] 3d⁶</strong>'},
+  {q:'Why do Cr and Cu have anomalous electron configurations?',a:'Cr: [Ar] 3d⁵ 4s¹ (not 3d⁴ 4s²). Cu: [Ar] 3d¹⁰ 4s¹ (not 3d⁹ 4s²). <strong>Half-filled and fully-filled d subshells have extra stability</strong>, favoring the electron shift from 4s to 3d.'},
+  {q:'Explain why anions are larger than the parent atom.',a:'Gaining electrons adds to the same shell without increasing nuclear charge. <strong>More electron-electron repulsion expands the electron cloud</strong> → larger radius.'},
+  {q:'Electronegativity trend: highest in which part of the periodic table?',a:'<strong>Upper right (excluding noble gases)</strong>. F has the highest electronegativity (3.98). Increases across a period (more nuclear charge) and decreases down a group (electrons farther away).'},
+  {q:'Pauli Exclusion Principle states:',a:'<strong>No two electrons in an atom can have the same four quantum numbers</strong>. Practically: each orbital holds at most 2 electrons with opposite spins (↑↓).'},
+  {q:'How many orbitals are in a d subshell? How many electrons can it hold?',a:'<strong>5 orbitals</strong>, each holding 2 electrons = <strong>10 electrons maximum</strong>. The five d orbitals have the same energy (degenerate) in a free atom.'},
+  {q:'Second ionization energy is always greater than the first because:',a:'After the first electron is removed, the remaining electrons are <strong>held more tightly</strong> (same nuclear charge, fewer electrons, greater Zeff per electron). Large jumps occur when you remove a core electron.'},
+ ]
+},{subject:'ap-chem',id:'chem-bonding-structure',level:'ap',icon:'🔗',
+ name:'AP Chemistry — Bonding, Structure & IMF',
+ tags:['Lewis structure','formal charge','resonance','VSEPR','hybridization','sp sp2 sp3','sigma pi bonds','molecular polarity','London dispersion','dipole-dipole','hydrogen bonding','network solid'],
+ videos:[
+  {label:'Lewis Structures (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:molecular-and-ionic-compound-structure-and-properties/x2eef969c74e0d802:lewis-diagrams/v/lewis-structures'},
+  {label:'VSEPR (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:molecular-and-ionic-compound-structure-and-properties/x2eef969c74e0d802:vsepr/v/vsepr-for-5-domains'},
+ ],
+ questions:[
+  {q:'Draw the Lewis structure for SO₃. How many resonance structures are there?',a:'S in center with 3 double bonds to O (and formal charges balancing). <strong>3 resonance structures</strong> — each places the double bond on a different O. The actual structure is the resonance hybrid.'},
+  {q:'Formal charge = ?',a:'FC = (valence electrons) − (non-bonding electrons) − ½(bonding electrons). <strong>FC = V − N − B/2</strong>. The preferred Lewis structure minimizes formal charges.'},
+  {q:'BF₃: geometry and polarity?',a:'3 bonding pairs, 0 lone pairs. <strong>Trigonal planar</strong>, bond angles 120°. Despite polar B−F bonds, the symmetric geometry causes dipoles to cancel → <strong>nonpolar</strong>.'},
+  {q:'SF₆ geometry:',a:'6 bonding pairs, 0 lone pairs. <strong>Octahedral</strong>, 90° bond angles. Nonpolar (symmetric).'},
+  {q:'Hybridization of carbon in CH₄, C₂H₄, and C₂H₂:',a:'CH₄: <strong>sp³</strong> (4 single bonds). C₂H₄: <strong>sp²</strong> (double bond, 3 regions). C₂H₂: <strong>sp</strong> (triple bond, 2 regions).'},
+  {q:'A σ bond vs. π bond:',a:'<strong>σ bond</strong>: head-on orbital overlap along the internuclear axis — in ALL bonds (single and multiple). <strong>π bond</strong>: sideways p-orbital overlap — only in double and triple bonds. Rotation around π bonds is restricted.'},
+  {q:'Why does HF have a much higher boiling point than HCl despite similar molar mass?',a:'HF has <strong>hydrogen bonding</strong> (H bonded to F, the most electronegative element). HCl has only dipole-dipole forces. H-bonds are stronger → more energy required to vaporize HF.'},
+  {q:'London dispersion forces (LDF) exist between:',a:'<strong>All molecules</strong> — even nonpolar ones. They result from temporary dipoles caused by electron movement. Strength increases with more electrons (larger molar mass) and larger molecular surface area.'},
+  {q:'Why is I₂ a solid at room temperature while Cl₂ is a gas?',a:'Both are nonpolar diatomics, but I₂ has <strong>far more electrons → stronger LDF</strong>. The stronger intermolecular forces require more energy to overcome, making I₂ solid at room temperature.'},
+  {q:'Resonance structures: does SO₄²⁻ have a unique Lewis structure?',a:'No — SO₄²⁻ has <strong>4 equivalent resonance structures</strong>, each with one double bond. The actual bond length is intermediate between S−O single and double bonds.'},
+  {q:'Why can\'t we draw a Lewis structure for XeF₄ following the octet rule?',a:'Xe is in Period 3+ and can expand its octet using <strong>d orbitals</strong>. XeF₄ has 4 bonding pairs + 2 lone pairs on Xe = 6 electron pairs total → <strong>square planar</strong> molecular geometry.'},
+  {q:'What is the shape and polarity of H₂O? Explain the bond angle.',a:'2 bonding pairs + 2 lone pairs → <strong>bent geometry</strong>, ~104.5°. The two lone pairs repel more strongly than bonding pairs, compressing the angle below tetrahedral (109.5°). Net dipole → <strong>polar molecule</strong>.'},
+ ]
+},{subject:'ap-chem',id:'chem-reaction-types',level:'ap',icon:'⚗️',
+ name:'AP Chemistry — Reaction Types & Prediction',
+ tags:['synthesis','decomposition','single replacement','double replacement','combustion','acid-base','redox','precipitation','net ionic','activity series','solubility rules'],
+ videos:[
+  {label:'Types of Chemical Reactions (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:chemical-reactions/x2eef969c74e0d802:types-of-chemical-reactions/v/reactions-in-aqueous-solution'},
+  {label:'Redox Reactions (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:chemical-reactions/x2eef969c74e0d802:oxidation-reduction-reactions/v/introduction-to-oxidation-states'},
+ ],
+ questions:[
+  {q:'Write the net ionic equation for mixing NaCl(aq) and AgNO₃(aq).',a:'Na⁺, Cl⁻, Ag⁺, NO₃⁻ in solution. AgCl is insoluble. Spectator ions: Na⁺, NO₃⁻. Net ionic: <strong>Ag⁺(aq) + Cl⁻(aq) → AgCl(s)</strong>'},
+  {q:'Strong acids (fully ionize in water): name the six.',a:'HCl, HBr, HI, H₂SO₄, HNO₃, HClO₄. <strong>These 6 must be memorized.</strong> All others are weak acids.'},
+  {q:'Assign oxidation states in Cr₂O₇²⁻.',a:'Let Cr=x. 2x+7(−2)=−2 → 2x=12 → <strong>x=+6</strong>'},
+  {q:'Balance the redox reaction in acidic solution: MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺',a:'Half-reactions: Mn: MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O. Fe: Fe²⁺→Fe³⁺+e⁻. Multiply Fe by 5. Balance: <strong>MnO₄⁻+8H⁺+5Fe²⁺→Mn²⁺+5Fe³⁺+4H₂O</strong>'},
+  {q:'Combustion of C₄H₁₀ (butane) produces:',a:'C₄H₁₀ + 13/2 O₂ → 4CO₂ + 5H₂O. Multiply by 2: <strong>2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</strong>'},
+  {q:'Predict the products of the double displacement reaction: BaCl₂ + Na₂SO₄ → ?',a:'Ba²⁺ + SO₄²⁻ → BaSO₄(s) precipitate. <strong>BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl</strong>'},
+  {q:'Activity series: Zn is above Cu. What happens when Zn metal is placed in CuSO₄ solution?',a:'More active Zn displaces Cu. <strong>Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)</strong>. Zinc dissolves; copper deposits.'},
+  {q:'Neutralization: H₃PO₄ + 3NaOH → ? (complete neutralization)',a:'<strong>Na₃PO₄ + 3H₂O</strong>. All three acidic H⁺ ions are neutralized by OH⁻.'},
+  {q:'What is a spectator ion?',a:'An ion present in solution that does <strong>not participate in the chemical reaction</strong> — it appears unchanged on both sides of the complete ionic equation and is omitted from the net ionic equation.'},
+  {q:'Disproportionation reaction: one element is simultaneously oxidized and reduced. Give an example.',a:'<strong>Cl₂ + 2NaOH → NaCl + NaOCl + H₂O</strong>. Cl goes from 0 to −1 (NaCl, reduced) and 0 to +1 (NaOCl, oxidized).'},
+  {q:'Solubility rule: all nitrate salts are:',a:'<strong>Soluble</strong>. No exceptions. This is one of the most useful solubility rules — if you have NO₃⁻, the salt dissolves.'},
+  {q:'Lewis acid-base theory: in AlCl₃ + Cl⁻ → AlCl₄⁻, identify the Lewis acid and Lewis base.',a:'AlCl₃ <strong>accepts</strong> an electron pair from Cl⁻ → AlCl₃ is the <strong>Lewis acid</strong>. Cl⁻ <strong>donates</strong> the electron pair → Cl⁻ is the <strong>Lewis base</strong>.'},
+ ]
+},{subject:'ap-chem',id:'chem-thermochem-entropy',level:'ap',icon:'🌡️',
+ name:'AP Chemistry — Thermochemistry & Entropy',
+ tags:['calorimetry','specific heat','heat of fusion','heat of vaporization','bond enthalpy','Hess law','standard enthalpy','entropy','Gibbs free energy','spontaneity','temperature dependence'],
+ videos:[
+  {label:'Thermochemistry (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:thermodynamics/x2eef969c74e0d802:thermochemistry/v/enthalpy'},
+  {label:'Gibbs Free Energy (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:thermodynamics/x2eef969c74e0d802:gibbs-free-energy/v/gibbs-free-energy-and-spontaneous-reactions'},
+ ],
+ questions:[
+  {q:'50g of water (c=4.18 J/g°C) is heated from 25°C to 75°C. How much heat is absorbed?',a:'q=mcΔT=50·4.18·50=<strong>10,450 J = 10.45 kJ</strong>'},
+  {q:'Given: N₂+O₂→2NO, ΔH=+180 kJ. Find ΔH for NO→½N₂+½O₂.',a:'Reverse and halve: ΔH=<strong>−90 kJ</strong>'},
+  {q:'ΔHrxn from bond enthalpies: H₂+Cl₂→2HCl. BEs: H−H=432, Cl−Cl=243, H−Cl=431 kJ/mol.',a:'Bonds broken: 432+243=675. Bonds formed: 2×431=862. ΔH=675−862=<strong>−187 kJ/mol</strong>'},
+  {q:'Which process has ΔS>0: (a) ice melts (b) gas compressed (c) protein folds?',a:'<strong>(a) ice melts</strong> — solid→liquid increases disorder. (b) compression decreases volume, decreases disorder, ΔS<0. (c) folding creates order, ΔS<0.'},
+  {q:'ΔH=−200 kJ, ΔS=−0.3 kJ/K. At T=500K, is the reaction spontaneous?',a:'ΔG=ΔH−TΔS=−200−500(−0.3)=−200+150=<strong>−50 kJ</strong>. ΔG<0 → <strong>spontaneous</strong>'},
+  {q:'At what temperature does ΔG=0 for the reaction above?',a:'0=−200+T(−0.3) → T=200/0.3=<strong>667 K</strong>. Below 667K: spontaneous; above: non-spontaneous.'},
+  {q:'Standard enthalpy of formation (ΔHf°) of O₂(g):',a:'<strong>Zero</strong> — by definition, ΔHf° of any element in its standard state is 0.'},
+  {q:'ΔHrxn from ΔHf° values: use the formula.',a:'ΔHrxn = Σ n·ΔHf°(products) − Σ m·ΔHf°(reactants). <strong>Products minus reactants, weighted by stoichiometric coefficients.</strong>'},
+  {q:'Why is entropy of a gas generally much higher than a liquid or solid?',a:'Gas molecules have <strong>much greater freedom of movement</strong> (translational, rotational, vibrational) and occupy much larger volumes. More microstates = more entropy.'},
+  {q:'The relationship between ΔG° and K is: ΔG°=−RT ln K. If K=1, ΔG°=?',a:'ln(1)=0 → <strong>ΔG°=0</strong>. At equilibrium under standard conditions, the reaction has no tendency to go in either direction.'},
+  {q:'A reaction has ΔH<0 and ΔS>0. What can you say about spontaneity?',a:'<strong>Always spontaneous at all temperatures</strong>. ΔG=ΔH−TΔS: both terms are negative (or become more negative as T increases) → ΔG<0 always.'},
+  {q:'Specific heat of metals is lower than water. What does this mean practically?',a:'Metals <strong>heat up and cool down faster</strong> per joule added/removed. Water\'s high specific heat makes it an excellent thermal buffer in biological systems and climate regulation.'},
+ ]
+},{subject:'ap-chem',id:'chem-equilibrium-full',level:'ap',icon:'⚖️',
+ name:'AP Chemistry — Chemical Equilibrium & Le Chatelier',
+ tags:['equilibrium expression','Kc','Kp','reaction quotient Q','ICE table','Le Chatelier','shifting equilibrium','temperature effect','pressure effect','catalyst','Haber process'],
+ videos:[
+  {label:'Chemical Equilibrium (Khan Academy)',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:equilibrium/x2eef969c74e0d802:chemical-equilibrium/v/forward-and-reverse-reaction-rates'},
+  {label:'Le Chatelier\'s Principle',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:equilibrium/x2eef969c74e0d802:le-chateliers-principle/v/le-chatelier-s-principle'},
+ ],
+ questions:[
+  {q:'Write the equilibrium expression for: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)',a:'K = <strong>[SO₃]²/([SO₂]²[O₂])</strong>'},
+  {q:'ICE table: H₂(g)+I₂(g)⇌2HI(g), Kc=49, initial [H₂]=[I₂]=1.0M, [HI]=0. Find equilibrium concentrations.',a:'Let x=change in H₂. At eq: (2x)²/((1−x)²)=49. 2x/(1−x)=7. 2x=7−7x. 9x=7. x=7/9≈0.778. [H₂]=[I₂]=0.222M, [HI]=2(0.778)=<strong>1.556M</strong>'},
+  {q:'Q vs K: if Q<K, in which direction does the reaction proceed?',a:'Q<K means <strong>too little product relative to equilibrium</strong> → reaction proceeds <strong>forward</strong> (toward products) until Q=K.'},
+  {q:'Adding more of a reactant to a system at equilibrium: Le Chatelier prediction?',a:'System <strong>shifts right (toward products)</strong> to partially counteract the stress. New equilibrium has more product, but K is unchanged.'},
+  {q:'Increasing pressure on N₂+3H₂⇌2NH₃: effect?',a:'4 mol gas → 2 mol gas. High pressure <strong>favors fewer moles of gas → shifts right → more NH₃</strong>. This is exploited in the Haber process.'},
+  {q:'Adding a catalyst to an equilibrium system:',a:'<strong>No change in equilibrium position</strong>. The catalyst speeds up both forward and reverse reactions equally. Equilibrium is reached faster, but the same equilibrium concentrations result.'},
+  {q:'For an endothermic reaction (ΔH>0), increasing temperature:',a:'<strong>Shifts equilibrium toward products</strong> (heat can be thought of as a reactant; adding it drives the reaction forward) and <strong>increases K</strong>.'},
+  {q:'The Haber process: N₂+3H₂⇌2NH₃, ΔH=−92 kJ. Optimal conditions?',a:'High pressure (favors NH₃ side), moderate temperature (high T increases rate but shifts equilibrium left — a compromise ~400-500°C), and an <strong>iron catalyst</strong>.'},
+  {q:'Kp vs. Kc relationship:',a:'Kp = Kc(RT)^Δn where Δn = moles of gaseous products − moles of gaseous reactants. If <strong>Δn=0, Kp=Kc</strong>.'},
+  {q:'For the solubility equilibrium CaF₂(s)⇌Ca²⁺(aq)+2F⁻(aq), write Ksp.',a:'Ksp = [Ca²⁺][F⁻]²  (CaF₂ is a pure solid — omitted from expression). <strong>No CaF₂ in Ksp expression.</strong>'},
+  {q:'At 25°C, K=1×10⁻³⁰. Describe the position of equilibrium.',a:'Extremely small K → equilibrium lies <strong>far to the left</strong> — overwhelmingly reactants. Products form only in negligible amounts.'},
+  {q:'Removing a product from an equilibrium system (Le Chatelier):',a:'System <strong>shifts right to replace the removed product</strong>. This is used industrially to drive reactions to completion (e.g., removing NH₃ in Haber process by liquefaction).'},
+ ]
+}
+
+];
+
+// Push all extra topics into practiceTopics
+if(typeof practiceTopics !== 'undefined') {
+  extra.forEach(function(t){ practiceTopics.push(t); });
+}
+})();
