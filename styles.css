@@ -990,6 +990,148 @@
       color: var(--muted); margin-bottom: 12px; display: none;
     }
     .quiz-explanation.show { display: block; animation: fadeIn .2s ease; }
+
+    /* ============================================================
+       SEARCH-FIRST HOME  (#panel-home)
+       ============================================================ */
+    #panel-home { min-height: calc(100vh - var(--nav-h) - var(--tab-h)); display: none; }
+    #panel-home.active { display: flex; flex-direction: column; }
+
+    .sh-hero {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-start;
+      padding: 48px 20px 32px;
+      min-height: calc(100vh - var(--nav-h) - var(--tab-h));
+      gap: 0;
+    }
+    .sh-brand {
+      font-size: .7rem; font-weight: 800; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--accent); opacity: .7;
+      margin-bottom: 10px;
+    }
+    .sh-tagline {
+      font-size: 2rem; font-weight: 800; color: var(--text);
+      text-align: center; line-height: 1.2; margin-bottom: 28px;
+    }
+    @media (max-width: 600px) {
+      .sh-hero { padding: 32px 16px 24px; }
+      .sh-tagline { font-size: 1.45rem; }
+    }
+
+    /* Search box */
+    .sh-search-wrap { width: 100%; max-width: 680px; }
+    .sh-search-box {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      transition: border-color .18s, box-shadow .18s;
+      box-shadow: 0 2px 16px rgba(79,70,229,.06);
+    }
+    .sh-search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(79,70,229,.13), 0 4px 24px rgba(79,70,229,.12);
+    }
+    .sh-search-icon { font-size: 1.1rem; color: var(--muted); flex-shrink: 0; }
+    .sh-input {
+      flex: 1; border: none; background: transparent; outline: none;
+      font-size: 1.05rem; color: var(--text); font-family: inherit;
+      min-width: 0;
+    }
+    .sh-input::placeholder { color: var(--muted); }
+    .sh-clear {
+      background: none; border: none; cursor: pointer; color: var(--muted);
+      font-size: 1rem; padding: 2px 4px; border-radius: 50%;
+      transition: color .15s, background .15s; flex-shrink: 0;
+      display: none;
+    }
+    .sh-clear:hover { color: var(--text); background: var(--surface2); }
+    .sh-clear.visible { display: block; }
+
+    /* Chips */
+    .sh-chips {
+      display: flex; gap: 7px; flex-wrap: wrap;
+      justify-content: center; margin-top: 14px;
+    }
+    .sh-chip {
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 999px; padding: 5px 13px;
+      font-size: .75rem; cursor: pointer; transition: all .15s;
+      white-space: nowrap;
+    }
+    .sh-chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Math result / topic results */
+    #shMathResult .card { margin-bottom: 0; }
+    .sh-topic-row {
+      width: 100%; max-width: 680px; margin-top: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    }
+    .sh-topic-chip {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 14px; font-size: .78rem;
+      color: var(--text); cursor: pointer; transition: all .15s;
+      text-align: left; display: flex; flex-direction: column; gap: 2px;
+      max-width: 220px;
+    }
+    .sh-topic-chip:hover { border-color: var(--accent); background: var(--surface); }
+    .sh-topic-chip strong { font-size: .72rem; color: var(--accent); font-weight: 700; }
+    .sh-topic-more {
+      font-size: .75rem; color: var(--accent); cursor: pointer;
+      padding: 7px 14px; align-self: center;
+    }
+    .sh-topic-more:hover { text-decoration: underline; }
+
+    /* Quick-launch grid */
+    .sh-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px; width: 100%; max-width: 680px; margin-top: 28px;
+    }
+    @media (max-width: 700px) { .sh-tools-grid { grid-template-columns: repeat(5, 1fr); gap: 7px; } }
+    @media (max-width: 480px) { .sh-tools-grid { grid-template-columns: repeat(4, 1fr); } }
+    .sh-tool-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      transition: border-color .15s, box-shadow .15s, transform .12s;
+    }
+    .sh-tool-card:hover {
+      border-color: var(--accent); transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(79,70,229,.13);
+    }
+    .sh-tool-icon { font-size: 1.3rem; }
+    .sh-tool-name { font-size: .7rem; font-weight: 700; color: var(--text); }
+    .sh-tool-sub  { font-size: .58rem; color: var(--muted); line-height: 1.3; text-align: center; }
+
+    /* Dashboard strip */
+    .sh-dash-strip {
+      display: flex; gap: 10px; width: 100%; max-width: 680px;
+      margin-top: 20px; flex-wrap: wrap;
+    }
+    .sh-dash-tile {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 10px;
+      flex: 1; min-width: 120px;
+    }
+    .sh-streak-tile { flex: 0 0 auto; }
+    .sh-exam-tile   { flex: 1; min-width: 140px; flex-direction: column; align-items: flex-start; }
+    .sh-tip-tile    { flex: 2; min-width: 180px; flex-direction: column; align-items: flex-start; }
+    @media (max-width: 540px) {
+      .sh-dash-strip { flex-direction: column; }
+      .sh-dash-tile  { flex: none; width: 100%; }
+    }
+
+    /* collapse search results area when empty */
+    #shMathResult:empty,
+    #shTopicResults:empty { display: none !important; }
+
+    /* hide the tool grid + dash strip while typing */
+    .sh-hero.has-results .sh-tools-grid,
+    .sh-hero.has-results .sh-dash-strip { display: none; }
+    .sh-hero.has-results .sh-chips { display: none; }
     .quiz-explanation strong { color: var(--text); }
     .quiz-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .quiz-next-btn {

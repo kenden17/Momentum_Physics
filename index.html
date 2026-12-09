@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"/>
 <meta name="theme-color" content="#151828" media="(prefers-color-scheme:dark)"/>
-<title>Momentum ? Your All-Class Study Hub</title>
+<title>Momentum Your All-Class Study Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -430,9 +430,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
   <span class="nav-brand" id="navBrand">Momentum</span>
   <div class="nav-links">
     <button class="nav-link" data-panel="practice"    onclick="showPanel('practice')">Practice</button>
-    <button class="nav-link" data-panel="home"        onclick="showPanel('home')">Dashboard</button>
-    <button class="nav-link" data-panel="classes"     onclick="showPanel('classes')">Classes</button>
-    <button class="nav-link" data-panel="guides"      onclick="showPanel('guides')">Guides</button>
+    <button class="nav-link" data-panel="home"        onclick="showPanel('home')">Home</button>
     <button class="nav-link" data-panel="formulas"    onclick="showPanel('formulas')">Formulas</button>
     <button class="nav-link" data-panel="timer"       onclick="showPanel('timer')">Timer</button>
     <button class="nav-link" data-panel="countdown"   onclick="showPanel('countdown')">Countdown</button>
@@ -447,8 +445,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
 <!-- BOTTOM TAB BAR -->
 <nav class="tab-bar" role="navigation" aria-label="Bottom navigation">
   <button class="tab-btn" data-panel="practice"    onclick="showPanel('practice')"><span class="tab-icon"></span><span class="tab-label">Practice</span></button>
-  <button class="tab-btn" data-panel="home"        onclick="showPanel('home')"><span class="tab-icon"></span><span class="tab-label">Dashboard</span></button>
-  <button class="tab-btn" data-panel="classes"     onclick="showPanel('classes')"><span class="tab-icon"></span><span class="tab-label">Classes</span></button>
+  <button class="tab-btn" data-panel="home"        onclick="showPanel('home')"><span class="tab-icon">&#x2315;</span><span class="tab-label">Home</span></button>
   <button class="tab-btn" data-panel="formulas"    onclick="showPanel('formulas')"><span class="tab-icon">&#x03A3;</span><span class="tab-label">Formulas</span></button>
   <button class="tab-btn" id="moreTabBtn"><span class="tab-icon">&#x22EF;</span><span class="tab-label">More</span></button>
 </nav>
@@ -476,93 +473,118 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
 
 <!-- HOME -->
 <div class="page-panel" id="panel-home">
-  <div class="dash-grid">
-    <div class="dash-hero">
-      <div class="dash-hero-top">
-        <div>
-          <div class="dash-hero-greeting" id="dashGreeting">Good morning.</div>
-          <div class="dash-hero-date" id="dashDateStr"></div>
-        </div>
-        <div class="dash-hero-day">
-          <div class="date-day" id="dashDay"></div>
-          <div class="date-rest" id="dashDateLabel"></div>
-        </div>
+
+  <!-- SEARCH HERO -->
+  <div class="sh-hero" id="shHero">
+    <div class="sh-brand">Momentum</div>
+    <div class="sh-tagline" id="shGreeting">Good morning.</div>
+
+    <div class="sh-search-wrap">
+      <div class="sh-search-box" id="shSearchBox">
+        <span class="sh-search-icon">&#x2315;</span>
+        <input id="homeSearch" class="sh-input" type="text"
+          autocomplete="off" spellcheck="false"
+          placeholder="Search topics, solve math, open any tool&hellip;"
+          oninput="homeSearchInput(this.value)"
+          onkeydown="homeSearchKey(event)"
+          aria-label="Unified search" />
+        <button class="sh-clear" id="shClear" onclick="homeSearchClear()" aria-label="Clear search">&#x2715;</button>
       </div>
-      <div class="dash-next-exam">
-        <div>
-          <div class="dash-next-exam-label">Next AP Exam</div>
-          <div class="dash-next-exam-days" id="dashNextDays">&#x2014;</div>
-          <div style="font-size:.6rem;opacity:.7;text-align:center;">days</div>
-        </div>
-        <div style="flex:1;min-width:0;">
-          <div class="dash-next-exam-name" id="dashNextName">loading&#x2026;</div>
-        </div>
+      <div class="sh-chips" id="shChips">
+        <button class="sh-chip" onclick="homeSearchSet('derivative of x^2')">d/dx&nbsp;x&sup2;</button>
+        <button class="sh-chip" onclick="homeSearchSet('integral of sin(x)')">&#x222B; sin x</button>
+        <button class="sh-chip" onclick="homeSearchSet('solve 2x+5=13')">solve&nbsp;2x+5=13</button>
+        <button class="sh-chip" onclick="homeSearchSet('15% of 80')">15% of 80</button>
+        <button class="sh-chip" onclick="homeSearchSet('graph x^2 - 4')">graph x&sup2;&minus;4</button>
+        <button class="sh-chip" onclick="homeSearchSet('mitosis cell division')">mitosis</button>
+        <button class="sh-chip" onclick="homeSearchSet('DBQ')">DBQ writing</button>
+        <button class="sh-chip" onclick="homeSearchSet('prime factors of 360')">prime&nbsp;factors&nbsp;360</button>
+        <button class="sh-chip" onclick="homeSearchSet('5 km to miles')">km&nbsp;&rarr;&nbsp;miles</button>
+        <button class="sh-chip" onclick="homeSearchSet('roll 2 dice')">roll&nbsp;dice</button>
       </div>
     </div>
 
-    <div class="dash-card">
-      <div class="dash-card-title">Tip of the Day</div>
-      <div class="tip-of-day" id="tipOfDay"></div>
+    <!-- Math answer card (shown inline here, same as practice panel) -->
+    <div id="shMathResult" style="width:100%;max-width:680px;margin:0 auto;display:none;"></div>
+
+    <!-- Topic results summary (chips linking into practice panel) -->
+    <div id="shTopicResults" class="sh-topic-row" style="display:none;"></div>
+
+    <!-- Quick-launch grid (visible when search is empty) -->
+    <div class="sh-tools-grid" id="shToolsGrid">
+      <button class="sh-tool-card" onclick="showPanel('practice')">
+        <div class="sh-tool-icon">&#x1F4DA;</div>
+        <div class="sh-tool-name">Practice</div>
+        <div class="sh-tool-sub">Topics&nbsp;&amp;&nbsp;Q&amp;A</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('formulas')">
+        <div class="sh-tool-icon">&#x03A3;</div>
+        <div class="sh-tool-name">Formulas</div>
+        <div class="sh-tool-sub">Reference&nbsp;sheet</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('guides')">
+        <div class="sh-tool-icon">&#x1F5D2;</div>
+        <div class="sh-tool-name">Guides</div>
+        <div class="sh-tool-sub">Study&nbsp;guides</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('timer')">
+        <div class="sh-tool-icon">&#x23F1;</div>
+        <div class="sh-tool-name">Timer</div>
+        <div class="sh-tool-sub">Pomodoro</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('todo')">
+        <div class="sh-tool-icon">&#x2713;</div>
+        <div class="sh-tool-name">To-Do</div>
+        <div class="sh-tool-sub">Task&nbsp;list</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('notes')">
+        <div class="sh-tool-icon">&#x270E;</div>
+        <div class="sh-tool-name">Notes</div>
+        <div class="sh-tool-sub">Scratch&nbsp;pad</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('countdown')">
+        <div class="sh-tool-icon">&#x1F4C5;</div>
+        <div class="sh-tool-name">Countdown</div>
+        <div class="sh-tool-sub">Exam&nbsp;dates</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('gpa')">
+        <div class="sh-tool-icon">&#x1F4CA;</div>
+        <div class="sh-tool-name">GPA</div>
+        <div class="sh-tool-sub">Calculator</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('simulations')">
+        <div class="sh-tool-icon">&#x25B6;</div>
+        <div class="sh-tool-name">Simulations</div>
+        <div class="sh-tool-sub">PhET&nbsp;labs</div>
+      </button>
+      <button class="sh-tool-card" onclick="showPanel('hotline')" style="border-color:#6366f1;">
+        <div class="sh-tool-icon">&#x2605;</div>
+        <div class="sh-tool-name" style="color:#6366f1;">Hotline</div>
+        <div class="sh-tool-sub">Free&nbsp;tutoring</div>
+      </button>
     </div>
 
-    <!-- HOTLINE BANNER -->
-    <div onclick="showPanel('hotline')" style="background:linear-gradient(135deg,#6366f1,#4f46e5);border-radius:var(--radius);padding:18px 20px;color:#fff;display:flex;align-items:center;gap:16px;cursor:pointer;transition:opacity .2s ease;" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">
-      <div style="font-size:2.2rem;flex-shrink:0;"></div>
-      <div style="flex:1;min-width:0;">
-        <div style="font-weight:800;font-size:1rem;margin-bottom:3px;">Homework Hotline &mdash; Free Peer Tutoring</div>
-        <div style="font-size:.82rem;opacity:.88;line-height:1.45;">Stuck on a problem? Submit your number and a physics tutor will text or call you back &mdash; usually within an hour.</div>
+    <!-- Minimal dashboard strip (streak + next exam + tip) -->
+    <div class="sh-dash-strip" id="shDashStrip">
+      <div class="sh-dash-tile sh-streak-tile">
+        <span style="font-size:1.1rem;">&#x1F525;</span>
+        <span id="shStreakNum" style="font-size:1.3rem;font-weight:800;line-height:1;">-</span>
+        <span style="font-size:.65rem;color:var(--muted);line-height:1;">day<br>streak</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:99px;padding:6px 14px;font-size:.78rem;font-weight:700;white-space:nowrap;flex-shrink:0;">
-        <div style="width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.4);flex-shrink:0;"></div>
-        Get Help Now
+      <div class="sh-dash-tile sh-exam-tile" onclick="showPanel('countdown')" style="cursor:pointer;">
+        <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);">Next AP Exam</div>
+        <div id="shNextDays" style="font-size:1.6rem;font-weight:900;line-height:1;color:var(--accent);">&mdash;</div>
+        <div id="shNextName" style="font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;">loading&hellip;</div>
       </div>
-    </div>
-
-    <div class="dash-primary">
-      <div class="dash-card">
-        <div class="dash-card-title">Your Classes</div>
-        <button class="class-launch-btn" onclick="openClassPortal('apphysicsc')">
-          <span class="class-launch-icon"></span>
-          <div><div class="class-launch-name">AP Physics C: Mechanics</div><div class="class-launch-sub">Calculus-based &#x00B7; May 3, 2027 &#x00B7; Practice tests &amp; quizzes</div></div>
-          <span class="class-launch-arrow">&#x203A;</span>
-        </button>
-        <button class="class-launch-btn" onclick="openClassPortal('hsphysics')">
-          <span class="class-launch-icon"></span>
-          <div><div class="class-launch-name">High School Physics</div><div class="class-launch-sub">Mechanics &#x00B7; Waves &#x00B7; Light &#x00B7; E&amp;M &#x00B7; Practice tests &amp; quizzes</div></div>
-          <span class="class-launch-arrow">&#x203A;</span>
-        </button>
-      </div>
-
-      <div class="dash-card" id="streakCard">
-        <div class="dash-card-title">&#x1F525; Study Streak</div>
-        <div style="display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#f97316,#ea580c);border-radius:12px;padding:16px 20px;color:#fff;">
-          <div style="font-size:2.4rem;">&#x1F525;</div>
-          <div><div id="streakNum" style="font-size:2.6rem;font-weight:900;line-height:1;">-</div><div style="font-size:.75rem;opacity:.85;">day streak</div></div>
-        </div>
-        <div class="streak-stats">
-          <div class="streak-stat"><div class="streak-stat-val" id="streakToday">-</div><div class="streak-stat-label">Today</div></div>
-          <div class="streak-stat"><div class="streak-stat-val" id="streakLongest">-</div><div class="streak-stat-label">Best</div></div>
-          <div class="streak-stat"><div class="streak-stat-val" id="streakTotal">-</div><div class="streak-stat-label">Total</div></div>
-        </div>
-        <div><div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:8px;">Last 30 Days</div><div class="streak-dots" id="streakDots"></div></div>
-        <div class="streak-msg" id="streakMsg"></div>
-      </div>
-
-      <div class="dash-card">
-        <div class="dash-card-title">GPA Calculator</div>
-        <div class="gpa-result" style="padding:8px 0 2px;"><div class="gpa-val" id="dashGpaVal" style="font-size:2.2rem;">&#x2014;</div><div class="gpa-label">Weighted GPA</div></div>
-        <div class="gpa-header" style="margin-top:6px;"><span>Course</span><span>Grade</span><span>Type</span><span></span></div>
-        <div class="gpa-rows" id="dashGpaRows"></div>
-        <div class="btn-row" style="margin-top:6px;">
-          <button class="btn btn-primary btn-sm" onclick="dashGpaAddRow()">+ Add</button>
-          <button class="btn btn-ghost btn-sm" onclick="dashGpaClear()">Clear</button>
-          <button class="btn btn-ghost btn-sm" onclick="showPanel('gpa')">Full &#x2192;</button>
-        </div>
+      <div class="sh-dash-tile sh-tip-tile">
+        <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:3px;">Tip of the day</div>
+        <div id="shTipText" class="tip-of-day" style="font-size:.78rem;line-height:1.5;"></div>
       </div>
     </div>
-</div>
 
   </div>
+</div>
+
 <!-- CLASSES -->
 <div class="page-panel" id="panel-classes">
   <div class="panel-hero"><div class="panel-hero-inner">
@@ -813,7 +835,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
   </div></div>
   <div style="max-width:960px;margin:0 auto;padding:16px;">
     <div style="position:relative;margin-bottom:16px;">
-      <input type="text" id="practiceSearch" placeholder="Search anything — DBQ, mitosis, Reaganomics, limits, Plessy, acid-base, Mongols, rhetoric…" oninput="practiceFilter()" style="font-size:1rem;padding:14px 18px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);width:100%;"/>
+      <input type="text" id="practiceSearch" placeholder="Search topics or type math — DBQ, mitosis, 15% of 80, 5 km to miles…" oninput="practiceFilter()" style="font-size:1rem;padding:14px 18px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);width:100%;"/>
     </div>
     <div id="practiceFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
       <button class="pf-btn active" onclick="practiceSetFilter('all',this)">All</button>
@@ -887,17 +909,14 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
 // ROUTER
 // =========================================================
 function showPanel(id){
-  document.querySelectorAll('.page-panel').forEach(function(p){p.classList.remove('active');});
-  document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');});
-  var panel=document.getElementById('panel-'+id);
-  if(panel)panel.classList.add('active');
-  var tabId=(id==='class-portal')?'classes':(id==='practice-topic')?'practice':id;
-  var link=document.querySelector('.nav-link[data-panel="'+tabId+'"]');
-  if(link){link.classList.add('active');link.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
-  document.querySelectorAll('.tab-btn[data-panel]').forEach(function(b){b.classList.toggle('active',b.dataset.panel===tabId);});
-  var ms=document.getElementById('moreSheet');if(ms)ms.classList.remove('open');
-  window.scrollTo(0,0);
-  history.replaceState(null,'','#'+id);
+  if(typeof window._baseShowPanel==='function'){window._baseShowPanel(id);}
+  else{
+    document.querySelectorAll('.page-panel').forEach(function(p){p.classList.remove('active');});
+    document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');});
+    var panel=document.getElementById('panel-'+id);
+    if(panel)panel.classList.add('active');
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+  }
 }
 document.querySelectorAll('.nav-link[data-panel]').forEach(function(b){b.addEventListener('click',function(){showPanel(b.dataset.panel);});});
 document.getElementById('navBrand').addEventListener('click',function(){showPanel('practice');});
@@ -932,11 +951,19 @@ function makeGpaRow(cid,fn,name){var row=document.createElement('div');row.class
 function gpaAddRow(){makeGpaRow('gpaRows',gpaCalc);}
 function gpaCalc(){var t=0,c=0;document.querySelectorAll('#gpaRows .gpa-row').forEach(function(r){var sels=r.querySelectorAll('select');var g=sels[0].value;var ap=sels[1]&&sels[1].value==='ap';if(gradeMap[g]===undefined)return;t+=Math.min(gradeMap[g]+(ap?1:0),5);c++;});document.getElementById('gpaVal').textContent=c>0?(t/c).toFixed(2):'\u2014';}
 function gpaClear(){if(!confirm('Remove all?'))return;document.getElementById('gpaRows').innerHTML='';document.getElementById('gpaVal').textContent='\u2014';makeGpaRow('gpaRows',gpaCalc,'AP Physics C');makeGpaRow('gpaRows',gpaCalc);}
-makeGpaRow('gpaRows',gpaCalc,'AP Physics C: Mechanics');makeGpaRow('gpaRows',gpaCalc,'Physics');makeGpaRow('gpaRows',gpaCalc);
+if(document.getElementById('gpaRows')){
+if(document.getElementById('gpaRows')){makeGpaRow('gpaRows',gpaCalc,'AP Physics C: Mechanics');}
+if(document.getElementById('gpaRows')){makeGpaRow('gpaRows',gpaCalc,'Physics');}
+if(document.getElementById('gpaRows')){makeGpaRow('gpaRows',gpaCalc);}
+}
 function dashGpaAddRow(){makeGpaRow('dashGpaRows',dashGpaCalc);}
 function dashGpaCalc(){var t=0,c=0;document.querySelectorAll('#dashGpaRows .gpa-row').forEach(function(r){var sels=r.querySelectorAll('select');var g=sels[0].value;var ap=sels[1]&&sels[1].value==='ap';if(gradeMap[g]===undefined)return;t+=Math.min(gradeMap[g]+(ap?1:0),5);c++;});document.getElementById('dashGpaVal').textContent=c>0?(t/c).toFixed(2):'\u2014';}
-function dashGpaClear(){document.getElementById('dashGpaRows').innerHTML='';document.getElementById('dashGpaVal').textContent='\u2014';makeGpaRow('dashGpaRows',dashGpaCalc,'AP Physics C');makeGpaRow('dashGpaRows',dashGpaCalc,'Physics');makeGpaRow('dashGpaRows',dashGpaCalc);}
-makeGpaRow('dashGpaRows',dashGpaCalc,'AP Physics C');makeGpaRow('dashGpaRows',dashGpaCalc,'Physics');makeGpaRow('dashGpaRows',dashGpaCalc);
+function dashGpaClear(){document.getElementById('dashGpaRows').innerHTML='';document.getElementById('dashGpaVal').textContent='\u2014';if(document.getElementById('dashGpaRows')){
+if(document.getElementById('dashGpaRows')){makeGpaRow('dashGpaRows',dashGpaCalc,'AP Physics C');}
+if(document.getElementById('dashGpaRows')){makeGpaRow('dashGpaRows',dashGpaCalc,'Physics');}
+if(document.getElementById('dashGpaRows')){makeGpaRow('dashGpaRows',dashGpaCalc);}
+}}
+if(document.getElementById('dashGpaRows')){makeGpaRow('dashGpaRows',dashGpaCalc,'AP Physics C');makeGpaRow('dashGpaRows',dashGpaCalc,'Physics');makeGpaRow('dashGpaRows',dashGpaCalc);}
 
 // =========================================================
 // UNIT CONVERTER
@@ -1143,7 +1170,7 @@ var practiceTopics = [
 {
  subject:'ap-physics-c',
  id:'apc-kinematics', level:'ap', icon:'—',
- name:'AP Physics C ? Kinematics',
+ name:'AP Physics C — Kinematics',
  tags:['kinematics','velocity','acceleration','position','motion','calculus','integral','derivative'],
  videos:[
   {label:'Khan Academy: Calculus-Based Kinematics',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:kinematics'},
@@ -1191,7 +1218,7 @@ var practiceTopics = [
 },
 {
  id:'apc-energy', level:'ap', icon:'—',
- name:'AP Physics C ? Work, Energy & Power',
+ name:'AP Physics C — Work, Energy & Power',
  tags:['work','energy','power','potential','kinetic','conservation','spring','variable force','integral'],
  videos:[
   {label:'Khan Academy: Work Done by a Variable Force',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:work-energy-and-power'},
@@ -1213,7 +1240,7 @@ var practiceTopics = [
 },
 {
  id:'apc-momentum', level:'ap', icon:'—',
- name:'AP Physics C ? Momentum, Impulse & Collisions',
+ name:'AP Physics C — Momentum, Impulse & Collisions',
  tags:['momentum','impulse','collision','elastic','inelastic','center of mass','rocket','conservation'],
  videos:[
   {label:'Khan Academy: Impulse and Momentum',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:linear-momentum'},
@@ -1235,7 +1262,7 @@ var practiceTopics = [
 },
 {
  id:'apc-rotation', level:'ap', icon:'—',
- name:'AP Physics C ? Rotation, Torque & Angular Momentum',
+ name:'AP Physics C — Rotation, Torque & Angular Momentum',
  tags:['rotation','torque','angular','moment of inertia','angular momentum','rolling','rotational kinetic energy'],
  videos:[
   {label:'Khan Academy: Rotational Motion',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:rotation'},
@@ -1257,7 +1284,7 @@ var practiceTopics = [
 },
 {
  id:'apc-gravitation', level:'ap', icon:'—',
- name:'AP Physics C ? Gravitation & Orbital Mechanics',
+ name:'AP Physics C — Gravitation & Orbital Mechanics',
  tags:['gravity','gravitation','orbit','kepler','escape','potential','satellite','gravitational field'],
  videos:[
   {label:"Kepler's Laws and Orbital Energy",url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:gravitation'},
@@ -1279,7 +1306,7 @@ var practiceTopics = [
 },
 {
  id:'apc-shm', level:'ap', icon:'—',
- name:'AP Physics C ? Oscillations & Simple Harmonic Motion',
+ name:'AP Physics C — Oscillations & Simple Harmonic Motion',
  tags:['SHM','oscillation','spring','pendulum','period','frequency','amplitude','energy','damping'],
  videos:[
   {label:'Khan Academy: Simple Harmonic Motion',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:simple-harmonic-motion'},
@@ -1305,7 +1332,7 @@ var practiceTopics = [
 // ============================================================
 {
  id:'hs-kinematics', level:'reg', icon:'—',
- name:'HS Physics ? Kinematics (1D & 2D)',
+ name:'HS Physics — Kinematics (1D & 2D)',
  tags:['kinematics','velocity','acceleration','projectile','displacement','free fall','motion'],
  videos:[
   {label:'Khan Academy: Kinematics Introduction',url:'https://www.khanacademy.org/science/physics/one-dimensional-motion'},
@@ -1353,7 +1380,7 @@ var practiceTopics = [
 },
 {
  id:'hs-energy', level:'reg', icon:'—',
- name:'HS Physics ? Energy, Work & Power',
+ name:'HS Physics — Energy, Work & Power',
  tags:['energy','work','power','kinetic','potential','spring','conservation','efficiency'],
  videos:[
   {label:'Khan Academy: Conservation of Energy',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:work-energy-and-power'},
@@ -1375,7 +1402,7 @@ var practiceTopics = [
 },
 {
  id:'hs-momentum', level:'reg', icon:'—',
- name:'HS Physics ? Momentum & Impulse',
+ name:'HS Physics — Momentum & Impulse',
  tags:['momentum','impulse','collision','elastic','inelastic','conservation','recoil'],
  videos:[
   {label:'Khan Academy: Momentum & Impulse',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:linear-momentum'},
@@ -1397,7 +1424,7 @@ var practiceTopics = [
 },
 {
  id:'hs-circular', level:'reg', icon:'—',
- name:'HS Physics ? Circular Motion & Gravity',
+ name:'HS Physics — Circular Motion & Gravity',
  tags:['circular','centripetal','gravity','orbit','satellite','kepler','universal gravitation'],
  videos:[
   {label:'Khan Academy: Circular Motion',url:'https://www.khanacademy.org/science/physics/centripetal-force-and-gravitation'},
@@ -1417,7 +1444,7 @@ var practiceTopics = [
 },
 {
  id:'hs-waves', level:'reg', icon:'—',
- name:'HS Physics ? Waves & Sound',
+ name:'HS Physics — Waves & Sound',
  tags:['wave','sound','frequency','wavelength','period','standing wave','interference','doppler','resonance','beats'],
  videos:[
   {label:'Khan Academy: Wave Basics',url:'https://www.khanacademy.org/science/physics/mechanical-waves-and-sound'},
@@ -1439,7 +1466,7 @@ var practiceTopics = [
 },
 {
  id:'hs-light', level:'reg', icon:'—',
- name:'HS Physics ? Light & Optics',
+ name:'HS Physics — Light & Optics',
  tags:['light','optics','reflection','refraction','snell','lens','mirror','diffraction','interference','wavelength'],
  videos:[
   {label:"Snell's Law and Refraction",url:'https://www.khanacademy.org/science/physics/geometric-optics'},
@@ -1461,7 +1488,7 @@ var practiceTopics = [
 },
 {
  id:'hs-electricity', level:'reg', icon:'—',
- name:'HS Physics ? Electricity & Circuits',
+ name:'HS Physics — Electricity & Circuits',
  tags:['electricity','circuits','resistance','Ohm','voltage','current','power','series','parallel','capacitor','Kirchhoff'],
  videos:[
   {label:"Ohm's Law and Circuits (Khan Academy)",url:'https://www.khanacademy.org/science/physics/circuits-topic'},
@@ -1481,7 +1508,7 @@ var practiceTopics = [
 },
 {
  id:'hs-magnetism', level:'reg', icon:'—',
- name:'HS Physics ? Magnetism & Electromagnetism',
+ name:'HS Physics — Magnetism & Electromagnetism',
  tags:['magnetism','magnetic field','force','current','right hand rule','Faraday','induction','flux','Lenz'],
  videos:[
   {label:'Khan Academy: Magnetic Force',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:linear-momentum'},
@@ -1501,7 +1528,7 @@ var practiceTopics = [
 },
 {
  id:'hs-thermodynamics', level:'reg', icon:'—',
- name:'HS Physics ? Thermodynamics & Heat',
+ name:'HS Physics — Thermodynamics & Heat',
  tags:['thermodynamics','heat','temperature','ideal gas','pressure','volume','entropy','work','first law'],
  videos:[
   {label:'Khan Academy: Ideal Gas Law',url:'https://www.khanacademy.org/science/physics/thermodynamics'},
@@ -1521,7 +1548,7 @@ var practiceTopics = [
 },
 {
  id:'hs-modern', level:'reg', icon:'—',
- name:'HS Physics ? Modern Physics & Quantum',
+ name:'HS Physics — Modern Physics & Quantum',
  tags:['modern physics','photoelectric','photon','quantum','wave-particle','atomic','nuclear','Planck','de Broglie'],
  videos:[
   {label:'Khan Academy: Photoelectric Effect',url:'https://www.khanacademy.org/science/physics/quantum-physics'},
@@ -1543,7 +1570,7 @@ var practiceTopics = [
 ,
 {
  id:'apc-variable-force', level:'ap', icon:'—',
- name:'AP Physics C ? Variable Forces & Non-Constant Acceleration',
+ name:'AP Physics C — Variable Forces & Non-Constant Acceleration',
  tags:['variable force','non-constant','integral','work','calculus'],
  videos:[{label:'Khan Academy: Work & Energy (AP Physics C)',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:work-energy-and-power'}],
  questions:[
@@ -1563,7 +1590,7 @@ var practiceTopics = [
 },
 {
  id:'apc-2d-dynamics', level:'ap', icon:'—',
- name:'AP Physics C ? 2D Motion & Orbital Dynamics',
+ name:'AP Physics C — 2D Motion & Orbital Dynamics',
  tags:['2D motion','circular orbit','centripetal','conical pendulum','banked curve','satellite'],
  videos:[{label:'Khan Academy: AP Physics C Rotation',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:rotation'}],
  questions:[
@@ -1581,7 +1608,7 @@ var practiceTopics = [
 },
 {
  id:'apc-rigid-body', level:'ap', icon:'—',
- name:'AP Physics C ? Rigid Body Rotation (Advanced)',
+ name:'AP Physics C — Rigid Body Rotation (Advanced)',
  tags:['rigid body','rolling','precession','gyroscope','parallel axis','physical pendulum'],
  videos:[{label:'Khan Academy: AP Physics C Rotation',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:rotation'}],
  questions:[
@@ -1601,7 +1628,7 @@ var practiceTopics = [
 },
 {
  id:'apc-oscillations-adv', level:'ap', icon:'—',
- name:'AP Physics C ? Advanced Oscillations',
+ name:'AP Physics C — Advanced Oscillations',
  tags:['physical pendulum','torsion','damping','resonance','coupled oscillators','driven'],
  videos:[{label:'Khan Academy: SHM ? AP Physics C',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:simple-harmonic-motion'}],
  questions:[
@@ -1621,7 +1648,7 @@ var practiceTopics = [
 },
 {
  id:'hs-projectile-adv', level:'reg', icon:'—',
- name:'HS Physics ? Projectile Motion (Deep Dive)',
+ name:'HS Physics — Projectile Motion (Deep Dive)',
  tags:['projectile','range','maximum height','time of flight','angle','components'],
  videos:[{label:'Khan Academy: Projectile Motion',url:'https://www.khanacademy.org/science/physics/two-dimensional-motion'}],
  questions:[
@@ -1681,7 +1708,7 @@ var practiceTopics = [
 },
 {
  id:'hs-electrostatics', level:'reg', icon:'—',
- name:'HS Physics ? Electrostatics & Electric Fields',
+ name:'HS Physics — Electrostatics & Electric Fields',
  tags:['charge','Coulomb','electric field','potential','capacitor','parallel plates'],
  videos:[{label:'Khan Academy: Electrostatics',url:'https://www.khanacademy.org/science/physics/electric-charge-electric-force-and-voltage'}],
  questions:[
@@ -1701,7 +1728,7 @@ var practiceTopics = [
 },
 {
  id:'hs-dc-circuits-adv', level:'reg', icon:'—',
- name:'HS Physics ? DC Circuits (Advanced)',
+ name:'HS Physics — DC Circuits (Advanced)',
  tags:['Kirchhoff','series','parallel','internal resistance','RC','power','battery'],
  videos:[{label:'Khan Academy: Circuits',url:'https://www.khanacademy.org/science/physics/circuits-topic'}],
  questions:[
@@ -1721,7 +1748,7 @@ var practiceTopics = [
 },
 {
  id:'hs-em-induction', level:'reg', icon:'—',
- name:'HS Physics ? Electromagnetic Induction',
+ name:'HS Physics — Electromagnetic Induction',
  tags:['Faraday','Lenz','induction','EMF','flux','transformer','generator'],
  videos:[{label:'Khan Academy: Magnetic Forces',url:'https://www.khanacademy.org/science/physics/magnetic-forces-and-magnetic-fields'}],
  questions:[
@@ -1741,7 +1768,7 @@ var practiceTopics = [
 },
 {
  id:'hs-nuclear', level:'reg', icon:'—',
- name:'HS Physics ? Nuclear Physics & Radioactivity',
+ name:'HS Physics — Nuclear Physics & Radioactivity',
  tags:['nuclear','radioactive','decay','half-life','alpha','beta','fission','fusion','binding energy'],
  videos:[{label:'Khan Academy: Quantum Physics',url:'https://www.khanacademy.org/science/physics/quantum-physics'}],
  questions:[
@@ -1759,7 +1786,7 @@ var practiceTopics = [
 },
 {
  id:'hs-optics-adv', level:'reg', icon:'—',
- name:'HS Physics ? Advanced Optics (Mirrors, Lenses & Interference)',
+ name:'HS Physics — Advanced Optics (Mirrors, Lenses & Interference)',
  tags:['mirror','lens','image','magnification','interference','diffraction','thin film','polarization'],
  videos:[{label:'Khan Academy: Geometric Optics',url:'https://www.khanacademy.org/science/physics/geometric-optics'}],
  questions:[
@@ -1779,7 +1806,7 @@ var practiceTopics = [
 },
 {
  id:'hs-fluid', level:'reg', icon:'—',
- name:'HS Physics ? Fluids (Pressure, Buoyancy & Flow)',
+ name:'HS Physics — Fluids (Pressure, Buoyancy & Flow)',
  tags:['fluid','pressure','buoyancy','Archimedes','Bernoulli','flow','Pascal','hydrostatic'],
  videos:[{label:'Khan Academy: Fluids',url:'https://www.khanacademy.org/science/physics/fluids'}],
  questions:[
@@ -1797,7 +1824,7 @@ var practiceTopics = [
 },
 {
  id:'hs-special-relativity', level:'reg', icon:'—',
- name:'HS Physics ? Special Relativity Basics',
+ name:'HS Physics — Special Relativity Basics',
  tags:['relativity','Einstein','time dilation','length contraction','E=mc2','Lorentz','spacetime'],
  videos:[{label:'Khan Academy: Special Relativity',url:'https://www.khanacademy.org/science/physics/special-relativity'}],
  questions:[
@@ -1822,7 +1849,7 @@ var practiceTopics = [
 // === NEW TOPICS ===
 {
  id:'apc-combined-motion', level:'ap', icon:'—',
- name:'AP Physics C ? Combined Linear & Rotational Motion',
+ name:'AP Physics C — Combined Linear & Rotational Motion',
  tags:['combined','rolling','translation','rotation','no slip','coupled','atwood with pulley'],
  videos:[{label:'Khan Academy: AP Physics C Rotation',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:rotation'}],
  questions:[
@@ -1842,7 +1869,7 @@ var practiceTopics = [
 },
 {
  id:'apc-energy-systems', level:'ap', icon:'—',
- name:'AP Physics C ? Energy in Complex Systems',
+ name:'AP Physics C — Energy in Complex Systems',
  tags:['energy','non-conservative','friction','spring','potential','dissipation','power','efficiency'],
  videos:[{label:'Khan Academy: Work & Energy',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:work-energy-and-power'}],
  questions:[
@@ -1862,7 +1889,7 @@ var practiceTopics = [
 },
 {
  id:'hs-sound-adv', level:'reg', icon:'—',
- name:'HS Physics ? Sound, Resonance & Acoustics',
+ name:'HS Physics — Sound, Resonance & Acoustics',
  tags:['sound','resonance','acoustics','harmonics','overtones','intensity','decibels','speed of sound'],
  videos:[{label:'Khan Academy: Mechanical Waves & Sound',url:'https://www.khanacademy.org/science/physics/mechanical-waves-and-sound'}],
  questions:[
@@ -1882,7 +1909,7 @@ var practiceTopics = [
 },
 {
  id:'hs-heat-transfer', level:'reg', icon:'—',
- name:'HS Physics ? Heat Transfer & Thermal Expansion',
+ name:'HS Physics — Heat Transfer & Thermal Expansion',
  tags:['heat transfer','conduction','convection','radiation','thermal expansion','specific heat','calorimetry','phase change'],
  videos:[{label:'Khan Academy: Thermodynamics',url:'https://www.khanacademy.org/science/physics/thermodynamics'}],
  questions:[
@@ -1902,7 +1929,7 @@ var practiceTopics = [
 },
 {
  id:'hs-vectors-components', level:'reg', icon:'—',
- name:'HS Physics ? Vectors & Components (Foundations)',
+ name:'HS Physics — Vectors & Components (Foundations)',
  tags:['vector','component','addition','subtraction','unit vector','dot product','cross product','magnitude'],
  videos:[{label:'Khan Academy: Vectors',url:'https://www.khanacademy.org/science/physics/one-dimensional-motion'}],
  questions:[
@@ -1922,7 +1949,7 @@ var practiceTopics = [
 },
 {
  id:'hs-lenses-adv', level:'reg', icon:'—',
- name:'HS Physics ? Lens Combinations & Optical Instruments',
+ name:'HS Physics — Lens Combinations & Optical Instruments',
  tags:['lens combination','telescope','microscope','compound lens','magnifier','camera','eye'],
  videos:[{label:'Khan Academy: Geometric Optics',url:'https://www.khanacademy.org/science/physics/geometric-optics'}],
  questions:[
@@ -1944,7 +1971,7 @@ var practiceTopics = [
 ,
 {
  id:'apc-calculus-methods', level:'ap', icon:'—',
- name:'AP Physics C ? Calculus Methods in Physics',
+ name:'AP Physics C — Calculus Methods in Physics',
  tags:['calculus','derivative','integral','differential equation','separation','Taylor','series','approximation','Euler'],
  videos:[{label:'Khan Academy: AP Physics C Mechanics',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics'}],
  questions:[
@@ -1968,7 +1995,7 @@ var practiceTopics = [
 },
 {
  id:'apc-statics', level:'ap', icon:'—',
- name:'AP Physics C ? Statics & Equilibrium',
+ name:'AP Physics C — Statics & Equilibrium',
  tags:['statics','equilibrium','torque balance','force balance','bridge','ladder','beam','hinge','cable'],
  videos:[{label:'Khan Academy: AP Physics C Mechanics',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics'}],
  questions:[
@@ -1988,7 +2015,7 @@ var practiceTopics = [
 },
 {
  id:'apc-2d-collisions', level:'ap', icon:'—',
- name:'AP Physics C ? 2D Collisions & Center of Mass Motion',
+ name:'AP Physics C — 2D Collisions & Center of Mass Motion',
  tags:['2D collision','glancing','center of mass','explosion','recoil','scattering','elastic 2D'],
  videos:[{label:'Khan Academy: AP Physics C Momentum',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:linear-momentum'}],
  questions:[
@@ -2008,7 +2035,7 @@ var practiceTopics = [
 },
 {
  id:'apc-differential-equations', level:'ap', icon:'—',
- name:'AP Physics C ? Differential Equations in Mechanics',
+ name:'AP Physics C — Differential Equations in Mechanics',
  tags:['differential equation','separation','Euler method','RC circuit analog','drag','terminal velocity','growth decay'],
  videos:[{label:'Khan Academy: AP Physics C Mechanics',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics'}],
  questions:[
@@ -2028,7 +2055,7 @@ var practiceTopics = [
 },
 {
  id:'apc-momentum-adv', level:'ap', icon:'—',
- name:'AP Physics C ? Advanced Momentum & Rocket Propulsion',
+ name:'AP Physics C — Advanced Momentum & Rocket Propulsion',
  tags:['rocket','variable mass','thrust','impulse','time-varying force','center of mass','recoil','Tsiolkovsky'],
  videos:[{label:'Khan Academy: AP Physics C Momentum',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:linear-momentum'}],
  questions:[
@@ -2048,7 +2075,7 @@ var practiceTopics = [
 },
 {
  id:'apc-rotation-energy', level:'ap', icon:'—',
- name:'AP Physics C ? Rotational Energy & Rolling Problems',
+ name:'AP Physics C — Rotational Energy & Rolling Problems',
  tags:['rotational energy','rolling','energy conservation','angular momentum conservation','spinning collision','gyroscope'],
  videos:[{label:'Khan Academy: AP Physics C Rotation',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:rotation'}],
  questions:[
@@ -2068,7 +2095,7 @@ var practiceTopics = [
 },
 {
  id:'apc-orbital-energy', level:'ap', icon:'—',
- name:'AP Physics C ? Orbital Energy & Satellite Problems',
+ name:'AP Physics C — Orbital Energy & Satellite Problems',
  tags:['orbital energy','elliptical orbit','vis-viva','escape','binding energy','Hohmann transfer','geosynchronous'],
  videos:[{label:'Khan Academy: AP Physics C Gravitation',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:gravitation'}],
  questions:[
@@ -2088,7 +2115,7 @@ var practiceTopics = [
 },
 {
  id:'apc-friction-incline', level:'ap', icon:'—',
- name:'AP Physics C ? Friction, Inclines & Connected Systems',
+ name:'AP Physics C — Friction, Inclines & Connected Systems',
  tags:['friction','incline','connected','Atwood','pulley','wedge','stacking','static','kinetic'],
  videos:[{label:'Khan Academy: AP Physics C Newton Laws',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:newtons-laws-of-motion'}],
  questions:[
@@ -2109,7 +2136,7 @@ var practiceTopics = [
 // === NEWLY ADDED TOPICS ===
 {
  id:'hs-energy-conservation-adv', level:'reg', icon:'—',
- name:'HS Physics ? Energy Conservation (Advanced)',
+ name:'HS Physics — Energy Conservation (Advanced)',
  tags:['energy','conservation','spring','roller coaster','pendulum','efficiency','mechanical energy','work'],
  videos:[{label:'Khan Academy: Conservation of Energy',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:work-energy-and-power'}],
  questions:[
@@ -2129,7 +2156,7 @@ var practiceTopics = [
 },
 {
  id:'hs-momentum-conservation-adv', level:'reg', icon:'—',
- name:'HS Physics ? Momentum & Collisions (Advanced)',
+ name:'HS Physics — Momentum & Collisions (Advanced)',
  tags:['momentum','collision','elastic','inelastic','impulse','explosion','conservation'],
  videos:[{label:'Khan Academy: Momentum',url:'https://www.khanacademy.org/science/ap-physics-c-mechanics/xbe81695e30c9767e:linear-momentum'}],
  questions:[
@@ -2147,7 +2174,7 @@ var practiceTopics = [
 },
 {
  id:'hs-rotational-motion', level:'reg', icon:'—',
- name:'HS Physics ? Rotational Motion & Torque',
+ name:'HS Physics — Rotational Motion & Torque',
  tags:['rotation','torque','angular velocity','angular acceleration','lever','moment','wheel','gear'],
  videos:[{label:'Khan Academy: Torque and Angular Momentum',url:'https://www.khanacademy.org/science/physics/torque-angular-momentum'}],
  questions:[
@@ -2165,7 +2192,7 @@ var practiceTopics = [
 },
 {
  id:'hs-static-equilibrium', level:'reg', icon:'—',
- name:'HS Physics ? Static Equilibrium & Torque Balance',
+ name:'HS Physics — Static Equilibrium & Torque Balance',
  tags:['equilibrium','torque','static','lever arm','center of mass','bridge','beam','sign','ladder'],
  videos:[{label:'Khan Academy: Static Equilibrium',url:'https://www.khanacademy.org/science/physics/torque-angular-momentum'}],
  questions:[
@@ -2183,7 +2210,7 @@ var practiceTopics = [
 },
 {
  id:'apc-series-sequences', level:'ap', icon:'—',
- name:'AP Calculus BC ? Series & Sequences',
+ name:'AP Calculus BC — Series & Sequences',
  tags:['series','sequences','convergence','divergence','ratio test','Taylor','Maclaurin','interval of convergence','partial sums'],
  videos:[{label:'Khan Academy: AP Calculus BC ? Series',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-series-new'}],
  questions:[
@@ -2203,7 +2230,7 @@ var practiceTopics = [
 },
 {
  id:'apc-parametric-polar', level:'ap', icon:'—',
- name:'AP Calculus BC ? Parametric & Polar Calculus',
+ name:'AP Calculus BC — Parametric & Polar Calculus',
  tags:['parametric','polar','arc length','area','dy/dx','tangent','cardioid','rose curve','lima?on'],
  videos:[{label:'Khan Academy: AP Calculus BC ? Parametric Equations',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-advanced-functions-new'}],
  questions:[
@@ -2223,7 +2250,7 @@ var practiceTopics = [
 },
 {
  id:'hs-graphs-of-motion', level:'reg', icon:'—',
- name:'HS Physics ? Interpreting Motion Graphs',
+ name:'HS Physics — Interpreting Motion Graphs',
  tags:['graph','position time','velocity time','acceleration time','slope','area','kinematics'],
  videos:[{label:'Khan Academy: Position, Velocity, Acceleration',url:'https://www.khanacademy.org/science/physics/one-dimensional-motion'}],
  questions:[
@@ -2241,7 +2268,7 @@ var practiceTopics = [
 },
 {
  id:'hs-circuit-analysis', level:'reg', icon:'—',
- name:'HS Physics ? Circuit Analysis',
+ name:'HS Physics — Circuit Analysis',
  tags:['Kirchhoff','node','loop','voltage divider','current divider','power','series-parallel','battery internal resistance'],
  videos:[{label:'Khan Academy: Circuits',url:'https://www.khanacademy.org/science/physics/circuits-topic'}],
  questions:[
@@ -2262,7 +2289,7 @@ var practiceTopics = [
 // AP CALCULUS BC
 // ============================================================
 ,{subject:'ap-calc-bc',id:'calc-bc-limits',level:'ap',icon:'—',
- name:'AP Calc BC ? Limits & Continuity',
+ name:'AP Calc BC — Limits & Continuity',
  tags:['limits','continuity','IVT','squeeze','L\'Hopital','asymptote','one-sided','removable','jump'],
  videos:[
   {label:'Khan Academy: Limits',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-limits-new'},
@@ -2277,7 +2304,7 @@ var practiceTopics = [
   {q:'What type of discontinuity is f(x) = (x?-4)/(x-2)? Can it be removed?',a:'At x=2, both numerator and denominator are zero ? a <strong>removable discontinuity</strong> (hole).<br>Redefine f(2) = 4 to make f continuous.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-diff',level:'ap',icon:'—',
- name:'AP Calc BC ? Differentiation',
+ name:'AP Calc BC — Differentiation',
  tags:['derivative','power rule','chain rule','product','quotient','implicit','trig','exponential','logarithm'],
  videos:[
   {label:'Khan Academy: Derivatives',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-differentiation-1-new'},
@@ -2292,7 +2319,7 @@ var practiceTopics = [
   {q:'Differentiate y = x^x using logarithmic differentiation.',a:'ln y = x ln x. (1/y)y\' = ln x + 1. <strong>y\' = x^x(ln x + 1)</strong>'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-integration',level:'ap',icon:'—',
- name:'AP Calc BC ? Integration & FTC',
+ name:'AP Calc BC — Integration & FTC',
  tags:['integral','antiderivative','FTC','Riemann','u-substitution','integration by parts','average value','definite'],
  videos:[
   {label:'Khan Academy: Integration',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-integration-new'},
@@ -2307,7 +2334,7 @@ var practiceTopics = [
   {q:'Evaluate ? x?e? dx using integration by parts.',a:'u = x, dv = e? dx ? du = dx, v = e?.<br>?x?e? dx = x?e? - ?e? dx = <strong>xe? - e? + C</strong>'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-series',level:'ap',icon:'S',
- name:'AP Calc BC ? Series & Sequences',
+ name:'AP Calc BC — Series & Sequences',
  tags:['series','sequences','convergence','ratio test','Taylor','Maclaurin','power series','geometric','alternating'],
  videos:[
   {label:'Khan Academy: Series',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-series-new'},
@@ -2322,7 +2349,7 @@ var practiceTopics = [
   {q:'Find the radius of convergence of ?(n=0 to 8) xn/n!.',a:'Ratio Test: L = lim |x/(n+1)| = 0 for all x. <strong>R = 8 (converges everywhere)</strong>.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-de-polar',level:'ap',icon:'—',
- name:'AP Calc BC ? Differential Equations & Polar',
+ name:'AP Calc BC — Differential Equations & Polar',
  tags:['differential equations','separable','Euler','slope field','logistic','polar','parametric','arc length'],
  videos:[
   {label:'Khan Academy: Differential Equations',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-differential-equations-new'},
@@ -2342,7 +2369,7 @@ var practiceTopics = [
 // AP STATISTICS
 // ============================================================
 ,{subject:'ap-stats',id:'stats-exploring-data',level:'ap',icon:'—',
- name:'AP Statistics ? Exploring Data',
+ name:'AP Statistics — Exploring Data',
  tags:['distribution','center','spread','shape','boxplot','histogram','IQR','standard deviation','outlier','SOCS'],
  videos:[
   {label:'Khan Academy: Analyzing Data',url:'https://www.khanacademy.org/math/statistics-probability/displaying-describing-data'},
@@ -2357,7 +2384,7 @@ var practiceTopics = [
   {q:'A residual of -3.5 means what about the actual observation?',a:'The actual value is <strong>3.5 units below the predicted value</strong> on the regression line. Residual = observed - predicted.'},
  ]
 },{subject:'ap-stats',id:'stats-probability',level:'ap',icon:'—',
- name:'AP Statistics ? Probability & Distributions',
+ name:'AP Statistics — Probability & Distributions',
  tags:['probability','binomial','geometric','normal','independent','conditional','complement','random variable','expected value'],
  videos:[
   {label:'Khan Academy: Basic Probability',url:'https://www.khanacademy.org/math/statistics-probability/probability-library'},
@@ -2372,7 +2399,7 @@ var practiceTopics = [
   {q:'P(A|B) = P(A n B)/P(B). If P(A n B) = 0.12 and P(B) = 0.4, find P(A|B).',a:'P(A|B) = 0.12/0.4 = <strong>0.3</strong>. This is conditional probability.'},
  ]
 },{subject:'ap-stats',id:'stats-inference',level:'ap',icon:'—',
- name:'AP Statistics ? Inference & Testing',
+ name:'AP Statistics — Inference & Testing',
  tags:['confidence interval','hypothesis test','p-value','t-test','chi-square','Type I','Type II','power','margin of error'],
  videos:[
   {label:'Khan Academy: Confidence Intervals',url:'https://www.khanacademy.org/math/statistics-probability/confidence-intervals-one-sample'},
@@ -2392,7 +2419,7 @@ var practiceTopics = [
 // AP BIOLOGY
 // ============================================================
 ,{subject:'ap-bio',id:'bio-chemistry-cell',level:'ap',icon:'—',
- name:'AP Biology ? Chemistry of Life & Cell Structure',
+ name:'AP Biology — Chemistry of Life & Cell Structure',
  tags:['macromolecules','enzyme','membrane','osmosis','organelle','prokaryote','eukaryote','transport','phospholipid'],
  videos:[
   {label:'Khan Academy: Macromolecules',url:'https://www.khanacademy.org/science/ap-biology/chemistry-of-life/proteins-and-amino-acids/v/introduction-to-proteins-and-amino-acids'},
@@ -2407,7 +2434,7 @@ var practiceTopics = [
   {q:'The endomembrane system processes proteins in what order?',a:'Rough ER ? vesicles ? Golgi (modify, sort, package) ? vesicles ? <strong>plasma membrane, lysosomes, or secretion</strong>.'},
  ]
 },{subject:'ap-bio',id:'bio-energetics',level:'ap',icon:'—',
- name:'AP Biology ? Cellular Energetics',
+ name:'AP Biology — Cellular Energetics',
  tags:['photosynthesis','cellular respiration','ATP','glycolysis','Krebs','ETC','chemiosmosis','fermentation','Calvin cycle'],
  videos:[
   {label:'Khan Academy: Photosynthesis',url:'https://www.khanacademy.org/science/ap-biology/cellular-energetics/photosynthesis/v/photosynthesis'},
@@ -2422,7 +2449,7 @@ var practiceTopics = [
   {q:'Total ATP yield from complete aerobic respiration of one glucose ?',a:'<strong>30?32 ATP</strong>. Glycolysis: 2, Krebs: 2, ETC (chemiosmosis): ~26?28.'},
  ]
 },{subject:'ap-bio',id:'bio-genetics-evolution',level:'ap',icon:'—',
- name:'AP Biology ? Genetics, Evolution & Ecology',
+ name:'AP Biology — Genetics, Evolution & Ecology',
  tags:['Mendel','meiosis','crossing over','Hardy-Weinberg','natural selection','evolution','ecosystem','trophic','population'],
  videos:[
   {label:'Khan Academy: Genetics',url:'https://www.khanacademy.org/science/ap-biology/heredity'},
@@ -2442,7 +2469,7 @@ var practiceTopics = [
 // AP CHEMISTRY
 // ============================================================
 ,{subject:'ap-chem',id:'chem-atomic-bonding',level:'ap',icon:'—',
- name:'AP Chemistry ? Atomic Structure & Bonding',
+ name:'AP Chemistry — Atomic Structure & Bonding',
  tags:['electron configuration','periodic trends','ionic','covalent','VSEPR','polarity','IMF','hydrogen bond','electronegativity'],
  videos:[
   {label:'Khan Academy: Electronic Structure',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:atomic-structure-and-properties'},
@@ -2457,7 +2484,7 @@ var practiceTopics = [
   {q:'Why do ionic compounds conduct electricity when dissolved but not as solids?',a:'In solid form, ions are fixed in a lattice. <strong>Dissolved or melted, ions are free to move</strong> and carry charge.'},
  ]
 },{subject:'ap-chem',id:'chem-reactions-equilibrium',level:'ap',icon:'—',
- name:'AP Chemistry ? Reactions, Thermodynamics & Equilibrium',
+ name:'AP Chemistry — Reactions, Thermodynamics & Equilibrium',
  tags:['stoichiometry','limiting reagent','enthalpy','entropy','Gibbs','equilibrium','Le Chatelier','Ksp','kinetics','rate law'],
  videos:[
   {label:'Khan Academy: Thermochemistry',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:thermodynamics'},
@@ -2477,7 +2504,7 @@ var practiceTopics = [
 // AP U.S. HISTORY
 // ============================================================
 ,{subject:'ap-us-hist',id:'apush-colonial-revolution',level:'ap',icon:'—',
- name:'APUSH ? Colonial Era & Revolution (Periods 1?3)',
+ name:'APUSH — Colonial Era & Revolution (Periods 1–3)',
  tags:['Columbian Exchange','colonial','salutary neglect','Revolution','Constitution','Federalists','Articles','taxation'],
  videos:[
   {label:'Khan Academy: Colonial America',url:'https://www.khanacademy.org/humanities/us-history/colonial-america'},
@@ -2492,7 +2519,7 @@ var practiceTopics = [
   {q:'Anti-Federalists demanded what before they would support ratification?',a:'A <strong>Bill of Rights</strong> protecting individual liberties. They feared a powerful central government would become tyrannical. The first 10 amendments were added in 1791 as a compromise.'},
  ]
 },{subject:'ap-us-hist',id:'apush-civil-war-gilded',level:'ap',icon:'—',
- name:'APUSH ? Civil War, Reconstruction & Gilded Age (Periods 5?6)',
+ name:'APUSH — Civil War, Reconstruction & Gilded Age (Periods 5–6)',
  tags:['slavery','Civil War','Reconstruction','sharecropping','13th','14th','15th','Gilded Age','Carnegie','Populism'],
  videos:[
   {label:'Khan Academy: Civil War',url:'https://www.khanacademy.org/humanities/us-history/civil-war-era'},
@@ -2507,7 +2534,7 @@ var practiceTopics = [
   {q:'The Dawes Act (1887) destroyed Native American tribal landholding by:',a:'Breaking up communal tribal land into <strong>individual 160-acre allotments</strong>. "Surplus" land was sold to white settlers. Native Americans lost ~2/3 of remaining land by 1900.'},
  ]
 },{subject:'ap-us-hist',id:'apush-modern',level:'ap',icon:'—',
- name:'APUSH ? Progressive Era Through Cold War (Periods 7?8)',
+ name:'APUSH — Progressive Era Through Cold War (Periods 7–8)',
  tags:['Progressive','New Deal','FDR','Cold War','Civil Rights','Vietnam','WWI','WWII','Truman','containment'],
  videos:[
   {label:'Khan Academy: Progressive Era',url:'https://www.khanacademy.org/humanities/us-history/rise-to-world-power'},
@@ -2527,7 +2554,7 @@ var practiceTopics = [
 // AP WORLD HISTORY
 // ============================================================
 ,{subject:'ap-world',id:'world-1200-1750',level:'ap',icon:'—',
- name:'AP World ? Networks of Exchange & Transoceanic (1200?1750)',
+ name:'AP World — Networks of Exchange & Transoceanic (1200–1750)',
  tags:['Silk Road','Mongols','Columbian Exchange','Ottoman','Mughal','Ming','Aztec','Inca','Indian Ocean','Pax Mongolica'],
  videos:[
   {label:'Khan Academy: World History',url:'https://www.khanacademy.org/humanities/world-history'},
@@ -2542,7 +2569,7 @@ var practiceTopics = [
   {q:'The Black Death spread most effectively because:',a:'It traveled along <strong>Mongol-facilitated Silk Road trade routes</strong> from Central Asia westward to Black Sea ports, then by ship to Europe ? trade networks accelerated disease transmission.'},
  ]
 },{subject:'ap-world',id:'world-1750-present',level:'ap',icon:'—',
- name:'AP World ? Revolutions, Industrialization & Modern Era (1750?Present)',
+ name:'AP World — Revolutions, Industrialization & Modern Era (1750—Present)',
  tags:['French Revolution','Haitian Revolution','Industrial Revolution','imperialism','WWI','WWII','Cold War','decolonization','globalization'],
  videos:[
   {label:'Khan Academy: Enlightenment & Revolution',url:'https://www.khanacademy.org/humanities/world-history/euro-hist'},
@@ -2562,7 +2589,7 @@ var practiceTopics = [
 // AP U.S. GOVERNMENT & POLITICS
 // ============================================================
 ,{subject:'ap-gov',id:'gov-foundations',level:'ap',icon:'—',
- name:'AP Gov ? Foundations & Institutions',
+ name:'AP Gov — Foundations & Institutions',
  tags:['Constitution','federalism','separation of powers','Congress','president','Supreme Court','bureaucracy','iron triangle','checks'],
  videos:[
   {label:'Khan Academy: US Government',url:'https://www.khanacademy.org/humanities/us-government-and-civics'},
@@ -2577,7 +2604,7 @@ var practiceTopics = [
   {q:'The 14th Amendment\'s due process clause is used for:',a:'<strong>Incorporating the Bill of Rights to apply to state governments</strong>. Most federal constitutional protections now apply to states via selective incorporation through this clause.'},
  ]
 },{subject:'ap-gov',id:'gov-participation',level:'ap',icon:'—',
- name:'AP Gov ? Civil Liberties, Rights & Political Participation',
+ name:'AP Gov — Civil Liberties, Rights & Political Participation',
  tags:['First Amendment','free speech','Tinker','Brown','Citizens United','Electoral College','gerrymandering','media','political party','interest groups'],
  videos:[
   {label:'Khan Academy: Civil Liberties',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-civil-liberties-and-civil-rights'},
@@ -2597,7 +2624,7 @@ var practiceTopics = [
 // AP PSYCHOLOGY
 // ============================================================
 ,{subject:'ap-psych',id:'psych-biopsych-perception',level:'ap',icon:'—',
- name:'AP Psychology ? Biopsychology & Perception',
+ name:'AP Psychology — Biopsychology & Perception',
  tags:['neuron','neurotransmitter','brain','perception','sensation','absolute threshold','Weber','signal detection','Gestalt','depth cue'],
  videos:[
   {label:'Khan Academy: Nervous System',url:'https://www.khanacademy.org/science/ap-biology/cell-communication-and-cell-cycle/signal-transduction/v/signal-transduction-pathways'},
@@ -2612,7 +2639,7 @@ var practiceTopics = [
   {q:'Top-down processing involves:',a:'Using <strong>prior knowledge, expectations, and context</strong> to interpret sensory data. Explains why reading errors are hard to spot ? your brain "sees" what it expects.'},
  ]
 },{subject:'ap-psych',id:'psych-learning-cognition',level:'ap',icon:'—',
- name:'AP Psychology ? Learning, Memory & Cognition',
+ name:'AP Psychology — Learning, Memory & Cognition',
  tags:['classical conditioning','operant','reinforcement','Bandura','memory','forgetting','heuristic','Piaget','Vygotsky','motivation'],
  videos:[
   {label:'Khan Academy: Conditioning',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-learning/ap-learning-unit/a/operant-conditioning-article'},
@@ -2627,7 +2654,7 @@ var practiceTopics = [
   {q:'The availability heuristic causes errors because:',a:'We judge probability by <strong>how easily examples come to mind</strong>. Vivid, recent, or dramatic events are overweighted (plane crashes feel more common than they are).'},
  ]
 },{subject:'ap-psych',id:'psych-disorders',level:'ap',icon:'—',
- name:'AP Psychology ? Disorders & Treatment',
+ name:'AP Psychology — Disorders & Treatment',
  tags:['DSM','schizophrenia','depression','anxiety','CBT','classical conditioning therapy','medication','biopsychosocial','bipolar'],
  videos:[
   {label:'Khan Academy: Psychological Disorders',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-psychological-disorders'},
@@ -2647,7 +2674,7 @@ var practiceTopics = [
 // AP ENGLISH LANGUAGE & COMPOSITION
 // ============================================================
 ,{subject:'ap-lang',id:'lang-rhetoric',level:'ap',icon:'—',
- name:'AP Lang ? Rhetoric & Argument',
+ name:'AP Lang — Rhetoric & Argument',
  tags:['ethos','pathos','logos','rhetoric','fallacy','straw man','ad hominem','Toulmin','warrant','exigence','SOAPS'],
  videos:[
   {label:'Khan Academy: Rhetoric',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition/x9e6189f4b1e74be9:the-rhetorical-situation'},
@@ -2661,7 +2688,7 @@ var practiceTopics = [
   {q:'Which best demonstrates analyzing a rhetorical choice for EFFECT?',a:'"The author\'s anaphoric repetition of \'We shall\' creates <strong>mounting urgency that drives the audience toward commitment</strong>." Just naming a device (anaphora) earns no commentary points.'},
  ]
 },{subject:'ap-lang',id:'lang-style-essays',level:'ap',icon:'—',
- name:'AP Lang ? Style, Diction & Essay Writing',
+ name:'AP Lang — Style, Diction & Essay Writing',
  tags:['diction','syntax','tone','anaphora','chiasmus','parallelism','synthesis','rhetorical analysis','argument essay','FRQ'],
  videos:[
   {label:'AP Lang Essay Strategies',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition/x9e6189f4b1e74be9:ap-english-language-and-composition-skills'},
@@ -2680,7 +2707,7 @@ var practiceTopics = [
 // AP HUMAN GEOGRAPHY
 // ============================================================
 ,{subject:'ap-hug',id:'hug-population-culture',level:'ap',icon:'—',
- name:'AP Human Geo ? Population, Migration & Culture',
+ name:'AP Human Geo — Population, Migration & Culture',
  tags:['DTM','population pyramid','migration','push pull','Ravenstein','diffusion','language','religion','cultural landscape','folk culture'],
  videos:[
   {label:'Khan Academy: Population',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-population-and-migration-new'},
@@ -2695,7 +2722,7 @@ var practiceTopics = [
   {q:'Intervening obstacles to migration include:',a:'<strong>Distance, cost, language barriers, immigration laws, and physical geography</strong> ? factors that reduce migration even when push and pull forces are strong.'},
  ]
 },{subject:'ap-hug',id:'hug-political-urban-econ',level:'ap',icon:'—',
- name:'AP Human Geo ? Political, Urban & Economic Geography',
+ name:'AP Human Geo — Political, Urban & Economic Geography',
  tags:['state','nation','boundary','Von Thunen','urban models','CBD','gentrification','Weber','HDI','core-periphery','devolution'],
  videos:[
   {label:'Khan Academy: Political Geography',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-political-organization-of-space'},
@@ -2715,7 +2742,7 @@ var practiceTopics = [
 // AP CALCULUS AB
 // ============================================================
 ,{subject:'ap-calc-ab',id:'calc-ab-limits-diff',level:'ap',icon:'—',
- name:'AP Calc AB ? Limits & Differentiation',
+ name:'AP Calc AB — Limits & Differentiation',
  tags:['limits','continuity','derivative','power rule','chain rule','product','quotient','implicit','MVT','tangent line'],
  videos:[
   {label:'Khan Academy: AP Calc AB ? Limits',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-limits-new'},
@@ -2730,7 +2757,7 @@ var practiceTopics = [
   {q:'Find the critical numbers of f(x) = x? - 6x.',a:'f\'(x) = 3x? - 6 = 0 ? x? = 2 ? <strong>x = ?v2</strong>'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-integration-apps',level:'ap',icon:'—',
- name:'AP Calc AB ? Integration & Applications',
+ name:'AP Calc AB — Integration & Applications',
  tags:['integral','FTC','u-substitution','area','volume','disk','washer','particle motion','average value','antiderivative'],
  videos:[
   {label:'Khan Academy: AP Calc AB ? Integration',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new'},
@@ -2750,7 +2777,7 @@ var practiceTopics = [
 // AP PHYSICS 1
 // ============================================================
 ,{subject:'ap-physics-1',id:'ap1-kinematics-forces',level:'ap',icon:'—',
- name:'AP Physics 1 ? Kinematics & Forces',
+ name:'AP Physics 1 — Kinematics & Forces',
  tags:['kinematics','velocity','acceleration','projectile','Newton','friction','free body','FBD','inertia','centripetal'],
  videos:[
   {label:'Khan Academy: AP Physics 1 ? Kinematics',url:'https://www.khanacademy.org/science/ap-physics-1/ap-one-dimensional-motion'},
@@ -2765,7 +2792,7 @@ var practiceTopics = [
   {q:'Newton\'s 3rd Law: a horse pulls a cart with 500 N forward. The cart pulls the horse backward with:',a:'<strong>500 N</strong> ? equal magnitude, opposite direction, acting on a different object (the horse). These forces never cancel each other.'},
  ]
 },{subject:'ap-physics-1',id:'ap1-energy-waves',level:'ap',icon:'—',
- name:'AP Physics 1 ? Energy, Momentum & Waves',
+ name:'AP Physics 1 — Energy, Momentum & Waves',
  tags:['energy','work','momentum','collision','SHM','wave','sound','Doppler','resonance','standing wave'],
  videos:[
   {label:'Khan Academy: AP Physics 1 ? Energy',url:'https://www.khanacademy.org/science/ap-physics-1/ap-work-and-energy'},
@@ -2785,7 +2812,7 @@ var practiceTopics = [
 // AP CALCULUS AB ? expanded (target: ~10 topics total)
 // ============================================================
 ,{subject:'ap-calc-ab',id:'calc-ab-curve-analysis',level:'ap',icon:'—',
- name:'AP Calc AB ? Curve Sketching & Optimization',
+ name:'AP Calc AB — Curve Sketching & Optimization',
  tags:['critical point','increasing','decreasing','concavity','inflection','local max','local min','optimization','EVT','first derivative test','second derivative test'],
  videos:[{label:'Khan Academy: Analyzing Functions',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-diff-analytical-applications-new'}],
  questions:[
@@ -2797,7 +2824,7 @@ var practiceTopics = [
   {q:'An inflection point occurs where:',a:'f\'\'(x) <strong>changes sign</strong> ? not simply where f\'\'= 0. Always verify the sign change by testing values on each side.'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-related-rates',level:'ap',icon:'—',
- name:'AP Calc AB ? Related Rates & Linear Approx',
+ name:'AP Calc AB — Related Rates & Linear Approx',
  tags:['related rates','linear approximation','tangent line','implicit differentiation','chain rule','ladder','sphere','cone','volume'],
  videos:[{label:'Khan Academy: Related Rates',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-diff-contextual-applications-new/ab-4-5/v/related-rates-of-water-pouring-into-cone'}],
  questions:[
@@ -2809,7 +2836,7 @@ var practiceTopics = [
   {q:'A car\'s position is s(t) = t? - 6t?. Find when the car is at rest and when it\'s moving left.',a:'v(t) = 3t? - 12t = 3t(t-4). At rest: t = 0, t = 4.<br>Moving left (v < 0): <strong>0 < t < 4</strong>.'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-differential-equations',level:'ap',icon:'—',
- name:'AP Calc AB ? Differential Equations & Accumulation',
+ name:'AP Calc AB — Differential Equations & Accumulation',
  tags:['slope field','separable','exponential growth','decay','FTC Part 1','accumulation','net change','definite integral'],
  videos:[{label:'Khan Academy: Differential Equations AB',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-differential-equations-new'}],
  questions:[
@@ -2821,7 +2848,7 @@ var practiceTopics = [
   {q:'What is the half-life of a substance with decay constant k = 0.0231/year?',a:'t? = ln2/k = 0.693/0.0231 ? <strong>30 years</strong> (this is Carbon-14\'s actual half-life).'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-volume-applications',level:'ap',icon:'—',
- name:'AP Calc AB ? Area, Volume & Particle Motion',
+ name:'AP Calc AB — Area, Volume & Particle Motion',
  tags:['area between curves','disk method','washer method','cross sections','particle motion','displacement','total distance','average value'],
  videos:[{label:'Khan Academy: Integration Applications',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-applications-of-integration-new'}],
  questions:[
@@ -2838,7 +2865,7 @@ var practiceTopics = [
 // AP CALCULUS BC ? expanded (target: ~10 topics total)
 // ============================================================
 ,{subject:'ap-calc-bc',id:'calc-bc-advanced-int',level:'ap',icon:'—',
- name:'AP Calc BC ? Advanced Integration Techniques',
+ name:'AP Calc BC — Advanced Integration Techniques',
  tags:['integration by parts','partial fractions','improper integrals','trig substitution','u-substitution','convergence','divergence'],
  videos:[{label:'Khan Academy: BC Integration Techniques',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-integration-new'}],
  questions:[
@@ -2850,7 +2877,7 @@ var practiceTopics = [
   {q:'? x??e? dx = ? (use integration by parts twice)',a:'First: u=x?, v=e? ? x?e? - 2?xe?dx.<br>Second: ?xe?dx = xe? - e?.<br><strong>x?e? - 2xe? + 2e? + C = e?(x?-2x+2) + C</strong>'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-sequences-tests',level:'ap',icon:'S',
- name:'AP Calc BC ? Series Convergence Tests',
+ name:'AP Calc BC — Series Convergence Tests',
  tags:['p-series','geometric','integral test','comparison test','limit comparison','ratio test','root test','alternating','absolute convergence'],
  videos:[{label:'Khan Academy: Series Tests',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-series-new'}],
  questions:[
@@ -2862,7 +2889,7 @@ var practiceTopics = [
   {q:'What is the error bound for the alternating series ?(-1)n/n! truncated after the 4th term?',a:'Error = first neglected term = 1/5! = 1/120 ? <strong>0.00833</strong>.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-taylor-series',level:'ap',icon:'—',
- name:'AP Calc BC ? Taylor & Maclaurin Series Applications',
+ name:'AP Calc BC — Taylor & Maclaurin Series Applications',
  tags:['Taylor series','Maclaurin','error bound','Lagrange error','approximation','power series','radius of convergence','interval of convergence','sin','cos','ex'],
  videos:[{label:'Khan Academy: Taylor Series',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-series-new/bc-10-11/v/maclaurin-and-taylor-series-intuition'}],
  questions:[
@@ -2874,7 +2901,7 @@ var practiceTopics = [
   {q:'Use a 3rd-degree Taylor polynomial for ln(1+x) to estimate ln(1.2). Bound the error.',a:'ln(1+x) ? x - x?/2 + x?/3. At x=0.2: 0.2 - 0.02 + 0.00267 ? <strong>0.1827</strong>.<br>Error = (0.2)4/4 = 0.0004.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-vectors',level:'ap',icon:'—',
- name:'AP Calc BC ? Vectors & Motion in the Plane',
+ name:'AP Calc BC — Vectors & Motion in the Plane',
  tags:['vector-valued function','parametric','arc length','speed','acceleration vector','dot product','slope','concavity','horizontal tangent'],
  videos:[{label:'Khan Academy: Parametric Equations',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-advanced-functions-new'}],
  questions:[
@@ -2886,7 +2913,7 @@ var practiceTopics = [
   {q:'At what t does x = t? - 3t, y = t? have a vertical tangent?',a:'Vertical tangent: dx/dt = 3t? - 3 = 0 ? t = ?1. Points: <strong>(-2, 1) and (2, 1)</strong>.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-polar-areas',level:'ap',icon:'—',
- name:'AP Calc BC ? Polar Curves (Deep Dive)',
+ name:'AP Calc BC — Polar Curves (Deep Dive)',
  tags:['polar','cardioid','rose curve','lima?on','area','intersection','polar to rectangular','tangent in polar','length'],
  videos:[{label:'Khan Academy: Polar Coordinates & Graphs',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-advanced-functions-new'}],
  questions:[
@@ -2903,7 +2930,7 @@ var practiceTopics = [
 // AP STATISTICS ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-stats',id:'stats-regression',level:'ap',icon:'—',
- name:'AP Statistics ? Regression & Correlation',
+ name:'AP Statistics — Regression & Correlation',
  tags:['LSRL','slope','intercept','residual','r squared','influential point','outlier','leverage','residual plot','extrapolation'],
  videos:[{label:'Khan Academy: Regression',url:'https://www.khanacademy.org/math/statistics-probability/describing-relationships-in-quantitative-data'}],
  questions:[
@@ -2915,7 +2942,7 @@ var practiceTopics = [
   {q:'r = -0.95 means:',a:'A <strong>strong negative linear association</strong> between x and y. As x increases, y tends to decrease. r does not measure nonlinear association.'},
  ]
 },{subject:'ap-stats',id:'stats-sampling-design',level:'ap',icon:'—',
- name:'AP Statistics ? Sampling & Experimental Design',
+ name:'AP Statistics — Sampling & Experimental Design',
  tags:['SRS','stratified','cluster','systematic','bias','voluntary response','convenience','random assignment','control','block','placebo','double blind','confounding'],
  videos:[{label:'Khan Academy: Study Design',url:'https://www.khanacademy.org/math/statistics-probability/designing-studies'}],
  questions:[
@@ -2927,7 +2954,7 @@ var practiceTopics = [
   {q:'Voluntary response bias occurs when:',a:'Only people with <strong>strong opinions self-select</strong> to respond ? overrepresenting extreme views. Example: online polls, call-in surveys.'},
  ]
 },{subject:'ap-stats',id:'stats-normal-distribution',level:'ap',icon:'—',
- name:'AP Statistics ? Normal Distribution & Sampling Distributions',
+ name:'AP Statistics — Normal Distribution & Sampling Distributions',
  tags:['normal','z-score','standardize','percentile','sampling distribution','Central Limit Theorem','standard error','unbiased estimator'],
  videos:[{label:'Khan Academy: Normal Distributions',url:'https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data'}],
  questions:[
@@ -2939,7 +2966,7 @@ var practiceTopics = [
   {q:'A z-score of -2.3 corresponds to what percentile?',a:'P(Z < -2.3) ? <strong>0.0107 ? about the 1st percentile</strong>. Use a z-table or calculator: normalcdf(-999, -2.3).'},
  ]
 },{subject:'ap-stats',id:'stats-tests-two-sample',level:'ap',icon:'—',
- name:'AP Statistics ? Two-Sample Inference & ANOVA',
+ name:'AP Statistics — Two-Sample Inference & ANOVA',
  tags:['two-sample t','two-proportion z','matched pairs','paired t','chi-square goodness of fit','chi-square independence','significance','pooled'],
  videos:[{label:'Khan Academy: Two-Sample Tests',url:'https://www.khanacademy.org/math/statistics-probability/significance-tests-two-sample'}],
  questions:[
@@ -2951,7 +2978,7 @@ var practiceTopics = [
   {q:'Type II error (?) is:',a:'<strong>Failing to reject a FALSE H0</strong> ? a false negative. P(Type II error) = ?. Power = 1 - ? = probability of correctly rejecting a false H0.'},
  ]
 },{subject:'ap-stats',id:'stats-simulation',level:'ap',icon:'—',
- name:'AP Statistics ? Simulation & Geometric Distribution',
+ name:'AP Statistics — Simulation & Geometric Distribution',
  tags:['simulation','geometric distribution','binomial','expected value','standard deviation','random variable','Law of Large Numbers','probability model'],
  videos:[{label:'Khan Academy: Random Variables',url:'https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library'}],
  questions:[
@@ -2968,7 +2995,7 @@ var practiceTopics = [
 // AP BIOLOGY ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-bio',id:'bio-cell-communication',level:'ap',icon:'—',
- name:'AP Biology ? Cell Communication & Cell Cycle',
+ name:'AP Biology — Cell Communication & Cell Cycle',
  tags:['signal transduction','receptor','G protein','second messenger','cAMP','kinase','cell cycle','G1','S phase','mitosis','apoptosis','cancer','p53'],
  videos:[{label:'Khan Academy: Cell Signaling',url:'https://www.khanacademy.org/science/ap-biology/cell-communication-and-cell-cycle'}],
  questions:[
@@ -2980,7 +3007,7 @@ var practiceTopics = [
   {q:'Signal amplification in transduction means:',a:'One receptor activation triggers a <strong>cascade where each step activates many molecules</strong> ? a tiny hormone concentration can produce a massive cellular response.'},
  ]
 },{subject:'ap-bio',id:'bio-gene-expression',level:'ap',icon:'—',
- name:'AP Biology ? Gene Expression & Regulation',
+ name:'AP Biology — Gene Expression & Regulation',
  tags:['transcription','translation','mRNA processing','intron','exon','operon','lac operon','epigenetics','methylation','chromatin','mutation','CRISPR'],
  videos:[{label:'Khan Academy: Transcription & Translation',url:'https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation'}],
  questions:[
@@ -2992,7 +3019,7 @@ var practiceTopics = [
   {q:'Alternative splicing allows one gene to produce multiple proteins by:',a:'Joining <strong>different combinations of exons</strong> into the final mRNA. A single gene can code for dozens of distinct proteins ? dramatically expanding proteome diversity.'},
  ]
 },{subject:'ap-bio',id:'bio-evolution-mechanisms',level:'ap',icon:'—',
- name:'AP Biology ? Evolution: Mechanisms & Evidence',
+ name:'AP Biology — Evolution: Mechanisms & Evidence',
  tags:['natural selection','genetic drift','gene flow','mutation','Hardy-Weinberg','speciation','allopatric','sympatric','phylogeny','cladogram','fossil','biogeography'],
  videos:[{label:'Khan Academy: Natural Selection & Evolution',url:'https://www.khanacademy.org/science/ap-biology/natural-selection'}],
  questions:[
@@ -3004,7 +3031,7 @@ var practiceTopics = [
   {q:'A cladogram groups organisms by:',a:'<strong>Shared derived characters</strong> (synapomorphies) ? traits inherited from a common ancestor. The most parsimonious tree requires the fewest evolutionary changes.'},
  ]
 },{subject:'ap-bio',id:'bio-ecology-ecosystems',level:'ap',icon:'—',
- name:'AP Biology ? Ecology: Populations & Ecosystems',
+ name:'AP Biology — Ecology: Populations & Ecosystems',
  tags:['logistic growth','carrying capacity','predator prey','competition','symbiosis','energy flow','nutrient cycle','succession','biome','keystone species'],
  videos:[{label:'Khan Academy: Ecology',url:'https://www.khanacademy.org/science/ap-biology/ecology-ap'}],
  questions:[
@@ -3016,7 +3043,7 @@ var practiceTopics = [
   {q:'Eutrophication results from:',a:'Excess <strong>nutrient runoff (N, P from fertilizers)</strong> ? algal bloom ? algae die ? decomposers consume O2 ? hypoxic dead zone. Classic anthropogenic ecosystem disruption.'},
  ]
 },{subject:'ap-bio',id:'bio-molecular-tools',level:'ap',icon:'—',
- name:'AP Biology ? Biotechnology & Molecular Tools',
+ name:'AP Biology — Biotechnology & Molecular Tools',
  tags:['PCR','gel electrophoresis','CRISPR','restriction enzymes','recombinant DNA','plasmid','transformation','electrophoresis','Southern blot','cloning'],
  videos:[{label:'Khan Academy: Biotechnology',url:'https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/biotechnology-ap/a/biotechnology-article'}],
  questions:[
@@ -3033,7 +3060,7 @@ var practiceTopics = [
 // AP CHEMISTRY ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-chem',id:'chem-gases',level:'ap',icon:'—',
- name:'AP Chemistry ? Gases & Kinetic Theory',
+ name:'AP Chemistry — Gases & Kinetic Theory',
  tags:['ideal gas law','Dalton','partial pressure','kinetic molecular theory','diffusion','effusion','Graham\'s law','real gas','Van der Waals','molar volume'],
  videos:[{label:'Khan Academy: Gases',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:gases-and-gas-laws'}],
  questions:[
@@ -3045,7 +3072,7 @@ var practiceTopics = [
   {q:'Kinetic Molecular Theory predicts that at the same T, molecules of different masses have:',a:'The <strong>same average kinetic energy</strong>. KE = ?mv? = 3/2 kT. Heavier molecules move slower; lighter ones move faster.'},
  ]
 },{subject:'ap-chem',id:'chem-acids-bases',level:'ap',icon:'—',
- name:'AP Chemistry ? Acids, Bases & Buffers',
+ name:'AP Chemistry — Acids, Bases & Buffers',
  tags:['pH','Ka','Kb','weak acid','strong acid','buffer','Henderson-Hasselbalch','titration','equivalence point','polyprotic','hydrolysis'],
  videos:[{label:'Khan Academy: Acids & Bases',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:acids-and-bases'}],
  questions:[
@@ -3057,7 +3084,7 @@ var practiceTopics = [
   {q:'Kw = [H?][OH?] = 1?10??4 at 25?C. What is [OH?] when pH = 3?',a:'[H?] = 10??. [OH?] = Kw/[H?] = 10??4/10?? = <strong>10??? M</strong>. pOH = 11.'},
  ]
 },{subject:'ap-chem',id:'chem-electrochemistry',level:'ap',icon:'—',
- name:'AP Chemistry ? Electrochemistry & Redox',
+ name:'AP Chemistry — Electrochemistry & Redox',
  tags:['oxidation','reduction','half-reaction','cell potential','Nernst','galvanic cell','electrolytic','Faraday','cathode','anode','standard reduction potential'],
  videos:[{label:'Khan Academy: Electrochemistry',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:electrochemistry'}],
  questions:[
@@ -3069,7 +3096,7 @@ var practiceTopics = [
   {q:'How many coulombs are needed to deposit 1 mol of Cu???',a:'Cu?? + 2e? ? Cu. Need 2 mol electrons. Charge = nF = 2 ? 96,485 = <strong>192,970 C ? 1.93?105 C</strong>'},
  ]
 },{subject:'ap-chem',id:'chem-nuclear',level:'ap',icon:'—',
- name:'AP Chemistry ? Nuclear Chemistry & Spectroscopy',
+ name:'AP Chemistry — Nuclear Chemistry & Spectroscopy',
  tags:['alpha','beta','gamma','nuclear decay','half-life','fission','fusion','binding energy','mass defect','photoelectron spectroscopy','electromagnetic spectrum'],
  videos:[{label:'Khan Academy: Nuclear Chemistry',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:atomic-structure-and-properties'}],
  questions:[
@@ -3081,7 +3108,7 @@ var practiceTopics = [
   {q:'In PES (photoelectron spectroscopy), core electrons appear at higher binding energy because:',a:'They are <strong>closer to the nucleus and held more tightly</strong>. More energy is required to remove them.'},
  ]
 },{subject:'ap-chem',id:'chem-solution-colligative',level:'ap',icon:'—',
- name:'AP Chemistry ? Solutions, Colligative Properties & Intermolecular Forces',
+ name:'AP Chemistry — Solutions, Colligative Properties & Intermolecular Forces',
  tags:['molality','freezing point depression','boiling point elevation','osmotic pressure','vapor pressure lowering','colligative','surfactant','solubility','like dissolves like'],
  videos:[{label:'Khan Academy: Solutions',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:solutions'}],
  questions:[
@@ -3098,7 +3125,7 @@ var practiceTopics = [
 // AP U.S. HISTORY ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-us-hist',id:'apush-new-deal-wwii',level:'ap',icon:'—',
- name:'APUSH ? New Deal, WWII & Postwar (Period 7)',
+ name:'APUSH — New Deal, WWII & Postwar (Period 7)',
  tags:['New Deal','FDR','Great Depression','WWII','home front','Rosie','internment','Korematsu','Cold War origins','Truman Doctrine'],
  videos:[{label:'Khan Academy: Great Depression & New Deal',url:'https://www.khanacademy.org/humanities/us-history/rise-to-world-power/great-depression/v/the-great-depression'}],
  questions:[
@@ -3110,7 +3137,7 @@ var practiceTopics = [
   {q:'The Truman Doctrine was a response to:',a:'Soviet pressure on <strong>Greece and Turkey</strong> in 1947. It committed the US to supporting any nation threatened by communist subjugation ? establishing the Containment doctrine.'},
  ]
 },{subject:'ap-us-hist',id:'apush-civil-rights',level:'ap',icon:'—',
- name:'APUSH ? Civil Rights & Great Society (Period 8)',
+ name:'APUSH — Civil Rights & Great Society (Period 8)',
  tags:['Brown v Board','Montgomery','sit-in','March on Washington','Civil Rights Act','Voting Rights Act','Malcolm X','Black Power','Great Society','LBJ'],
  videos:[{label:'Khan Academy: Civil Rights Movement',url:'https://www.khanacademy.org/humanities/us-history/civil-rights-movement/civil-rights-movement-part-1/v/civil-rights-movement'}],
  questions:[
@@ -3122,7 +3149,7 @@ var practiceTopics = [
   {q:'Nixon\'s "Southern Strategy" (1968+):',a:'Used <strong>coded racial appeals</strong> to attract white Southern Democrats who resented the Civil Rights Acts into the Republican Party ? fundamentally realigning American politics for decades.'},
  ]
 },{subject:'ap-us-hist',id:'apush-essay-writing',level:'ap',icon:'—',
- name:'APUSH ? DBQ, LEQ & SAQ Writing Skills',
+ name:'APUSH — DBQ, LEQ & SAQ Writing Skills',
  tags:['DBQ','LEQ','SAQ','thesis','contextualization','sourcing','HAPP','complexity','outside evidence','argument','document'],
  videos:[{label:'AP History Essay Strategies',url:'https://www.khanacademy.org/humanities/us-history'}],
  questions:[
@@ -3134,7 +3161,7 @@ var practiceTopics = [
   {q:'Outside evidence in a DBQ means:',a:'Evidence from your <strong>own historical knowledge beyond the provided documents</strong>. The rubric requires going "beyond the documents" ? adding specific facts, events, or people not mentioned in the sources.'},
  ]
 },{subject:'ap-us-hist',id:'apush-reagan-present',level:'ap',icon:'—',
- name:'APUSH ? Reagan Era to Present (Period 9)',
+ name:'APUSH — Reagan Era to Present (Period 9)',
  tags:['Reaganomics','supply side','Cold War end','9/11','PATRIOT Act','Iraq War','Obama','ACA','polarization','Tea Party','BLM','NAFTA'],
  videos:[{label:'Khan Academy: Reagan Era',url:'https://www.khanacademy.org/humanities/us-history/us-history-cold-war/reagan-revolution/v/conservatism-and-reaganomics'}],
  questions:[
@@ -3146,7 +3173,7 @@ var practiceTopics = [
   {q:'The Affordable Care Act (2010) is best compared to:',a:'<strong>LBJ\'s Medicare and Medicaid (1965)</strong> ? both expand federal responsibility for healthcare, and both faced massive conservative opposition claiming government overreach.'},
  ]
 },{subject:'ap-us-hist',id:'apush-progressive-1920s',level:'ap',icon:'—',
- name:'APUSH ? Progressive Era & 1920s (Period 7 cont.)',
+ name:'APUSH — Progressive Era & 1920s (Period 7 cont.)',
  tags:['Progressivism','muckrakers','trust busting','16th','17th','18th','19th amendment','1920s','Harlem Renaissance','Red Scare','Scopes Trial','prohibition'],
  videos:[{label:'Khan Academy: Progressive Era',url:'https://www.khanacademy.org/humanities/us-history/rise-to-world-power/progressivism/v/progressivism'}],
  questions:[
@@ -3163,7 +3190,7 @@ var practiceTopics = [
 // AP WORLD HISTORY ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-world',id:'world-islamic-trade',level:'ap',icon:'—',
- name:'AP World ? Islam, Africa & Trade Networks (1200?1450)',
+ name:'AP World — Islam, Africa & Trade Networks (1200–1450)',
  tags:['Islam','Abbasid','Mali','Mansa Musa','Swahili Coast','Indian Ocean','Silk Road','Ibn Battuta','Mongols','nomadic','diaspora merchants'],
  videos:[{label:'Khan Academy: Medieval Trade',url:'https://www.khanacademy.org/humanities/world-history/medieval-times'}],
  questions:[
@@ -3175,7 +3202,7 @@ var practiceTopics = [
   {q:'How did the Black Death (1347) spread and what were its effects?',a:'Traveled along <strong>Silk Road trade routes</strong> from Central Asia to Black Sea ports, then by ship to Europe. Killed 1/3 of Europe\'s population, disrupted serfdom, accelerated labor reforms and social change.'},
  ]
 },{subject:'ap-world',id:'world-early-modern-empires',level:'ap',icon:'—',
- name:'AP World ? Early Modern Empires & Trade (1450?1750)',
+ name:'AP World — Early Modern Empires & Trade (1450–1750)',
  tags:['Ottoman','Safavid','Mughal','Ming','Qing','Portuguese','Spanish','Columbian Exchange','Atlantic slave trade','mita','encomienda'],
  videos:[{label:'Khan Academy: Early Modern Empires',url:'https://www.khanacademy.org/humanities/world-history/euro-hist'}],
  questions:[
@@ -3187,7 +3214,7 @@ var practiceTopics = [
   {q:'The Qing Dynasty\'s success in governing China demonstrates which historical pattern?',a:'<strong>Conquerors adopt the institutions of the conquered</strong> ? Manchu rulers used the Chinese examination system, Confucian ideology, and bureaucracy to maintain legitimacy over a much larger Han Chinese population.'},
  ]
 },{subject:'ap-world',id:'world-revolutions',level:'ap',icon:'—',
- name:'AP World ? Age of Revolutions (1750?1900)',
+ name:'AP World — Age of Revolutions (1750–1900)',
  tags:['French Revolution','Haitian Revolution','Latin American independence','Simon Bolivar','nationalism','Enlightenment','bourgeoisie','liberalism','conservatism','1848'],
  videos:[{label:'Khan Academy: Age of Revolution',url:'https://www.khanacademy.org/humanities/world-history/euro-hist/french-revolution-tutorial/v/french-revolution'}],
  questions:[
@@ -3199,7 +3226,7 @@ var practiceTopics = [
   {q:'Simon Bol?var\'s "Jamaica Letter" (1815) argued for:',a:'Latin American <strong>independence from Spain</strong>, but also warned that the region\'s diversity (racial, geographic) made republican democracy difficult ? he favored strong centralized government.'},
  ]
 },{subject:'ap-world',id:'world-imperialism',level:'ap',icon:'—',
- name:'AP World ? Imperialism & Resistance (1800?1914)',
+ name:'AP World — Imperialism & Resistance (1800–1914)',
  tags:['New Imperialism','Berlin Conference','Scramble for Africa','Social Darwinism','White Man\'s Burden','Meiji Japan','Sepoy Mutiny','Ethiopia','self-strengthening','Boer War'],
  videos:[{label:'Khan Academy: Imperialism',url:'https://www.khanacademy.org/humanities/world-history/19th-century-crisis/imperialism-19th-century-tutorial/v/imperialism'}],
  questions:[
@@ -3211,7 +3238,7 @@ var practiceTopics = [
   {q:'The Sepoy Mutiny (1857) in India resulted in:',a:'The <strong>British East India Company dissolved</strong> and India became a Crown Colony (British Raj). The mutiny demonstrated Indian resistance and caused Britain to change its entire approach to governing India.'},
  ]
 },{subject:'ap-world',id:'world-cold-war-decolonization',level:'ap',icon:'—',
- name:'AP World ? Cold War, Decolonization & Globalization',
+ name:'AP World — Cold War, Decolonization & Globalization',
  tags:['Cold War','proxy war','decolonization','Gandhi','partition','Non-Aligned Movement','UN','Cuban Missile Crisis','Vietnam','Green Revolution','globalization'],
  videos:[{label:'Khan Academy: Cold War & Decolonization',url:'https://www.khanacademy.org/humanities/world-history/euro-hist/cold-war/v/the-cold-war-overview'}],
  questions:[
@@ -3223,7 +3250,7 @@ var practiceTopics = [
   {q:'The Green Revolution (1960s?70s) helped and hurt developing countries because:',a:'<strong>Helped</strong>: dramatically increased food production, saving millions from famine. <strong>Hurt</strong>: required expensive inputs (fertilizer, irrigation) that favored large farms, increased inequality, reduced crop biodiversity.'},
  ]
 },{subject:'ap-world',id:'world-essay-skills',level:'ap',icon:'—',
- name:'AP World ? CCOT, Comparison & SAQ Skills',
+ name:'AP World — CCOT, Comparison & SAQ Skills',
  tags:['CCOT','continuity and change over time','comparison essay','thesis','contextualization','outside evidence','document analysis','period 1','period 2','period 3','period 4'],
  videos:[{label:'AP World History Essay Skills',url:'https://www.khanacademy.org/humanities/world-history'}],
  questions:[
@@ -3240,7 +3267,7 @@ var practiceTopics = [
 // AP GOVERNMENT & POLITICS ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-gov',id:'gov-congress-president',level:'ap',icon:'—',
- name:'AP Gov ? Congress & the Presidency',
+ name:'AP Gov — Congress & the Presidency',
  tags:['bicameral','House','Senate','legislation','veto','executive order','cabinet','War Powers','impeachment','oversight','conference committee','cloture'],
  videos:[{label:'Khan Academy: Congress',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-interactions-among-branches/us-gov-the-legislative-branch/v/legislative-branch-of-us-government'}],
  questions:[
@@ -3252,7 +3279,7 @@ var practiceTopics = [
   {q:'The president\'s "bully pulpit" refers to:',a:'Using the <strong>visibility and prestige of the presidency</strong> to build public pressure on Congress, shape national conversation, and advocate for policy ? without formal legislative power.'},
  ]
 },{subject:'ap-gov',id:'gov-courts-constitution',level:'ap',icon:'—',
- name:'AP Gov ? Federal Courts & Constitutional Principles',
+ name:'AP Gov — Federal Courts & Constitutional Principles',
  tags:['judicial review','Marbury','precedent','stare decisis','strict construction','living constitution','judicial activism','restraint','amicus','standing','district court'],
  videos:[{label:'Khan Academy: Judicial Branch',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-interactions-among-branches/us-gov-the-judicial-branch/v/judicial-branch-of-us-government'}],
  questions:[
@@ -3264,7 +3291,7 @@ var practiceTopics = [
   {q:'The "rule of four" means SCOTUS:',a:'Grants certiorari (agrees to hear a case) when <strong>at least four of nine justices</strong> vote to take it. The court hears roughly 70?80 of the ~8,000 petitions it receives each term.'},
  ]
 },{subject:'ap-gov',id:'gov-public-opinion-elections',level:'ap',icon:'—',
- name:'AP Gov ? Elections, Parties & Public Opinion',
+ name:'AP Gov — Elections, Parties & Public Opinion',
  tags:['Electoral College','primaries','caucus','realignment','dealignment','party identification','independent','polling','sampling bias','media influence','horse race'],
  videos:[{label:'Khan Academy: Political Parties & Elections',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-political-participation/political-parties/v/political-parties'}],
  questions:[
@@ -3276,7 +3303,7 @@ var practiceTopics = [
   {q:'Political socialization ? the most influential early source is:',a:'<strong>Family</strong> ? parents\' party identification is the strongest predictor of children\'s party identification, followed by peer groups, education, media, and major life events.'},
  ]
 },{subject:'ap-gov',id:'gov-federalism-bureaucracy',level:'ap',icon:'—',
- name:'AP Gov ? Federalism & the Bureaucracy',
+ name:'AP Gov — Federalism & the Bureaucracy',
  tags:['dual federalism','cooperative federalism','fiscal federalism','block grant','categorical grant','unfunded mandate','Medicaid','devolution','independent agency','spoils system','merit system'],
  videos:[{label:'Khan Academy: Federalism',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-foundations/us-gov-federalism/v/federalism-in-the-united-states'}],
  questions:[
@@ -3288,7 +3315,7 @@ var practiceTopics = [
   {q:'An unfunded mandate requires states to:',a:'Implement a federal law or program <strong>without providing federal funding</strong> to cover the costs. The Unfunded Mandates Reform Act (1995) requires Congress to identify and disclose such costs.'},
  ]
 },{subject:'ap-gov',id:'gov-required-cases',level:'ap',icon:'—',
- name:'AP Gov ? Required Supreme Court Cases',
+ name:'AP Gov — Required Supreme Court Cases',
  tags:['Marbury','McCulloch','Engel','Tinker','NY Times Sullivan','Schenck','McDonald','Citizens United','Shaw v Reno','US v Lopez','Baker v Carr'],
  videos:[{label:'Khan Academy: Supreme Court Cases',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-civil-liberties-and-civil-rights'}],
  questions:[
@@ -3305,7 +3332,7 @@ var practiceTopics = [
 // AP PSYCHOLOGY ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-psych',id:'psych-research-methods',level:'ap',icon:'—',
- name:'AP Psychology ? Research Methods & Statistics',
+ name:'AP Psychology — Research Methods & Statistics',
  tags:['experiment','correlation','case study','survey','naturalistic observation','independent variable','dependent variable','confounding','operational definition','statistical significance','p-value'],
  videos:[{label:'Khan Academy: AP Psychology Research Methods',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-research-methods-statistics/ap-research-methods/v/research-overview-ap-psychology'}],
  questions:[
@@ -3317,7 +3344,7 @@ var practiceTopics = [
   {q:'Case studies provide rich detail but their major limitation is:',a:'<strong>Cannot be generalized</strong> ? a single case may be unique. Also vulnerable to researcher bias. Used best for rare phenomena (H.M., Phineas Gage).'},
  ]
 },{subject:'ap-psych',id:'psych-social-personality',level:'ap',icon:'—',
- name:'AP Psychology ? Social Psychology & Personality',
+ name:'AP Psychology — Social Psychology & Personality',
  tags:['conformity','Asch','Milgram','obedience','bystander effect','social facilitation','groupthink','fundamental attribution error','self-serving bias','Freud','ego','superego','trait theory','Big Five'],
  videos:[{label:'Khan Academy: Social Psychology',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-social-psychology'}],
  questions:[
@@ -3329,7 +3356,7 @@ var practiceTopics = [
   {q:'The Big Five personality traits (OCEAN):',a:'<strong>O</strong>penness, <strong>C</strong>onscientiousness, <strong>E</strong>xtraversion, <strong>A</strong>greeableness, <strong>N</strong>euroticism. The most empirically supported personality model ? cross-cultural validity.'},
  ]
 },{subject:'ap-psych',id:'psych-stress-health',level:'ap',icon:'—',
- name:'AP Psychology ? Stress, Health & Testing',
+ name:'AP Psychology — Stress, Health & Testing',
  tags:['stress','stressor','HPA axis','cortisol','coping','hardiness','psychoneuroimmunology','IQ','reliability','validity','standardization','Flynn effect','stereotype threat'],
  videos:[{label:'Khan Academy: Stress & Health',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-stress-coping-and-health'}],
  questions:[
@@ -3341,7 +3368,7 @@ var practiceTopics = [
   {q:'Psychoneuroimmunology studies:',a:'The <strong>interactions between psychological processes (stress, emotion) and the immune system</strong>. Chronic stress reduces immune function ? explaining why stressed people get sick more easily.'},
  ]
 },{subject:'ap-psych',id:'psych-states-consciousness',level:'ap',icon:'—',
- name:'AP Psychology ? States of Consciousness & Motivation',
+ name:'AP Psychology — States of Consciousness & Motivation',
  tags:['sleep','REM','NREM','circadian','insomnia','narcolepsy','hypnosis','meditation','drugs','depressants','stimulants','hallucinogens','Maslow','drive reduction','Yerkes-Dodson'],
  videos:[{label:'Khan Academy: Consciousness',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-states-of-consciousness'}],
  questions:[
@@ -3358,7 +3385,7 @@ var practiceTopics = [
 // AP ENGLISH LANGUAGE ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-lang',id:'lang-visual-rhetoric',level:'ap',icon:'—',
- name:'AP Lang ? Visual & Multimodal Rhetoric',
+ name:'AP Lang — Visual & Multimodal Rhetoric',
  tags:['visual rhetoric','image analysis','advertisement','propaganda','pathos in images','design choices','framing','credibility','layout','color symbolism'],
  videos:[{label:'AP Lang Visual Rhetoric',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -3370,7 +3397,7 @@ var practiceTopics = [
   {q:'Propaganda posters from WWII primarily used which rhetorical strategies?',a:'Heavy <strong>pathos</strong> (fear, pride, duty) combined with <strong>ethos</strong> (national authority, military imagery). Logos was typically minimal ? emotional manipulation was the goal.'},
  ]
 },{subject:'ap-lang',id:'lang-argument-fallacies',level:'ap',icon:'—',
- name:'AP Lang ? Argument Structure & Logical Fallacies',
+ name:'AP Lang — Argument Structure & Logical Fallacies',
  tags:['claim','warrant','evidence','fallacy','slippery slope','false dichotomy','ad hominem','appeal to authority','hasty generalization','circular reasoning','red herring','Toulmin'],
  videos:[{label:'AP Lang Argumentation',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition/x9e6189f4b1e74be9:the-rhetorical-situation'}],
  questions:[
@@ -3382,7 +3409,7 @@ var practiceTopics = [
   {q:'To identify an argument\'s warrant (Toulmin model), ask:',a:'"<strong>What assumption connects this evidence to this claim?</strong>" If someone argues "the crime rate is up, therefore we need more police," the warrant is "more police reduces crime" ? an assumption worth questioning.'},
  ]
 },{subject:'ap-lang',id:'lang-satire-irony',level:'ap',icon:'—',
- name:'AP Lang ? Satire, Irony & Humor in Arguments',
+ name:'AP Lang — Satire, Irony & Humor in Arguments',
  tags:['satire','irony','verbal irony','situational irony','dramatic irony','sarcasm','parody','Swift','Twain','hyperbole','understatement','deadpan'],
  videos:[{label:'AP Lang Tone and Style',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -3394,7 +3421,7 @@ var practiceTopics = [
   {q:'To analyze the satirical purpose of a text on the AP exam, you must explain:',a:'(1) <strong>What is being satirized</strong> (the target). (2) <strong>The satirical technique</strong> (irony, hyperbole, parody). (3) <strong>The intended effect</strong> on the reader ? what attitude the author wants to produce.'},
  ]
 },{subject:'ap-lang',id:'lang-historical-speeches',level:'ap',icon:'—',
- name:'AP Lang ? Analyzing Historical Speeches & Nonfiction',
+ name:'AP Lang — Analyzing Historical Speeches & Nonfiction',
  tags:['speech','Lincoln','King','Kennedy','Jefferson','Churchill','ethos','pathos','logos','occasion','historical context','anaphora','antithesis','allusion'],
  videos:[{label:'AP Lang Text Analysis',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -3406,7 +3433,7 @@ var practiceTopics = [
   {q:'To earn full credit analyzing a historical speech, you must move beyond identification to:',a:'Explaining <strong>HOW the device creates a specific effect on the specific audience in the specific context</strong>. Device + Effect + Purpose = full analysis.'},
  ]
 },{subject:'ap-lang',id:'lang-nonfiction-genres',level:'ap',icon:'—',
- name:'AP Lang ? Nonfiction Genres & Reading Strategies',
+ name:'AP Lang — Nonfiction Genres & Reading Strategies',
  tags:['memoir','personal essay','journalism','op-ed','lyric essay','scientific writing','reportage','literary journalism','voice','structure','credibility'],
  videos:[{label:'AP Lang Reading Strategies',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -3423,7 +3450,7 @@ var practiceTopics = [
 // AP HUMAN GEOGRAPHY ? expanded (target: ~10 topics)
 // ============================================================
 ,{subject:'ap-hug',id:'hug-models',level:'ap',icon:'—',
- name:'AP Human Geo ? Models (Von Th?nen, DTM, Urban)',
+ name:'AP Human Geo — Models (Von Thünen, DTM, Urban)',
  tags:['Von Thunen','DTM','Burgess','Hoyt','multiple nuclei','Latin American model','peripheral model','central place theory','rank size','primate city','Christaller'],
  videos:[{label:'Khan Academy: AP Human Geography',url:'https://www.khanacademy.org/humanities/ap-human-geography'}],
  questions:[
@@ -3435,7 +3462,7 @@ var practiceTopics = [
   {q:'The Peripheral Model (Harris, 1996) describes:',a:'Post-WWII American suburbanization with a <strong>beltway connecting edge cities</strong> (suburban nodes of offices and retail), nodes of high-tech industry, and a low-density residential sprawl surrounding a declining CBD.'},
  ]
 },{subject:'ap-hug',id:'hug-industry-globalization',level:'ap',icon:'—',
- name:'AP Human Geo ? Industry, Development & Globalization',
+ name:'AP Human Geo — Industry, Development & Globalization',
  tags:['Weber','Rostow','Wallerstein','core periphery','maquiladora','commodity chain','EPZ','HDI','GII','deindustrialization','outsourcing','offshoring','just in time'],
  videos:[{label:'Khan Academy: Economic Geography',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-industrial-and-economic-development-patterns'}],
  questions:[
@@ -3447,7 +3474,7 @@ var practiceTopics = [
   {q:'Just-in-time manufacturing requires:',a:'Parts delivered <strong>exactly when needed</strong>, minimizing inventory costs. This requires reliable transportation networks and suppliers nearby ? explaining why related industries cluster (agglomeration).'},
  ]
 },{subject:'ap-hug',id:'hug-language-religion-spread',level:'ap',icon:'—',
- name:'AP Human Geo ? Language, Religion & Cultural Spread',
+ name:'AP Human Geo — Language, Religion & Cultural Spread',
  tags:['language families','lingua franca','dialect','creole','pidgin','universalizing religion','ethnic religion','sacred space','cultural hearth','acculturation','Americanization','globalization culture'],
  videos:[{label:'Khan Academy: Cultural Patterns',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-cultural-patterns-and-processes'}],
  questions:[
@@ -3459,7 +3486,7 @@ var practiceTopics = [
   {q:'Give one example of acculturation and one of assimilation.',a:'<strong>Acculturation</strong>: an immigrant adopts English while maintaining their home language (adds without losing). <strong>Assimilation</strong>: the immigrant stops speaking their home language and fully adopts American culture (loses original identity).'},
  ]
 },{subject:'ap-hug',id:'hug-conflict-boundaries',level:'ap',icon:'—',
- name:'AP Human Geo ? Political Conflict, Boundaries & Sovereignty',
+ name:'AP Human Geo — Political Conflict, Boundaries & Sovereignty',
  tags:['state shape','superimposed','antecedent','subsequent','relic','geometric','centripetal','centrifugal','devolution','irredentism','stateless nation','shatter belt'],
  videos:[{label:'Khan Academy: Political Geography',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-political-organization-of-space'}],
  questions:[
@@ -3471,7 +3498,7 @@ var practiceTopics = [
   {q:'Centripetal forces that hold a state together include:',a:'<strong>Shared language, religion, national identity, stable economy, strong military</strong>. The opposite ? centrifugal forces (ethnic conflict, regionalism, economic inequality) pull states apart.'},
  ]
 },{subject:'ap-hug',id:'hug-agriculture-rural',level:'ap',icon:'—',
- name:'AP Human Geo ? Agriculture, Food & Rural Systems',
+ name:'AP Human Geo — Agriculture, Food & Rural Systems',
  tags:['Von Thunen','subsistence','commercial','plantation','shifting cultivation','pastoral nomadism','Green Revolution','GMO','food security','fair trade','organic','agribusiness'],
  videos:[{label:'Khan Academy: Agriculture',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-agriculture-and-rural-land-use'}],
  questions:[
@@ -3488,7 +3515,7 @@ var practiceTopics = [
 // AP CALCULUS AB ? additional topics (doubles to ~12)
 // ============================================================
 ,{subject:'ap-calc-ab',id:'calc-ab-trig-exp',level:'ap',icon:'—',
- name:'AP Calc AB ? Trig & Exponential Derivatives',
+ name:'AP Calc AB — Trig & Exponential Derivatives',
  tags:['sin','cos','tan','secant','ln','ex','implicit','chain rule','trig derivatives','exponential derivatives'],
  videos:[{label:'Khan Academy: Trig & Exp Derivatives',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-differentiation-2-new'}],
  questions:[
@@ -3500,7 +3527,7 @@ var practiceTopics = [
   {q:'At what rate is sin(t) changing when t = p/3?',a:'d/dt[sin t] = cos t. At t = p/3: cos(p/3) = <strong>1/2 unit/unit</strong>'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-riemann-ftc',level:'ap',icon:'—',
- name:'AP Calc AB ? Riemann Sums & FTC Applications',
+ name:'AP Calc AB — Riemann Sums & FTC Applications',
  tags:['Riemann sum','LRAM','RRAM','MRAM','trapezoidal rule','FTC Part 1','FTC Part 2','net change theorem','accumulated change'],
  videos:[{label:'Khan Academy: Riemann Sums',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-2/v/riemann-approximation'}],
  questions:[
@@ -3512,7 +3539,7 @@ var practiceTopics = [
   {q:'?1? f\'(x)dx = 8 and f(1) = 3. Find f(3).',a:'Net Change Theorem: f(3) - f(1) = 8 ? f(3) = 8 + 3 = <strong>11</strong>'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-applications-context',level:'ap',icon:'—',
- name:'AP Calc AB ? Calculus in Context (Motion & Rates)',
+ name:'AP Calc AB — Calculus in Context (Motion & Rates)',
  tags:['position','velocity','acceleration','rate of change','particle motion','increasing rate','decreasing rate','contextual interpretation','units'],
  videos:[{label:'Khan Academy: Contextual Applications',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-diff-contextual-applications-new'}],
  questions:[
@@ -3524,7 +3551,7 @@ var practiceTopics = [
   {q:'If f(x) represents a company\'s profit (thousands $) at x units sold, interpret f\'(50) = 3.',a:'At 50 units, profit is increasing at <strong>$3,000 per additional unit</strong> sold. This is the marginal profit at x = 50.'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-u-sub-techniques',level:'ap',icon:'—',
- name:'AP Calc AB ? U-Substitution & Integration Techniques',
+ name:'AP Calc AB — U-Substitution & Integration Techniques',
  tags:['u-substitution','definite integral','indefinite integral','trig integrals','exponential integrals','change of variable'],
  videos:[{label:'Khan Academy: U-Substitution',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-9/v/u-substitution-intro'}],
  questions:[
@@ -3536,7 +3563,7 @@ var practiceTopics = [
   {q:'Evaluate ? 1/(2x+3) dx.',a:'u = 2x+3, du = 2dx. ?(1/u)?du/2 = <strong>(1/2)ln|2x+3| + C</strong>'},
  ]
 },{subject:'ap-calc-ab',id:'calc-ab-graph-analysis',level:'ap',icon:'—',
- name:'AP Calc AB ? Analyzing f, f\', f\'\' from Graphs',
+ name:'AP Calc AB — Analyzing f, f\', f\'\' from Graphs',
  tags:['graph reading','f prime from graph','increasing','decreasing','concave up','concave down','inflection','relative extrema','absolute extrema','sign chart'],
  videos:[{label:'Khan Academy: Analyzing f from f\'',url:'https://www.khanacademy.org/math/ap-calculus-ab/ab-diff-analytical-applications-new/ab-5-3/v/finding-relative-extrema-first-derivative-test'}],
  questions:[
@@ -3553,7 +3580,7 @@ var practiceTopics = [
 // AP CALCULUS BC ? additional topics (doubles to ~20)
 // ============================================================
 ,{subject:'ap-calc-bc',id:'calc-bc-eulers-logistics',level:'ap',icon:'—',
- name:'AP Calc BC ? Euler\'s Method & Logistic Growth',
+ name:'AP Calc BC — Euler\'s Method & Logistic Growth',
  tags:['Euler method','step size','logistic growth','carrying capacity','inflection point','differential equation','slope field','solution curve'],
  videos:[{label:'Khan Academy: Euler\'s Method',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-differential-equations-new'}],
  questions:[
@@ -3565,7 +3592,7 @@ var practiceTopics = [
   {q:'Why is Euler\'s method only an approximation?',a:'It uses the <strong>tangent line (linear approximation) at each step</strong>, accumulating error. Smaller step size h gives better accuracy. The true solution follows the curve, not straight-line segments.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-improper-integrals',level:'ap',icon:'8',
- name:'AP Calc BC ? Improper Integrals & Comparison',
+ name:'AP Calc BC — Improper Integrals & Comparison',
  tags:['improper integral','infinite limits','discontinuity','convergence','divergence','p-integral','comparison test','limit at infinity'],
  videos:[{label:'Khan Academy: Improper Integrals',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-integration-new'}],
  questions:[
@@ -3577,7 +3604,7 @@ var practiceTopics = [
   {q:'Direct Comparison: ?1^8 1/(x?+1) dx vs ?1^8 1/x? dx.',a:'0 < 1/(x?+1) < 1/x? and ?1^8 1/x? dx = 1 (converges). By DCT: <strong>?1^8 1/(x?+1) dx converges</strong>.'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-arc-surface',level:'ap',icon:'—',
- name:'AP Calc BC ? Arc Length, Surface Area & Accumulation',
+ name:'AP Calc BC — Arc Length, Surface Area & Accumulation',
  tags:['arc length','surface area of revolution','accumulation','rectangular','parametric','average value','net change','cross section volume'],
  videos:[{label:'Khan Academy: Arc Length & Surface Area',url:'https://www.khanacademy.org/math/ap-calculus-bc/bc-applications-of-integration-new'}],
  questions:[
@@ -3589,7 +3616,7 @@ var practiceTopics = [
   {q:'Volume with equilateral triangle cross sections: base region 0 = y = x? on [0,2].',a:'Side = y = x?. Area of equilateral triangle with side s: A = (v3/4)s?.<br>V = ?0? (v3/4)x4 dx = (v3/4)[x5/5]0? = <strong>8v3/5</strong>'},
  ]
 },{subject:'ap-calc-bc',id:'calc-bc-review-exam',level:'ap',icon:'—',
- name:'AP Calc BC ? Exam Strategy & Mixed Review',
+ name:'AP Calc BC — Exam Strategy & Mixed Review',
  tags:['FRQ strategy','MCQ tips','calculator','common errors','multiple choice','free response','justify','show work','scoring'],
  videos:[{label:'AP Calc BC Exam Prep',url:'https://www.khanacademy.org/math/ap-calculus-bc'}],
  questions:[
@@ -3606,7 +3633,7 @@ var practiceTopics = [
 // AP STATISTICS ? additional topics (doubles to ~16)
 // ============================================================
 ,{subject:'ap-stats',id:'stats-categorical-data',level:'ap',icon:'—',
- name:'AP Statistics ? Categorical Data & Bar Charts',
+ name:'AP Statistics — Categorical Data & Bar Charts',
  tags:['categorical','frequency table','bar chart','pie chart','two-way table','marginal','conditional','association','Simpson\'s paradox'],
  videos:[{label:'Khan Academy: Categorical Data',url:'https://www.khanacademy.org/math/statistics-probability/displaying-describing-data/quantitative-data-graphs/v/ways-to-represent-data'}],
  questions:[
@@ -3618,7 +3645,7 @@ var practiceTopics = [
   {q:'In a frequency table, relative frequency is:',a:'<strong>Count/Total</strong>. Converting to relative frequency allows comparison across groups of different sizes.'},
  ]
 },{subject:'ap-stats',id:'stats-transformations',level:'ap',icon:'—',
- name:'AP Statistics ? Transformations & Combining Distributions',
+ name:'AP Statistics — Transformations & Combining Distributions',
  tags:['linear transformation','add constant','multiply constant','combining random variables','sum','difference','independent','variance rules','normal combination'],
  videos:[{label:'Khan Academy: Transforming Data',url:'https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data'}],
  questions:[
@@ -3630,7 +3657,7 @@ var practiceTopics = [
   {q:'A teacher curves a test by adding 5 points and multiplying by 1.1. If original mean = 70, SD = 8: new mean and SD?',a:'New mean = 1.1(70) + 5 = <strong>82</strong>. New SD = 1.1(8) = <strong>8.8</strong>.'},
  ]
 },{subject:'ap-stats',id:'stats-confidence-intervals',level:'ap',icon:'—',
- name:'AP Statistics ? Confidence Interval Construction',
+ name:'AP Statistics — Confidence Interval Construction',
  tags:['one-proportion z','one-sample t','two-sample','paired','t-interval','z-interval','margin of error','critical value','t star','z star'],
  videos:[{label:'Khan Academy: Confidence Intervals',url:'https://www.khanacademy.org/math/statistics-probability/confidence-intervals-one-sample'}],
  questions:[
@@ -3642,7 +3669,7 @@ var practiceTopics = [
   {q:'Why use t* instead of z* for means?',a:'When s is unknown (which is almost always), we use <strong>s (sample SD) and the t-distribution</strong>, which has heavier tails than normal to account for extra uncertainty in estimating s.'},
  ]
 },{subject:'ap-stats',id:'stats-hypothesis-testing',level:'ap',icon:'—',
- name:'AP Statistics ? Hypothesis Test Procedure',
+ name:'AP Statistics — Hypothesis Test Procedure',
  tags:['null hypothesis','alternative','test statistic','p-value','conclusion','significance level','one-tailed','two-tailed','error types','power'],
  videos:[{label:'Khan Academy: Significance Tests',url:'https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample'}],
  questions:[
@@ -3654,7 +3681,7 @@ var practiceTopics = [
   {q:'"Statistically significant" means what ? and what it does NOT mean.',a:'It means the result is <strong>unlikely to occur by chance alone</strong> (p < a). It does NOT mean the effect is large, important, or practically meaningful. A trivial effect can be statistically significant with a large enough sample.'},
  ]
 },{subject:'ap-stats',id:'stats-scatterplot-residuals',level:'ap',icon:'—',
- name:'AP Statistics ? Scatterplots, Residuals & Transformations',
+ name:'AP Statistics — Scatterplots, Residuals & Transformations',
  tags:['scatterplot','form','direction','strength','outlier','influential','residual','residual plot','log transformation','linearizing'],
  videos:[{label:'Khan Academy: Scatterplots',url:'https://www.khanacademy.org/math/statistics-probability/describing-relationships-in-quantitative-data'}],
  questions:[
@@ -3671,7 +3698,7 @@ var practiceTopics = [
 // AP BIOLOGY ? additional topics (doubles to ~16)
 // ============================================================
 ,{subject:'ap-bio',id:'bio-membrane-transport',level:'ap',icon:'—',
- name:'AP Biology ? Membrane Structure & Transport',
+ name:'AP Biology — Membrane Structure & Transport',
  tags:['fluid mosaic','phospholipid','integral protein','channel protein','carrier protein','diffusion','osmosis','active transport','Na K pump','endocytosis','exocytosis','aquaporin'],
  videos:[{label:'Khan Academy: Cell Membranes',url:'https://www.khanacademy.org/science/ap-biology/cell-structure-and-function/cell-membrane-ap/v/fluid-mosaic-model-cell-membranes'}],
  questions:[
@@ -3683,7 +3710,7 @@ var practiceTopics = [
   {q:'The selectively permeable membrane allows what to cross freely?',a:'<strong>Small, nonpolar molecules</strong> (O2, CO2, N2, lipid-soluble compounds). Water crosses slowly unless aquaporins are present. Charged ions and large molecules require proteins.'},
  ]
 },{subject:'ap-bio',id:'bio-photosynthesis-detail',level:'ap',icon:'—',
- name:'AP Biology ? Photosynthesis: Light Reactions & Calvin Cycle',
+ name:'AP Biology — Photosynthesis: Light Reactions & Calvin Cycle',
  tags:['thylakoid','stroma','Photosystem I','Photosystem II','water splitting','Z-scheme','NADPH','ATP synthase','RuBisCO','G3P','Calvin cycle','3-PGA','photorespiration'],
  videos:[{label:'Khan Academy: Photosynthesis Details',url:'https://www.khanacademy.org/science/ap-biology/cellular-energetics/photosynthesis/v/light-dependent-reactions'}],
  questions:[
@@ -3695,7 +3722,7 @@ var practiceTopics = [
   {q:'Photorespiration in C3 plants wastes energy because:',a:'RuBisCO occasionally binds <strong>O2 instead of CO2</strong> (oxygenase activity) in hot, dry conditions when stomata close. C4 and CAM plants evolved to minimize this.'},
  ]
 },{subject:'ap-bio',id:'bio-respiration-detail',level:'ap',icon:'—',
- name:'AP Biology ? Cellular Respiration: Detailed Steps',
+ name:'AP Biology — Cellular Respiration: Detailed Steps',
  tags:['glycolysis','pyruvate oxidation','acetyl-CoA','Krebs cycle','NADH','FADH2','ETC','complex I','complex IV','cytochrome c','ATP yield','substrate level phosphorylation','oxidative phosphorylation'],
  videos:[{label:'Khan Academy: Cellular Respiration Details',url:'https://www.khanacademy.org/science/ap-biology/cellular-energetics/cellular-respiration-ap/v/steps-of-cellular-respiration'}],
  questions:[
@@ -3707,7 +3734,7 @@ var practiceTopics = [
   {q:'Why does anaerobic fermentation yield only 2 ATP while aerobic yields ~30?',a:'Fermentation uses only <strong>glycolysis</strong>. Aerobic respiration additionally runs the Krebs Cycle and ETC ? the ETC produces the vast majority of ATP through oxidative phosphorylation.'},
  ]
 },{subject:'ap-bio',id:'bio-dna-replication',level:'ap',icon:'—',
- name:'AP Biology ? DNA Replication & Repair',
+ name:'AP Biology — DNA Replication & Repair',
  tags:['DNA polymerase','helicase','primase','ligase','leading strand','lagging strand','Okazaki fragment','semiconservative','telomere','proofreading','mismatch repair','mutation'],
  videos:[{label:'Khan Academy: DNA Replication',url:'https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/dna-replication-ap/v/dna-replication-and-rna-transcription-and-translation'}],
  questions:[
@@ -3719,7 +3746,7 @@ var practiceTopics = [
   {q:'A transition mutation changes a purine to another purine. A transversion changes:',a:'A <strong>purine to a pyrimidine or vice versa</strong>. Transversions are more structurally disruptive.'},
  ]
 },{subject:'ap-bio',id:'bio-immunology',level:'ap',icon:'—',
- name:'AP Biology ? Immune System & Homeostasis',
+ name:'AP Biology — Immune System & Homeostasis',
  tags:['innate immunity','adaptive immunity','B cell','T cell','antibody','antigen','MHC','clonal selection','memory cell','vaccine','inflammation','lymphocyte','cytokine','feedback'],
  videos:[{label:'Khan Academy: Immune System',url:'https://www.khanacademy.org/science/ap-biology/natural-selection/phylogeny/v/phylogenetic-trees'}],
  questions:[
@@ -3736,7 +3763,7 @@ var practiceTopics = [
 // AP CHEMISTRY ? additional topics (doubles to ~14)
 // ============================================================
 ,{subject:'ap-chem',id:'chem-stoichiometry',level:'ap',icon:'—',
- name:'AP Chemistry ? Stoichiometry & Solution Chemistry',
+ name:'AP Chemistry — Stoichiometry & Solution Chemistry',
  tags:['mole','molar mass','limiting reagent','percent yield','molarity','dilution','titration','gravimetric','spectrophotometry','Beer-Lambert'],
  videos:[{label:'Khan Academy: Stoichiometry',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:chemical-reactions'}],
  questions:[
@@ -3748,7 +3775,7 @@ var practiceTopics = [
   {q:'Percent yield = ? What practical factors cause it to be < 100%?',a:'% yield = (actual/theoretical) ? 100. Causes of <100%: <strong>incomplete reaction, side reactions, product loss during purification, measurement error</strong>.'},
  ]
 },{subject:'ap-chem',id:'chem-thermodynamics-detail',level:'ap',icon:'—',
- name:'AP Chemistry ? Thermodynamics & Spontaneity',
+ name:'AP Chemistry — Thermodynamics & Spontaneity',
  tags:['enthalpy','entropy','Gibbs free energy','spontaneous','Hess law','standard enthalpy','bond enthalpy','calorimetry','heat capacity','phase change','?G ?H ?S'],
  videos:[{label:'Khan Academy: Thermodynamics',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:thermodynamics'}],
  questions:[
@@ -3760,7 +3787,7 @@ var practiceTopics = [
   {q:'?G? = -nFE?. For E?=+0.76 V and n=2 electrons, find ?G?.',a:'?G? = -(2)(96485)(0.76) = -<strong>146,657 J ? -147 kJ</strong> (spontaneous, as expected for positive E?).'},
  ]
 },{subject:'ap-chem',id:'chem-kinetics-mechanisms',level:'ap',icon:'—',
- name:'AP Chemistry ? Kinetics & Reaction Mechanisms',
+ name:'AP Chemistry — Kinetics & Reaction Mechanisms',
  tags:['rate law','reaction order','rate constant','Arrhenius','activation energy','half-life','mechanism','rate-determining step','intermediate','catalyst','temperature'],
  videos:[{label:'Khan Academy: Kinetics',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:kinetics'}],
  questions:[
@@ -3772,7 +3799,7 @@ var practiceTopics = [
   {q:'Second-order integrated rate law: 1/[A] = 1/[A]0 + kt. What graph is linear for second-order?',a:'<strong>1/[A] vs. time</strong> is linear with slope k. For first-order: ln[A] vs. time is linear. For zero-order: [A] vs. time is linear.'},
  ]
 },{subject:'ap-chem',id:'chem-equilibrium-ksp',level:'ap',icon:'—',
- name:'AP Chemistry ? Equilibrium & Solubility',
+ name:'AP Chemistry — Equilibrium & Solubility',
  tags:['Ksp','common ion effect','molar solubility','precipitation','complex ion','Lewis acid-base','amphoteric','pH and solubility','reaction quotient'],
  videos:[{label:'Khan Academy: Solubility Equilibria',url:'https://www.khanacademy.org/science/ap-chemistry/x2eef969c74e0d802:equilibrium'}],
  questions:[
@@ -3784,7 +3811,7 @@ var practiceTopics = [
   {q:'Why does decreasing pH generally increase the solubility of sparingly soluble salts?',a:'In acidic solution, H? reacts with the anion (e.g., CO3?? + H? ? HCO3?), <strong>removing the anion from solution</strong> and shifting the dissolution equilibrium right ? more salt dissolves.'},
  ]
 },{subject:'ap-chem',id:'chem-spectroscopy-lab',level:'ap',icon:'—',
- name:'AP Chemistry ? Lab Techniques & Spectroscopy',
+ name:'AP Chemistry — Lab Techniques & Spectroscopy',
  tags:['spectrophotometry','chromatography','titration','calorimetry','gravimetric','melting point','recrystallization','error analysis','precision','accuracy','significant figures'],
  videos:[{label:'Khan Academy: Chemistry Lab',url:'https://www.khanacademy.org/science/ap-chemistry'}],
  questions:[
@@ -3801,7 +3828,7 @@ var practiceTopics = [
 // AP U.S. HISTORY ? additional topics (doubles to ~16)
 // ============================================================
 ,{subject:'ap-us-hist',id:'apush-jacksonian-manifest',level:'ap',icon:'—',
- name:'APUSH ? Market Revolution, Jacksonian Era & Manifest Destiny',
+ name:'APUSH — Market Revolution, Jacksonian Era & Manifest Destiny',
  tags:['Market Revolution','Jacksonian democracy','Indian Removal','nullification','bank war','manifest destiny','Texas annexation','Mexican-American War','Seneca Falls','abolitionism'],
  videos:[{label:'Khan Academy: Jacksonian Era',url:'https://www.khanacademy.org/humanities/us-history/the-early-republic/jacksonian-democracy/v/jacksonian-democracy'}],
  questions:[
@@ -3813,7 +3840,7 @@ var practiceTopics = [
   {q:'The Second Great Awakening\'s connection to antebellum reform movements:',a:'Religious revivalism created a <strong>moral framework</strong> ? if individuals could be saved, society could be perfected. This drove <strong>abolitionism, temperance, women\'s rights, prison reform, public education</strong> simultaneously.'},
  ]
 },{subject:'ap-us-hist',id:'apush-reconstruction-failure',level:'ap',icon:'—',
- name:'APUSH ? Reconstruction: Achievements & Failures',
+ name:'APUSH — Reconstruction: Achievements & Failures',
  tags:['13th','14th','15th amendment','Freedmen\'s Bureau','sharecropping','Black Codes','Redeemers','KKK','Compromise 1877','Jim Crow','Plessy','Civil Rights Act 1875'],
  videos:[{label:'Khan Academy: Reconstruction',url:'https://www.khanacademy.org/humanities/us-history/reconstruction/reconstruction-era/v/reconstruction-after-the-civil-war'}],
  questions:[
@@ -3825,7 +3852,7 @@ var practiceTopics = [
   {q:'Plessy v. Ferguson (1896) established what doctrine?',a:'"<strong>Separate but equal</strong>" ? segregated facilities are constitutional under the 14th Amendment. Provided legal cover for Jim Crow. Overturned by <strong>Brown v. Board (1954)</strong>.'},
  ]
 },{subject:'ap-us-hist',id:'apush-wwi-isolationism',level:'ap',icon:'—',
- name:'APUSH ? WWI, Isolationism & Post-War America',
+ name:'APUSH — WWI, Isolationism & Post-War America',
  tags:['Fourteen Points','League of Nations','Treaty of Versailles','Senate rejection','Lodge reservations','Red Scare','immigration restriction','Washington Naval Conference','isolationism'],
  videos:[{label:'Khan Academy: WWI & Aftermath',url:'https://www.khanacademy.org/humanities/us-history/rise-to-world-power/world-war-i/v/world-war-i'}],
  questions:[
@@ -3837,7 +3864,7 @@ var practiceTopics = [
   {q:'Connect WWI\'s outcome to WWII\'s outbreak:',a:'<strong>Versailles\'s punitive terms</strong> (reparations, war guilt, territorial losses) caused German economic collapse and humiliation ? Hitler\'s rise. The League lacked US support ? no enforcement mechanism. AP rewards this long-arc connection.'},
  ]
 },{subject:'ap-us-hist',id:'apush-vietnam-counterculture',level:'ap',icon:'—',
- name:'APUSH ? Vietnam War & Social Movements of the 1960s?70s',
+ name:'APUSH — Vietnam War & Social Movements of the 1960s—70s',
  tags:['Vietnam','Gulf of Tonkin','Tet Offensive','War Powers Act','counterculture','women\'s liberation','AIM','Chicano','environmentalism','Nixon','Watergate'],
  videos:[{label:'Khan Academy: Vietnam War',url:'https://www.khanacademy.org/humanities/us-history/us-history-cold-war/vietnam-war/v/the-vietnam-war'}],
  questions:[
@@ -3849,7 +3876,7 @@ var practiceTopics = [
   {q:'Analyze the collapse of the liberal consensus by 1968:',a:'<strong>Vietnam divided the left</strong> (hawks vs. doves). <strong>Urban riots, assassinations (MLK, RFK)</strong>. <strong>White backlash to civil rights</strong>. <strong>Nixon\'s Southern Strategy</strong> exploited all these divisions. 1968 is the pivotal year of fracture.'},
  ]
 },{subject:'ap-us-hist',id:'apush-colonial-economics',level:'ap',icon:'—',
- name:'APUSH ? Colonial Economics & Mercantilism',
+ name:'APUSH — Colonial Economics & Mercantilism',
  tags:['mercantilism','Navigation Acts','triangular trade','Middle Passage','tobacco','cotton','indentured servitude','slave trade','Plantation South','New England economy','Middle Colonies'],
  videos:[{label:'Khan Academy: Colonial Economy',url:'https://www.khanacademy.org/humanities/us-history/colonial-america'}],
  questions:[
@@ -3866,7 +3893,7 @@ var practiceTopics = [
 // AP WORLD HISTORY ? additional topics (doubles to ~16)
 // ============================================================
 ,{subject:'ap-world',id:'world-china-dynasties',level:'ap',icon:'—',
- name:'AP World ? China: Tang, Song, Ming & Qing',
+ name:'AP World — China: Tang, Song, Ming & Qing',
  tags:['Tang','Song','Ming','Qing','Confucianism','civil service exam','tribute system','Grand Canal','Zheng He','isolation','Manchu','sinification'],
  videos:[{label:'Khan Academy: China Medieval to Modern',url:'https://www.khanacademy.org/humanities/world-history/medieval-times'}],
  questions:[
@@ -3878,7 +3905,7 @@ var practiceTopics = [
   {q:'Connect the Song Dynasty\'s commercial revolution to the modern world:',a:'The Song\'s innovations ? <strong>paper money, standardized weights, urban markets, credit instruments</strong> ? represent early capitalism. These spread via Silk Road trade to Islamic world and eventually Europe.'},
  ]
 },{subject:'ap-world',id:'world-africa-americas',level:'ap',icon:'—',
- name:'AP World ? Sub-Saharan Africa & Pre-Columbian Americas',
+ name:'AP World — Sub-Saharan Africa & Pre-Columbian Americas',
  tags:['Mali','Songhai','Great Zimbabwe','Ethiopia','Aztec','Inca','Maya','Tenochtitlan','Cahokia','Mississippian','mita','tribute','oral tradition'],
  videos:[{label:'Khan Academy: Africa & Americas',url:'https://www.khanacademy.org/humanities/world-history'}],
  questions:[
@@ -3890,7 +3917,7 @@ var practiceTopics = [
   {q:'Connect the decline of Aztec and Inca empires to the Columbian Exchange:',a:'<strong>Disease was the decisive factor</strong> ? smallpox killed 50?90% of populations before Spanish armies even arrived. Military conquest finished what disease began. Without demographic collapse, small Spanish forces could not have succeeded.'},
  ]
 },{subject:'ap-world',id:'world-religion-spread',level:'ap',icon:'—',
- name:'AP World ? Spread of Religions & Syncretism',
+ name:'AP World — Spread of Religions & Syncretism',
  tags:['Buddhism','Christianity','Islam','spread','missionaries','pilgrimage','syncretism','Sufism','Jesuits','Crusades','Dar al-Islam','ummah','caste'],
  videos:[{label:'Khan Academy: World Religions',url:'https://www.khanacademy.org/humanities/world-history/medieval-times'}],
  questions:[
@@ -3902,7 +3929,7 @@ var practiceTopics = [
   {q:'The Catholic Reformation (Counter-Reformation) used what organizations to spread Christianity globally?',a:'<strong>Jesuits (Society of Jesus)</strong> ? founded 1540, operated in China, India, Japan, the Americas. Combined education, scholarship, and missionary work. Matteo Ricci in China is the classic example.'},
  ]
 },{subject:'ap-world',id:'world-environment-technology',level:'ap',icon:'—',
- name:'AP World ? Environment, Technology & Demographic Change',
+ name:'AP World — Environment, Technology & Demographic Change',
  tags:['demographic transition','urbanization','industrialization','environmental impact','deforestation','Black Death','demographic collapse','Green Revolution','climate change','Columbian Exchange crops'],
  videos:[{label:'Khan Academy: Environment & History',url:'https://www.khanacademy.org/humanities/world-history'}],
  questions:[
@@ -3919,7 +3946,7 @@ var practiceTopics = [
 // AP GOVERNMENT ? additional topics (doubles to ~14)
 // ============================================================
 ,{subject:'ap-gov',id:'gov-first-amendment',level:'ap',icon:'—',
- name:'AP Gov ? First Amendment Freedoms',
+ name:'AP Gov — First Amendment Freedoms',
  tags:['free speech','press','religion','establishment clause','free exercise','prior restraint','obscenity','commercial speech','symbolic speech','NY Times','Pentagon Papers'],
  videos:[{label:'Khan Academy: First Amendment',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-civil-liberties-and-civil-rights'}],
  questions:[
@@ -3931,7 +3958,7 @@ var practiceTopics = [
   {q:'Fighting words and true threats are:',a:'<strong>Not protected speech</strong>. Fighting words: words likely to cause an immediate breach of peace (Chaplinsky v. NH, 1942). True threats: statements creating fear of violence. These are the main exceptions to free speech protection.'},
  ]
 },{subject:'ap-gov',id:'gov-interest-groups-lobbying',level:'ap',icon:'—',
- name:'AP Gov ? Interest Groups, Lobbying & Campaign Finance',
+ name:'AP Gov — Interest Groups, Lobbying & Campaign Finance',
  tags:['interest group','PAC','Super PAC','dark money','lobbying','revolving door','Citizens United','BCRA','soft money','hard money','527 group','pluralism','elitism'],
  videos:[{label:'Khan Academy: Interest Groups',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-political-participation/political-parties/v/interest-groups-lobbying'}],
  questions:[
@@ -3943,7 +3970,7 @@ var practiceTopics = [
   {q:'Insider vs. outsider lobbying strategies:',a:'<strong>Insider</strong>: direct access to legislators (personal meetings, campaign contributions, testifying at hearings). <strong>Outsider</strong>: mobilizing public opinion (grassroots organizing, media campaigns, protest). Most major groups use both.'},
  ]
 },{subject:'ap-gov',id:'gov-media-public-opinion',level:'ap',icon:'—',
- name:'AP Gov ? Media, Polling & Political Communication',
+ name:'AP Gov — Media, Polling & Political Communication',
  tags:['agenda setting','framing','priming','gatekeeping','media bias','polling error','sampling','horse race journalism','social media','echo chamber','filter bubble','spin'],
  videos:[{label:'Khan Academy: Media & Politics',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-political-participation'}],
  questions:[
@@ -3955,7 +3982,7 @@ var practiceTopics = [
   {q:'Media bias can appear as:',a:'<strong>Partisan bias</strong> (favoring one party), <strong>structural bias</strong> (favoring drama/conflict over substance), <strong>corporate bias</strong> (avoiding stories that threaten advertisers), <strong>status quo bias</strong> (favoring established institutions).'},
  ]
 },{subject:'ap-gov',id:'gov-civil-rights-law',level:'ap',icon:'—',
- name:'AP Gov ? Civil Rights Law & Equal Protection',
+ name:'AP Gov — Civil Rights Law & Equal Protection',
  tags:['strict scrutiny','intermediate scrutiny','rational basis','suspect classification','affirmative action','gender discrimination','disability','sexual orientation','14th Amendment','equal protection'],
  videos:[{label:'Khan Academy: Civil Rights Law',url:'https://www.khanacademy.org/humanities/us-government-and-civics/us-gov-civil-liberties-and-civil-rights'}],
  questions:[
@@ -3972,7 +3999,7 @@ var practiceTopics = [
 // AP PSYCHOLOGY ? additional topics (doubles to ~14)
 // ============================================================
 ,{subject:'ap-psych',id:'psych-sensation-perception',level:'ap',icon:'—',
- name:'AP Psychology ? Sensation & Perception (Deep Dive)',
+ name:'AP Psychology — Sensation & Perception (Deep Dive)',
  tags:['transduction','pupil','cornea','retina','rod','cone','optic nerve','blind spot','visual cortex','auditory','hair cells','pitch','loudness','olfaction','taste','proprioception'],
  videos:[{label:'Khan Academy: Vision & Hearing',url:'https://www.khanacademy.org/test-prep/ap-psychology/sensation-and-perception-ap'}],
  questions:[
@@ -3984,7 +4011,7 @@ var practiceTopics = [
   {q:'Sensory adaptation means:',a:'Constant stimulation leads to <strong>decreased sensitivity</strong> over time. You stop noticing a constant odor, the feeling of your watch on your wrist, background noise. Allows attention to focus on changing stimuli.'},
  ]
 },{subject:'ap-psych',id:'psych-language-thought',level:'ap',icon:'—',
- name:'AP Psychology ? Language, Thought & Intelligence',
+ name:'AP Psychology — Language, Thought & Intelligence',
  tags:['language acquisition','Chomsky','critical period','Sapir-Whorf','problem solving','mental set','insight','intelligence','g factor','multiple intelligences','emotional intelligence','Flynn effect','IQ test'],
  videos:[{label:'Khan Academy: Thinking & Language',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-cognition'}],
  questions:[
@@ -3996,7 +4023,7 @@ var practiceTopics = [
   {q:'Stereotype threat (Steele & Aronson, 1995) affects test performance because:',a:'When a negative stereotype is made salient before a test, <strong>anxiety about confirming the stereotype consumes cognitive resources</strong>, impairing performance. Not the stereotype itself, but the threat of being judged by it.'},
  ]
 },{subject:'ap-psych',id:'psych-development',level:'ap',icon:'—',
- name:'AP Psychology ? Developmental Psychology',
+ name:'AP Psychology — Developmental Psychology',
  tags:['Piaget','Vygotsky','Kohlberg','Erikson','attachment','Ainsworth','temperament','identity','adolescence','moral development','object permanence','conservation','formal operational'],
  videos:[{label:'Khan Academy: Developmental Psychology',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-developmental-psychology'}],
  questions:[
@@ -4008,7 +4035,7 @@ var practiceTopics = [
   {q:'Conservation tasks reveal what about preoperational children?',a:'They cannot understand that <strong>quantity remains the same despite changes in appearance</strong> ? they focus on one dimension (centration). Pouring tall/short glasses example: the child thinks the tall glass has more water.'},
  ]
 },{subject:'ap-psych',id:'psych-treatments-therapies',level:'ap',icon:'—',
- name:'AP Psychology ? Treatments & Therapeutic Approaches',
+ name:'AP Psychology — Treatments & Therapeutic Approaches',
  tags:['CBT','psychoanalysis','humanistic','behavioral','SSRI','antipsychotic','mood stabilizer','ECT','TMS','exposure therapy','EMDR','biomedical model','deinstitutionalization'],
  videos:[{label:'Khan Academy: Psychological Treatment',url:'https://www.khanacademy.org/test-prep/ap-psychology/ap-treatment-of-psychological-disorders'}],
  questions:[
@@ -4025,7 +4052,7 @@ var practiceTopics = [
 // AP ENGLISH LANGUAGE ? additional topics (doubles to ~14)
 // ============================================================
 ,{subject:'ap-lang',id:'lang-diction-syntax',level:'ap',icon:'—',
- name:'AP Lang ? Diction, Syntax & Sentence Variety',
+ name:'AP Lang — Diction, Syntax & Sentence Variety',
  tags:['diction','syntax','sentence variety','periodic sentence','cumulative sentence','fragment','parallelism','asyndeton','polysyndeton','active voice','passive voice','abstract','concrete'],
  videos:[{label:'AP Lang Style Analysis',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -4037,7 +4064,7 @@ var practiceTopics = [
   {q:'Parallelism in a sentence or paragraph requires:',a:'<strong>Grammatically equivalent structures</strong> for ideas of equal importance. "She worked hard, played harder, and rested hardest." Faulty parallelism: "She worked hard, playing harder, and to rest the hardest."'},
  ]
 },{subject:'ap-lang',id:'lang-evidence-sourcing',level:'ap',icon:'—',
- name:'AP Lang ? Evidence, Citation & Source Credibility',
+ name:'AP Lang — Evidence, Citation & Source Credibility',
  tags:['evidence','anecdote','statistics','authority','expert opinion','primary source','secondary source','credibility','bias','currency','citation','MLA','APA','synthesis essay sources'],
  videos:[{label:'AP Lang Evidence Strategies',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -4049,7 +4076,7 @@ var practiceTopics = [
   {q:'Counterargument acknowledgment strengthens your argument because:',a:'It demonstrates <strong>intellectual honesty and awareness of complexity</strong>. Ignoring counterevidence looks like ignorance or bad faith. Addressing and refuting it makes your position more credible.'},
  ]
 },{subject:'ap-lang',id:'lang-writing-process',level:'ap',icon:'—',
- name:'AP Lang ? The Writing Process & Revision',
+ name:'AP Lang — The Writing Process & Revision',
  tags:['thesis revision','topic sentence','transitions','coherence','unity','paragraph development','conclusion','revision strategies','proofreading','word choice','clarity'],
  videos:[{label:'AP Lang Writing Strategies',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition'}],
  questions:[
@@ -4061,7 +4088,7 @@ var practiceTopics = [
   {q:'To improve clarity, writers should:',a:'<strong>Use active voice, eliminate redundancy, choose concrete over abstract words, and reduce nominalizations</strong> (turning verbs into nouns: "make a decision" ? "decide"). Shorter sentences for complex ideas.'},
  ]
 },{subject:'ap-lang',id:'lang-timed-writing',level:'ap',icon:'—',
- name:'AP Lang ? Timed Writing Strategies & Exam Prep',
+ name:'AP Lang — Timed Writing Strategies & Exam Prep',
  tags:['AP exam','FRQ','time management','pre-writing','outline','synthesis','rhetorical analysis','argument','scoring rubric','common mistakes','revision'],
  videos:[{label:'AP Lang Exam Preparation',url:'https://www.khanacademy.org/ela/ap-english-language-and-composition/x9e6189f4b1e74be9:ap-english-language-and-composition-skills'}],
  questions:[
@@ -4078,7 +4105,7 @@ var practiceTopics = [
 // AP HUMAN GEOGRAPHY ? additional topics (doubles to ~14)
 // ============================================================
 ,{subject:'ap-hug',id:'hug-urbanization-challenges',level:'ap',icon:'—',
- name:'AP Human Geo ? Urbanization, Sprawl & Smart Growth',
+ name:'AP Human Geo — Urbanization, Sprawl & Smart Growth',
  tags:['urbanization','suburbanization','white flight','redlining','urban sprawl','edge city','new urbanism','smart growth','mixed use','transit-oriented','infill','brownfield'],
  videos:[{label:'Khan Academy: Urban Geography',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-cities-and-urban-land-use'}],
  questions:[
@@ -4090,7 +4117,7 @@ var practiceTopics = [
   {q:'Primate city patterns tend to occur in:',a:'<strong>Former colonial states and developing nations</strong> where colonial powers concentrated investment in one port city. Removes the natural hierarchy of city sizes (rank-size rule). Examples: Paris, Bangkok, Kinshasa.'},
  ]
 },{subject:'ap-hug',id:'hug-globalization-identity',level:'ap',icon:'—',
- name:'AP Human Geo ? Globalization, Identity & Local Resistance',
+ name:'AP Human Geo — Globalization, Identity & Local Resistance',
  tags:['globalization','cultural imperialism','localization','glocalization','nationalism','ethnic conflict','genocide','refugee','stateless','sovereignty','diaspora','transnationalism'],
  videos:[{label:'Khan Academy: Globalization',url:'https://www.khanacademy.org/humanities/ap-human-geography'}],
  questions:[
@@ -4102,7 +4129,7 @@ var practiceTopics = [
   {q:'The concept of a "failed state" describes:',a:'A state that <strong>cannot perform basic governmental functions</strong> ? providing security, maintaining monopoly on force, delivering services. Somalia, South Sudan are examples. Failed states generate refugees and regional instability.'},
  ]
 },{subject:'ap-hug',id:'hug-environment-geography',level:'ap',icon:'—',
- name:'AP Human Geo ? Environmental Geography & Sustainability',
+ name:'AP Human Geo — Environmental Geography & Sustainability',
  tags:['sustainability','environmental determinism','possibilism','climate change','sea level rise','deforestation','desertification','water scarcity','carbon footprint','ecological footprint','Kyoto','Paris Agreement'],
  videos:[{label:'Khan Academy: Environmental Geography',url:'https://www.khanacademy.org/humanities/ap-human-geography'}],
  questions:[
@@ -4114,7 +4141,7 @@ var practiceTopics = [
   {q:'Sea level rise due to climate change most severely threatens:',a:'<strong>Low-lying coastal and island nations</strong> ? Bangladesh, Pacific Island states (Tuvalu, Kiribati), Netherlands, parts of Florida and Southeast Asia. Also creates climate refugees ? the first stateless people from physical geography.'},
  ]
 },{subject:'ap-hug',id:'hug-demographics-deep',level:'ap',icon:'—',
- name:'AP Human Geo ? Demography: Advanced Analysis',
+ name:'AP Human Geo — Demography: Advanced Analysis',
  tags:['population density','physiological density','agricultural density','fertility rate','mortality rate','infant mortality','life expectancy','epidemiological transition','Boserup','Malthus','carrying capacity'],
  videos:[{label:'Khan Academy: Demographics',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-population-and-migration-new'}],
  questions:[
@@ -4126,7 +4153,7 @@ var practiceTopics = [
   {q:'Net migration rate = ? What does a positive vs. negative rate indicate?',a:'Net migration rate = (immigrants - emigrants) / population ? 1000. <strong>Positive</strong>: more people entering (immigration). <strong>Negative</strong>: more people leaving (emigration). Both affect age structure and population growth.'},
  ]
 },{subject:'ap-hug',id:'hug-squatter-settlements',level:'ap',icon:'—',
- name:'AP Human Geo ? Global South Urbanization & Informal Settlements',
+ name:'AP Human Geo — Global South Urbanization & Informal Settlements',
  tags:['squatter settlement','favela','barrio','shantytown','slum','informal economy','self-help housing','UN Habitat','mega city','overurbanization','primate city','migration rural-urban'],
  videos:[{label:'Khan Academy: Global Urbanization',url:'https://www.khanacademy.org/humanities/ap-human-geography/ap-cities-and-urban-land-use'}],
  questions:[
@@ -4173,62 +4200,194 @@ function practiceSetFilter(f, btn) {
  practiceFilter();
 }
 
+// ---- Subject aliases (module scope, shared with search helpers) ----
+var _aliases = {
+ 'apush':'ap-us-hist','us history':'ap-us-hist','us hist':'ap-us-hist','american history':'ap-us-hist',
+ 'ap world':'ap-world','world history':'ap-world','whap':'ap-world',
+ 'ap gov':'ap-gov','government':'ap-gov','gov':'ap-gov','civics':'ap-gov','politics':'ap-gov',
+ 'ap psych':'ap-psych','psychology':'ap-psych','psych':'ap-psych',
+ 'ap bio':'ap-bio','biology':'ap-bio','bio':'ap-bio',
+ 'ap chem':'ap-chem','chemistry':'ap-chem','chem':'ap-chem',
+ 'ap lang':'ap-lang','english language':'ap-lang','lang':'ap-lang','rhetoric':'ap-lang',
+ 'ap lit':'ap-lit','english literature':'ap-lit','lit':'ap-lit',
+ 'ap stats':'ap-stats','statistics':'ap-stats','stats':'ap-stats',
+ 'ap calc':'ap-calc-bc','calculus':'ap-calc-bc','calc':'ap-calc-bc',
+ 'ap calc ab':'ap-calc-ab','calc ab':'ap-calc-ab',
+ 'ap calc bc':'ap-calc-bc','calc bc':'ap-calc-bc',
+ 'ap hug':'ap-hug','human geo':'ap-hug','human geography':'ap-hug','hug':'ap-hug','geography':'ap-hug',
+ 'ap physics 1':'ap-physics-1','physics 1':'ap-physics-1',
+ 'ap physics c':'ap-physics-c','physics c':'ap-physics-c',
+ 'hs physics':'hs-physics','high school physics':'hs-physics',
+};
+
+// ---- Smart search helpers (multi-word AND matching + typo fallback) ----
+var _STOPWORDS = {'the':1,'a':1,'an':1,'and':1,'or':1,'of':1,'to':1,'in':1,'on':1,'for':1,'with':1,'at':1,'by':1,'from':1,'is':1,'are':1,'was':1,'were':1,'be':1,'it':1,'its':1,'this':1,'that':1,'these':1,'those':1,'what':1,'whats':1,'how':1,'why':1,'which':1,'who':1,'when':1,'where':1,'do':1,'does':1,'did':1,'can':1,'could':1,'will':1,'would':1,'should':1,'has':1,'have':1,'had':1,'not':1,'no':1,'but':1,'if':1,'than':1,'then':1,'so':1,'as':1,'i':1,'me':1,'my':1,'we':1,'us':1,'you':1,'he':1,'she':1,'they':1,'them':1,'their':1,'about':1,'into':1,'over':1,'there':1,'here':1,'some':1,'all':1,'any':1,'more':1,'most':1};
+
+function _qwords(q){
+ var s = (q||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ if(!s) return [];
+ return s.split(/\s+/).filter(function(w){ return w && !_STOPWORDS[w]; });
+}
+
+function _lev(a,b){
+ var m=a.length, n=b.length, i, j, prev, cur;
+ if(!m) return n; if(!n) return m;
+ prev = []; for(j=0;j<=n;j++) prev[j]=j;
+ for(i=1;i<=m;i++){
+  cur=[i];
+  for(j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  prev=cur;
+ }
+ return prev[n];
+}
+
+// Cached, punctuation-stripped haystack + word set per topic (name, tags,
+// subject label, alias nicknames for its subject, question/answer text).
+function _topicHay(t){
+ if(!t._hay){
+  var subjectLabel = (_subjectMeta[t.subject||'']||{}).label || '';
+  var aliasKeys = '';
+  var subj = t.subject || '';
+  for(var k in _aliases){
+   var tgt = _aliases[k];
+   if(tgt === subj || subj.indexOf(tgt) === 0) aliasKeys += ' ' + k;
+  }
+  var qText = (t.questions||[]).map(function(x){ return (x.q||'') + ' ' + ((x.a||'').replace(/<[^>]+>/g,' ')); }).join(' ');
+  var str = (t.name + ' ' + (t.tags||[]).join(' ') + ' ' + subjectLabel + ' ' + aliasKeys + ' ' + qText)
+            .toLowerCase().replace(/[^a-z0-9]+/g,' ');
+  var toks = str.split(/\s+/), set = {};
+  for(var i=0;i<toks.length;i++) if(toks[i]) set[toks[i]] = 1;
+  t._hay = { str:' ' + str + ' ', set:set, toks:toks };
+ }
+ return t._hay;
+}
+
+// 3 = exact word, 2 = substring, 1 = fuzzy (typo), 0 = no match
+function _wordMode(hay, w){
+ if(hay.set[w]) return 3;
+ if(w.length >= 3 && hay.str.indexOf(w) >= 0) return 2;
+ if(w.length >= 4){
+  var allow = w.length >= 8 ? 2 : 1, toks = hay.toks;
+  for(var i=0;i<toks.length;i++){
+   var t = toks[i];
+   if(t.length < 3 || Math.abs(t.length - w.length) > allow + 2) continue;
+   if(_lev(w, t) <= allow) return 1;
+  }
+ }
+ return 0;
+}
+
+function _esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function _renderMathCard(out){
+ var label = out.solved ? 'This is a math answer' : 'Math';
+ var html = '<div class="card" style="margin:0 0 18px;max-width:640px;">'
+  + '<div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:6px;">' + label + '</div>';
+ if(out.solved){
+  html += '<div style="font-size:.85rem;color:var(--muted);margin-bottom:2px;">' + _esc(out.problem) + '</div>'
+   + '<div style="font-size:1.7rem;font-weight:700;color:var(--text);line-height:1.3;">' + _esc(out.answer) + '</div>';
+  (out.lines||[]).forEach(function(l){
+   html += '<div style="font-family:Courier New,monospace;font-size:.78rem;color:var(--muted);margin-top:4px;">' + _esc(l) + '</div>';
+  });
+  if(out.graph) html += out.graph;
+  html += '<div style="font-size:.72rem;color:var(--muted);margin-top:8px;">' + (out.topicWords ? 'Topic results below.' : 'Clear the search to browse topics again.') + '</div>';
+ } else {
+  html += '<div style="font-size:.9rem;color:var(--muted);">' + _esc(out.problem) + '</div>'
+   + '<div style="font-size:.85rem;color:var(--muted);margin-top:4px;">Couldn\u2019t solve that \u2014 showing topic results instead.</div>';
+ }
+ return html + '</div>';
+}
+
 function practiceFilter() {
  var raw = document.getElementById('practiceSearch');
  _practiceQuery = raw ? raw.value.toLowerCase().trim() : '';
  var container = document.getElementById('practiceResults');
  if(!container) return;
 
- // Build aliases: common terms ? subject keys or dept names
- var _aliases = {
-  'apush':'ap-us-hist','us history':'ap-us-hist','us hist':'ap-us-hist','american history':'ap-us-hist',
-  'ap world':'ap-world','world history':'ap-world','whap':'ap-world',
-  'ap gov':'ap-gov','government':'ap-gov','gov':'ap-gov','civics':'ap-gov','politics':'ap-gov',
-  'ap psych':'ap-psych','psychology':'ap-psych','psych':'ap-psych',
-  'ap bio':'ap-bio','biology':'ap-bio','bio':'ap-bio',
-  'ap chem':'ap-chem','chemistry':'ap-chem','chem':'ap-chem',
-  'ap lang':'ap-lang','english language':'ap-lang','lang':'ap-lang','rhetoric':'ap-lang',
-  'ap lit':'ap-lit','english literature':'ap-lit','lit':'ap-lit',
-  'ap stats':'ap-stats','statistics':'ap-stats','stats':'ap-stats',
-  'ap calc':'ap-calc-bc','calculus':'ap-calc-bc','calc':'ap-calc-bc',
-  'ap calc ab':'ap-calc-ab','calc ab':'ap-calc-ab',
-  'ap calc bc':'ap-calc-bc','calc bc':'ap-calc-bc',
-  'ap hug':'ap-hug','human geo':'ap-hug','human geography':'ap-hug','hug':'ap-hug','geography':'ap-hug',
-  'ap physics 1':'ap-physics-1','physics 1':'ap-physics-1',
-  'ap physics c':'ap-physics-c','physics c':'ap-physics-c',
-  'hs physics':'hs-physics','high school physics':'hs-physics',
- };
+ // ---- Part B: inline math solver (runs before topic search) ----
+ var mathOut = null, _mathCard = '';
+ var rawQ = raw ? (raw.value||'').trim() : '';
+ if(rawQ && window.STU_MATH){
+  try{ mathOut = window.STU_MATH.trySolve(rawQ); }catch(e){ mathOut = null; }
+ }
+ if(mathOut) _mathCard = _renderMathCard(mathOut);
 
- var matched = practiceTopics.filter(function(t) {
-  if(_practiceFilter !== 'all') {
-   var meta = _subjectMeta[t.subject || ''];
-   var dept = meta ? meta.dept : (t.level === 'ap' ? 'physics' : 'physics');
-   if(dept !== _practiceFilter) return false;
-  }
-  if(!_practiceQuery) return true;
-  var q = _practiceQuery;
-
-  // Check if query is an alias for a subject ? show all topics in that subject
-  var aliasTarget = _aliases[q];
-  if(aliasTarget) {
-   var subj = t.subject || (t.level==='ap'?'ap-physics-c':'hs-physics');
-   return subj === aliasTarget || subj.startsWith(aliasTarget.replace(/-bc$/,'').replace(/-ab$/,''));
-  }
-
-  // Build a comprehensive haystack including:
-  // name, tags, subject label, question text, answer text (stripped of HTML)
-  var subjectLabel = (_subjectMeta[t.subject||'']||{}).label || '';
-  var qText = (t.questions||[]).map(function(x){ return (x.q||'') + ' ' + ((x.a||'').replace(/<[^>]+>/g,' ')); }).join(' ');
-  var haystack = (t.name + ' ' + (t.tags||[]).join(' ') + ' ' + subjectLabel + ' ' + qText).toLowerCase();
-  return haystack.includes(q);
- });
-
- if(matched.length === 0) {
-  container.innerHTML = '<div class="practice-empty"><div style="font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:6px;">No topics match &ldquo;'+(_practiceQuery||_practiceFilter)+'&rdquo;</div><div style="font-size:.82rem;">Try a subject name, keyword, or concept ? e.g. &ldquo;DBQ&rdquo;, &ldquo;mitosis&rdquo;, &ldquo;Reaganomics&rdquo;, &ldquo;supply side&rdquo;, &ldquo;series convergence&rdquo;</div></div>';
+ // Pure math (solved, no leftover topic words): show only the card.
+ if(mathOut && mathOut.solved && !mathOut.topicWords){
+  container.innerHTML = _mathCard;
   return;
  }
 
- // Group by subject, then by dept order
+ // Topic search runs on the leftover words when math was solved alongside
+ // keywords, or on the full query otherwise (including failed-math fallback).
+ var topicQuery = (mathOut && mathOut.topicWords) ? mathOut.topicWords : _practiceQuery;
+
+ var _partialNote = '';
+ var words = _qwords(topicQuery);
+
+ // candidates = dept filter applied
+ var candidates = practiceTopics.filter(function(t){
+  if(_practiceFilter !== 'all'){
+   var meta = _subjectMeta[t.subject || ''];
+   var dept = meta ? meta.dept : 'physics';
+   return dept === _practiceFilter;
+  }
+  return true;
+ });
+
+ var matched = [], aliasTarget = null;
+
+ if(!topicQuery || !words.length){
+  // empty (or stopword-only) query -> everything, as before
+  matched = candidates;
+ } else if((aliasTarget = _aliases[topicQuery])){
+  // exact subject alias -> all topics in that subject
+  matched = candidates.filter(function(t){
+   var subj = t.subject || (t.level==='ap'?'ap-physics-c':'hs-physics');
+   return subj === aliasTarget || subj.indexOf(aliasTarget) === 0;
+  });
+ } else {
+  // Tier 1: every word matches as a whole word
+  matched = candidates.filter(function(t){
+   var hay = _topicHay(t);
+   return words.every(function(w){ return _wordMode(hay, w) === 3; });
+  });
+  // Tier 2: every word matches at least as a substring
+  if(!matched.length){
+   matched = candidates.filter(function(t){
+    var hay = _topicHay(t);
+    return words.every(function(w){ return _wordMode(hay, w) >= 2; });
+   });
+  }
+  // Tier 3: every word matches allowing light typos
+  if(!matched.length){
+   matched = candidates.filter(function(t){
+    var hay = _topicHay(t);
+    return words.every(function(w){ return _wordMode(hay, w) >= 1; });
+   });
+  }
+  // Tier 4: partial matches (best-scoring topics) so typos don't dead-end
+  if(!matched.length){
+   var best = 0, scored = [];
+   candidates.forEach(function(t){
+    var hay = _topicHay(t), sc = 0;
+    words.forEach(function(w){ if(_wordMode(hay, w) >= 1) sc++; });
+    if(sc > best){ best = sc; }
+    if(sc) scored.push([t, sc]);
+   });
+   if(best){
+    matched = scored.filter(function(p){ return p[1] === best; }).map(function(p){ return p[0]; });
+    _partialNote = '<div style="font-size:.75rem;color:var(--muted);margin:0 0 12px;">Showing closest matches for \u201C' + _esc(words.join(' ')) + '\u201D</div>';
+   }
+  }
+ }
+
+ if(matched.length === 0){
+  container.innerHTML = _mathCard + '<div class="practice-empty"><div style="font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:6px;">No topics match \u201C' + _esc(_practiceQuery||_practiceFilter) + '\u201D</div><div style="font-size:.82rem;">Try a subject name, keyword, or concept \u2014 e.g. \u201CDBQ\u201D, \u201Cmitosis\u201D, \u201CReaganomics\u201D, \u201Csupply side\u201D, \u201Cseries convergence\u201D. You can also type math: \u201C15% of 80\u201D, \u201Csolve 2x+5=13\u201D, \u201C5 km to miles\u201D.</div></div>';
+  return;
+ }
+
+// Group by subject, then by dept order
  var bySubject = {};
  matched.forEach(function(t){
   var s = t.subject || (t.level === 'ap' ? 'ap-physics-c' : 'hs-physics');
@@ -4259,14 +4418,14 @@ function practiceFilter() {
   html += '<div style="font-size:.72rem;font-weight:700;color:'+meta.color+';margin:10px 0 6px;padding-left:2px;">'+meta.label+'</div>';
   bySubject[sk].forEach(function(t){ html += buildTopicCard(t, meta); });
  });
- container.innerHTML = html;
+ container.innerHTML = (_mathCard||'') + (_partialNote||'') + html;
 }
 
 function buildTopicCard(t, meta) {
  meta = meta || _subjectMeta[t.subject || (t.level==='ap'?'ap-physics-c':'hs-physics')] || {label: t.level==='ap'?'AP':'HS', color:'var(--accent)'};
  var badge = '<span class="practice-level-badge ap" style="background:'+meta.color+'22;color:'+meta.color+';border-color:'+meta.color+';">'+meta.label+'</span>';
  var videoHTML = (t.videos||[]).map(function(v){
-  return '<a class="practice-video-link" href="'+v.url+'" target="_blank" rel="noopener">\uD83C\uDF93 '+v.label+' \u2192</a>';
+  return '<a class="practice-video-link" href="'+v.url+'" target="_blank" rel="noopener">'+v.label+' \u2192</a>';
  }).join('');
  var questionsHTML = (t.questions||[]).map(function(q,i){
   var qid = 'pq_'+t.id+'_'+i;
@@ -4287,7 +4446,7 @@ function buildTopicCard(t, meta) {
   +'<span class="practice-topic-toggle">&#x25B6;</span>'
   +'</div>'
   +'<div class="practice-topic-body">'
-  +(videoHTML ? '<div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 0 6px;">?? Video Resources</div><div class="practice-video-row">'+videoHTML+'</div>' : '')
+  +(videoHTML ? '<div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 0 6px;">Video Resources</div><div class="practice-video-row">'+videoHTML+'</div>' : '')
   +'<div class="practice-q-list">'+questionsHTML+'</div>'
   +'</div>'
   +'</div>';
@@ -4306,18 +4465,7 @@ function toggleAnswer(qid) {
  if(btn) btn.textContent = showing ? 'Hide Solution' : 'Show Solution';
 }
 
-// Init practice on first load
-(function(){
- var _origSP = window.showPanel;
- window.showPanel = function(id) {
-  _origSP(id);
-  if(id === 'practice') {
-   // Slight delay so DOM is ready
-   setTimeout(function(){ practiceFilter(); }, 20);
-  }
- };
- if(location.hash === '#practice') setTimeout(function(){ practiceFilter(); }, 100);
-})();
+// practice startup handled by unified wrapper
 
 
 // // SIMULATIONS ENGINE
@@ -4397,10 +4545,10 @@ var physicsTips=[
 function initDashboard(){
  var now=new Date(),h=now.getHours();
  var greet=h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.';
- document.getElementById('dashGreeting').textContent=greet;
- document.getElementById('dashDay').textContent=now.getDate();
- document.getElementById('dashDateStr').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',year:'numeric'});
- document.getElementById('dashDateLabel').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short'});
+ (document.getElementById('dashGreeting')||{}).textContent =greet;
+ (document.getElementById('dashDay')||{}).textContent =now.getDate();
+ (document.getElementById('dashDateStr')||{}).textContent =now.toLocaleDateString('en-US',{weekday:'long',month:'long',year:'numeric'});
+ (document.getElementById('dashDateLabel')||{}).textContent =now.toLocaleDateString('en-US',{weekday:'short',month:'short'});
  function pld(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
  var today=new Date();today.setHours(0,0,0,0);
  var apcDate=pld('2027-05-03'),apcDays=Math.ceil((apcDate-today)/86400000);
@@ -4414,7 +4562,7 @@ function initDashboard(){
  var el=document.getElementById('tipOfDay');
  if(el&&tod){var col=tod.tag==='Physics C'?'var(--accent)':'var(--blue)';el.innerHTML='<div class="tip-label" style="color:'+col+';">'+tod.tag+'</div><div class="tip-title">'+tod.title+'</div><div class="tip-body">'+tod.body+'</div>';}
 }
-initDashboard();
+if(document.getElementById("dashGreeting")||document.getElementById("shGreeting"))initDashboard();;
 
 // =========================================================
 // COUNTDOWN
@@ -4465,7 +4613,7 @@ initDashboard();
  function renderCDs(){var el=document.getElementById('cdCustomList'),empty=document.getElementById('cdCustomEmpty');if(!el)return;var sorted=cds.slice().sort(function(a,b){return pld(a.date)-pld(b.date);});if(!sorted.length){el.innerHTML='';if(empty)empty.style.display='block';return;}if(empty)empty.style.display='none';el.innerHTML=sorted.map(function(c){var d=pld(c.date),days=daysUntil(d),past=days<0,cls=past?'':urgency(days);return '<div class="cd-custom-item" style="'+(past?'opacity:.45;border-left-color:var(--muted);':'')+'"><div class="cd-custom-emoji">'+c.emoji+'</div><div style="flex:1;min-width:0;"><div class="countdown-name" style="'+(past?'text-decoration:line-through;color:var(--muted);':'')+'">'+c.name.replace(/</g,'&lt;')+'</div></div>'+(past?'<div style="font-size:.8rem;color:var(--muted);">'+(-days)+'d ago</div>':'<div style="text-align:right;"><div class="cd-custom-days '+cls+'">'+days+'</div><div style="font-size:.55rem;color:var(--muted);">days</div></div>')+'<button class="cd-custom-del" onclick="cdDeleteCustom('+c.id+')">\u2715</button></div>';}).join('');}
  function tickClocks(){var now=new Date();var lc=document.getElementById('cdClockLocal');if(lc)lc.textContent=now.toLocaleTimeString('en-US',{hour12:false});var midnight=new Date(now);midnight.setHours(24,0,0,0);var diff=midnight-now;var h=String(Math.floor(diff/3600000)).padStart(2,'0'),m=String(Math.floor((diff%3600000)/60000)).padStart(2,'0'),s=String(Math.floor((diff%60000)/1000)).padStart(2,'0');var mc=document.getElementById('cdClockMidnight');if(mc)mc.textContent=h+':'+m+':'+s;var start=new Date(now.getFullYear(),0,0),doy=Math.floor((now-start)/86400000);var dc=document.getElementById('cdClockDoy');if(dc)dc.textContent=doy+'/365';var wc=document.getElementById('cdClockWoy');if(wc)wc.textContent='Wk '+Math.ceil(doy/7);}
  renderAP();renderCDs();tickClocks();setInterval(tickClocks,1000);
- var _sp=window.showPanel;window.showPanel=function(id){_sp(id);if(id==='countdown')renderAP();};
+ // countdown handled by unified wrapper
 })();
 
 // =========================================================
@@ -4927,10 +5075,244 @@ function buildOrbitSim(wrap){
  }
 })();
 
+
+
+// =========================================================
+// HOME SEARCH  (unified smart search bar on the home panel)
+// =========================================================
+(function(){
+
+function _hesc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function _subjectColor(subj){
+  var m = (_subjectMeta||{})[subj||''];
+  return m ? m.color : 'var(--accent)';
+}
+function _subjectLabel(subj){
+  var m = (_subjectMeta||{})[subj||''];
+  return m ? m.label : (subj||'');
+}
+
+function _topicChips(query, limit){
+  if(!query || !practiceTopics || !practiceTopics.length) return '';
+  var words = _qwords(query);
+  if(!words.length) return '';
+  var aliasTarget = (_aliases||{})[query.toLowerCase()];
+  var scored = [];
+  practiceTopics.forEach(function(t){
+    if(aliasTarget){
+      var subj = t.subject || '';
+      if(subj !== aliasTarget && subj.indexOf(aliasTarget) !== 0) return;
+      scored.push({t:t, sc:10}); return;
+    }
+    var hay = _topicHay(t), sc = 0;
+    words.forEach(function(w){ sc += _wordMode(hay, w) >= 2 ? 1 : 0; });
+    if(sc) scored.push({t:t, sc:sc});
+  });
+  scored.sort(function(a,b){ return b.sc - a.sc; });
+  if(!scored.length) return '';
+  var top = scored.slice(0, limit||6);
+  var html2 = top.map(function(item){
+    var t = item.t, col = _subjectColor(t.subject), lbl = _subjectLabel(t.subject);
+    var qs = (t.questions||[]).length;
+    return '<button class="sh-topic-chip" onclick="homeGoTopic('+JSON.stringify(t.id)+','+JSON.stringify(query)+')" style="border-left:3px solid '+col+';">'
+      +'<strong>'+_hesc(lbl)+'</strong>'+_hesc(t.name)
+      +'<span style="font-size:.64rem;color:var(--muted);">'+qs+' problems</span></button>';
+  }).join('');
+  if(scored.length > (limit||6)){
+    html2 += '<span class="sh-topic-more" onclick="homeGoAllTopics('+JSON.stringify(query)+')">'
+      +(scored.length-(limit||6))+' more &rarr;</span>';
+  }
+  return html2;
+}
+
+function _toolShortcut(q){
+  var lq = q.toLowerCase().trim();
+  var tools = {
+    timer:['timer','pomodoro','focus','focus timer'],
+    todo:['todo','to-do','to do','task','tasks','checklist'],
+    notes:['note','notes','scratch','scratchpad'],
+    formulas:['formula','formulas','equation sheet','reference','cheat sheet','formula sheet'],
+    gpa:['gpa','grade','grades','gpa calculator'],
+    countdown:['countdown','exam date','exam dates','ap exam','ap exams'],
+    simulations:['simulation','simulations','phet','lab','labs','physics lab'],
+    hotline:['hotline','tutoring','tutor','homework help','get help'],
+    guides:['guide','guides','study guide','study guides'],
+    practice:['practice','problems','questions','quiz','quizzes']
+  };
+  for(var panel in tools){
+    var kws = tools[panel];
+    for(var i=0;i<kws.length;i++){
+      if(lq === kws[i] || lq.startsWith(kws[i]+' ') || lq.endsWith(' '+kws[i])){
+        var nice = panel.charAt(0).toUpperCase()+panel.slice(1);
+        return '<div style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="showPanel(\u0027'+panel+'\u0027)">'
+          +'Open '+nice+' →</button></div>';
+      }
+    }
+  }
+  return '';
+}
+
+window.homeSearchInput = function(val){
+  var hero     = document.getElementById('shHero');
+  var mathDiv  = document.getElementById('shMathResult');
+  var topicDiv = document.getElementById('shTopicResults');
+  var clearBtn = document.getElementById('shClear');
+  if(!hero) return;
+  var q = (val||'').trim();
+  if(clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+  if(!q){
+    hero.classList.remove('has-results');
+    if(mathDiv){ mathDiv.style.display='none'; mathDiv.innerHTML=''; }
+    if(topicDiv){ topicDiv.style.display='none'; topicDiv.innerHTML=''; }
+    return;
+  }
+  hero.classList.add('has-results');
+  var mathOut = null;
+  if(window.STU_MATH){ try{ mathOut = window.STU_MATH.trySolve(q); }catch(e){} }
+  var mathHTML = '';
+  if(mathOut){
+    var label = mathOut.solved ? 'This is a math answer' : 'Math';
+    mathHTML = '<div class="card" style="margin:0 0 14px;max-width:680px;">'
+      +'<div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:6px;">'+label+'</div>';
+    if(mathOut.solved){
+      mathHTML += '<div style="font-size:.82rem;color:var(--muted);margin-bottom:2px;">'+_hesc(mathOut.problem)+'</div>'
+        +'<div style="font-size:1.6rem;font-weight:800;color:var(--text);line-height:1.3;">'+_hesc(mathOut.answer)+'</div>';
+      (mathOut.lines||[]).forEach(function(l){
+        mathHTML += '<div style="font-family:Courier New,monospace;font-size:.75rem;color:var(--muted);margin-top:3px;">'+_hesc(l)+'</div>';
+      });
+      if(mathOut.graph) mathHTML += mathOut.graph;
+      mathHTML += '<div style="font-size:.68rem;color:var(--muted);margin-top:8px;">'+(mathOut.topicWords?'Topic results below.':'Clear to browse topics.')+'</div>';
+    } else {
+      mathHTML += '<div style="font-size:.85rem;color:var(--muted);">'+_hesc(q)+'</div>'
+        +'<div style="font-size:.8rem;color:var(--muted);margin-top:3px;">Couldn’t solve as math — topic results below.</div>';
+    }
+    mathHTML += '</div>';
+  }
+  var shortcut = _toolShortcut(q);
+  if(shortcut) mathHTML += shortcut;
+  if(mathDiv){ mathDiv.innerHTML = mathHTML; mathDiv.style.display = mathHTML ? 'block' : 'none'; }
+  var topicQuery = (mathOut && mathOut.topicWords) ? mathOut.topicWords : q;
+  var chipsHTML = topicQuery ? _topicChips(topicQuery, 6) : '';
+  if(topicDiv){ topicDiv.innerHTML = chipsHTML; topicDiv.style.display = chipsHTML ? 'flex' : 'none'; }
+};
+
+window.homeSearchKey = function(e){
+  if(e.key === 'Enter'){
+    var val = document.getElementById('homeSearch').value.trim();
+    if(!val) return;
+    var pi = document.getElementById('practiceSearch');
+    if(pi) pi.value = val;
+    showPanel('practice');
+    setTimeout(function(){ practiceFilter(); }, 60);
+  }
+  if(e.key === 'Escape') homeSearchClear();
+};
+
+window.homeSearchClear = function(){
+  var inp = document.getElementById('homeSearch');
+  if(inp) inp.value = '';
+  homeSearchInput('');
+  if(inp) inp.focus();
+};
+
+window.homeSearchSet = function(val){
+  var inp = document.getElementById('homeSearch');
+  if(!inp) return;
+  inp.value = val; inp.focus(); homeSearchInput(val);
+};
+
+window.homeGoTopic = function(topicId, query){
+  var pi = document.getElementById('practiceSearch');
+  if(pi) pi.value = query || '';
+  showPanel('practice');
+  setTimeout(function(){
+    practiceFilter();
+    var el = document.getElementById('tc_'+topicId);
+    if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 80); }
+  }, 80);
+};
+
+window.homeGoAllTopics = function(query){
+  var pi = document.getElementById('practiceSearch');
+  if(pi) pi.value = query || '';
+  showPanel('practice');
+  setTimeout(function(){ practiceFilter(); }, 60);
+};
+
+function _syncHomePanel(){
+  var map = [
+    ['dashGreeting','shGreeting','text'],
+    ['streakNum','shStreakNum','text'],
+    ['dashNextDays','shNextDays','text'],
+    ['dashNextName','shNextName','text'],
+    ['tipOfDay','shTipText','html']
+  ];
+  map.forEach(function(r){
+    var src = document.getElementById(r[0]), dst = document.getElementById(r[1]);
+    if(src && dst){ if(r[2]==='html') dst.innerHTML=src.innerHTML; else dst.textContent=src.textContent; }
+  });
+}
+
+// home handled by unified wrapper
+
+if(!location.hash || location.hash === '#home'){
+  setTimeout(function(){
+    _syncHomePanel();
+    var inp = document.getElementById('homeSearch');
+    if(inp) inp.focus();
+  }, 350);
+}
+
+})();
+
+
+// =========================================================
+// UNIFIED showPanel dispatcher
+// All feature hooks live here; app.js provides _baseShowPanel
+// =========================================================
+(function(){
+  var _hooks = {};
+  function _register(id, fn){ _hooks[id] = _hooks[id] || []; _hooks[id].push(fn); }
+  window.showPanel = function(id){
+    if(typeof window._baseShowPanel==='function') window._baseShowPanel(id);
+    var hs = _hooks[id] || [];
+    for(var i=0;i<hs.length;i++) hs[i]();
+    var hs2 = _hooks['*'] || [];
+    for(var i=0;i<hs2.length;i++) hs2[i](id);
+  };
+  // Practice
+  _register('practice', function(){ setTimeout(function(){ if(typeof practiceFilter==='function') practiceFilter(); }, 20); });
+  // Countdown
+  _register('countdown', function(){ if(typeof renderAP==='function') renderAP(); });
+  // Home
+  _register('home', function(){
+    setTimeout(function(){
+      if(typeof _syncHomePanel==='function') _syncHomePanel();
+      var inp=document.getElementById('homeSearch'); if(inp) inp.focus();
+    }, 80);
+  });
+  // Startup
+  var startPanel = location.hash.slice(1) || 'home';
+  window.showPanel(startPanel);
+  // Nav wiring (in case app.js wired to its local showPanel which is now gone)
+  document.querySelectorAll('.nav-link[data-panel]').forEach(function(btn){
+    btn.onclick = function(){ window.showPanel(btn.dataset.panel); };
+  });
+  document.querySelectorAll('.tab-btn[data-panel]').forEach(function(btn){
+    btn.onclick = function(){ window.showPanel(btn.dataset.panel); };
+  });
+  var brand = document.querySelector('.nav-brand');
+  if(brand) brand.onclick = function(){ window.showPanel('home'); };
+  if(location.hash==='#practice') setTimeout(function(){ if(typeof practiceFilter==='function') practiceFilter(); }, 100);
+})();
+
 </script>
+<script src="math.min.js"></script>
 <script src="guides-data.js"></script>
 <script src="app.js"></script>
 <script src="content2.js"></script>
 <script src="content3.js"></script>
+<script src="content4.js"></script>
 </body>
 </html>

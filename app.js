@@ -1,7 +1,14 @@
+
+// Safe DOM helper — prevents crashes when elements don't exist yet
+function _gel(id) { return document.getElementById(id) || {textContent:'',innerHTML:'',value:'',style:{},classList:{add:function(){},remove:function(){},toggle:function(){}}}; }
 ﻿// =========================================================
 // SPA ROUTER
 // =========================================================
-function showPanel(id) {
+// Assigned to window._baseShowPanel so that wrapper chains set up by the
+// inline script (practice filter, countdown, home search) are not overwritten
+// when this external file loads. The global showPanel() function below calls
+// window.showPanel which IS the wrapper chain.
+window._baseShowPanel = function(id) {
   document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
   const panel = document.getElementById('panel-' + id);
@@ -9,33 +16,28 @@ function showPanel(id) {
   const link = document.querySelector('.nav-link[data-panel="' + id + '"]');
   if (link) {
     link.classList.add('active');
-    link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    try { link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch(e) {}
   }
-  window.scrollTo(0, 0);
-  history.replaceState(null, '', '#' + id);
-}
+  try { window.scrollTo(0, 0); } catch(e) {}
+  try { history.replaceState(null, '', '#' + id); } catch(e) {}
+};
+// Do NOT redeclare showPanel here — the inline script already defined it and
+// wrapped it. We only provide the real DOM implementation via _baseShowPanel.
 
 // Wire up nav buttons
-document.querySelectorAll('.nav-link[data-panel]').forEach(btn => {
-  btn.addEventListener('click', () => showPanel(btn.dataset.panel));
-});
-
-// Brand click → home
-document.querySelector('.nav-brand').style.cursor = 'pointer';
-document.querySelector('.nav-brand').addEventListener('click', () => showPanel('home'));
-
-// Show panel from hash or default to home
-const startPanel = location.hash.slice(1) || 'home';
-showPanel(startPanel);
+// Nav wiring and startup handled by the unified showPanel dispatcher
+// in the inline script (which loads before app.js).
+// app.js only provides window._baseShowPanel for the actual DOM work.
 
 
 // =========================================================
 // THEME
 // =========================================================
-const themeToggle = document.getElementById('themeToggle');
+// themeToggle already declared in the inline script; reuse it
+var themeToggle = document.getElementById('themeToggle');
 function setTheme(dark) {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  themeToggle.textContent = dark ? '☀️' : '🌙';
+  if(themeToggle) themeToggle.textContent = dark ? '☀️' : '🌙';
 }
 themeToggle.onclick = () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
 // Auto-detect system preference
@@ -44,12 +46,12 @@ if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme(true);
 // =========================================================
 // POMODORO TIMER
 // =========================================================
-let pomoInterval = null;
-let pomoRunning = false;
-let pomoIsFocus = true;
-let pomoSession = 1;
-let pomoTotal = 0;
-let pomoRemaining = 0;
+var pomoInterval = null;
+var pomoRunning = false;
+var pomoIsFocus = true;
+var pomoSession = 1;
+var pomoTotal = 0;
+var pomoRemaining = 0;
 
 function pomoGetValues() {
   return {
@@ -65,16 +67,16 @@ function pomoReset() {
   const v = pomoGetValues();
   pomoTotal = v.focus * 60;
   pomoRemaining = pomoTotal;
-  pomoUpdate(); document.getElementById('pomoStart').textContent = '▶ Start';
+  pomoUpdate(); (_gel('pomoStart')).textContent = '▶ Start';
 }
 
 function pomoUpdate() {
   const v = pomoGetValues();
   const mins = String(Math.floor(pomoRemaining / 60)).padStart(2, '0');
   const secs = String(pomoRemaining % 60).padStart(2, '0');
-  document.getElementById('pomoTime').textContent = `${mins}:${secs}`;
-  document.getElementById('pomoMode').textContent = pomoIsFocus ? '🎯 Focus' : '☕ Break';
-  document.getElementById('pomoSessions').textContent = `Session ${pomoSession} of ${v.sess}`;
+  (_gel('pomoTime')).textContent = `${mins}:${secs}`;
+  (_gel('pomoMode')).textContent = pomoIsFocus ? '🎯 Focus' : '☕ Break';
+  (_gel('pomoSessions')).textContent = `Session ${pomoSession} of ${v.sess}`;
   const pct = (pomoRemaining / pomoTotal) * 100;
   document.getElementById('pomoBar').style.width = pct + '%';
 }
@@ -82,11 +84,10 @@ function pomoUpdate() {
 function pomoToggle() {
   if (pomoRunning) {
     clearInterval(pomoInterval); pomoRunning = false;
-    document.getElementById('pomoStart').textContent = '▶ Resume';
+    (_gel('pomoStart')).textContent = '▶ Resume';
   } else {
-    if (pomoRemaining === 0) pomoReset();
-    pomoRunning = true;
-    document.getElementById('pomoStart').textContent = '⏸ Pause';
+    if (pomoRemaining === 0) try{pomoReset();}catch(_e){}    pomoRunning = true;
+    (_gel('pomoStart')).textContent = '⏸ Pause';
     pomoInterval = setInterval(() => {
       pomoRemaining--;
       if (pomoRemaining <= 0) {
@@ -94,16 +95,16 @@ function pomoToggle() {
         if (pomoIsFocus) {
           if (pomoSession >= v.sess) {
             clearInterval(pomoInterval); pomoRunning = false;
-            document.getElementById('pomoStart').textContent = '▶ Start';
-            document.getElementById('pomoMode').textContent = '🎉 Done!';
-            if (Notification.permission === 'granted') new Notification('AP Study Tools', { body: 'All sessions complete! Great work! 🎉' });
+            (_gel('pomoStart')).textContent = '▶ Start';
+            (_gel('pomoMode')).textContent = '🎉 Done!';
+            if ((typeof Notification !== 'undefined' ? Notification : {permission:'denied',requestPermission:function(){return Promise.resolve('denied');}}).permission === 'granted') new (typeof Notification !== 'undefined' ? Notification : {permission:'denied',requestPermission:function(){return Promise.resolve('denied');}})('AP Study Tools', { body: 'All sessions complete! Great work! 🎉' });
             return;
           }
           pomoIsFocus = false; pomoTotal = v.brk * 60;
-          if (Notification.permission === 'granted') new Notification('AP Study Tools', { body: 'Break time!' });
+          if ((typeof Notification !== 'undefined' ? Notification : {permission:'denied',requestPermission:function(){return Promise.resolve('denied');}}).permission === 'granted') new (typeof Notification !== 'undefined' ? Notification : {permission:'denied',requestPermission:function(){return Promise.resolve('denied');}})('AP Study Tools', { body: 'Break time!' });
         } else {
           pomoSession++; pomoIsFocus = true; pomoTotal = v.focus * 60;
-          if (Notification.permission === 'granted') new Notification('AP Study Tools', { body: 'Focus time!' });
+          if ((typeof Notification !== 'undefined' ? Notification : {permission:'denied',requestPermission:function(){return Promise.resolve('denied');}}).permission === 'granted') new (typeof Notification !== 'undefined' ? Notification : {permission:'denied',requestPermission:function(){return Promise.resolve('denied');}})('AP Study Tools', { body: 'Focus time!' });
         }
         pomoRemaining = pomoTotal;
       }
@@ -112,28 +113,28 @@ function pomoToggle() {
   }
 }
 // Request notification permission
-if (Notification && Notification.permission === 'default') Notification.requestPermission();
-pomoReset();
+if (typeof Notification !== 'undefined' && Notification.permission === 'default') Notification.requestPermission();
+try{pomoReset();}catch(_e){}
 
 // =========================================================
 // FLASHCARDS
 // =========================================================
-let fcCards = [];
-let fcIndex = 0;
-let fcFlipped = false;
+var fcCards = [];
+var fcIndex = 0;
+var fcFlipped = false;
 
 function fcRender() {
   const card = document.getElementById('fcCard');
   if (fcCards.length === 0) {
-    document.getElementById('fcFront').textContent = 'Add cards below to get started';
-    document.getElementById('fcBack').textContent = '';
-    document.getElementById('fcCounter').textContent = '0 / 0';
+    (_gel('fcFront')).textContent = 'Add cards below to get started';
+    (_gel('fcBack')).textContent = '';
+    (_gel('fcCounter')).textContent = '0 / 0';
     return;
   }
   const c = fcCards[fcIndex];
-  document.getElementById('fcFront').textContent = c.q;
-  document.getElementById('fcBack').textContent = c.a;
-  document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcCards.length}`;
+  (_gel('fcFront')).textContent = c.q;
+  (_gel('fcBack')).textContent = c.a;
+  (_gel('fcCounter')).textContent = `${fcIndex + 1} / ${fcCards.length}`;
   card.classList.remove('flipped'); fcFlipped = false;
   renderFcList();
 }
@@ -154,8 +155,7 @@ function fcAdd() {
   document.getElementById('fcQuestion').value = '';
   document.getElementById('fcAnswer').value = '';
   fcIndex = fcCards.length - 1;
-  fcRender();
-}
+  try{fcRender();}catch(_e){}}
 
 function fcDelete(i) { fcCards.splice(i, 1); fcIndex = Math.min(fcIndex, fcCards.length - 1); fcRender(); }
 function fcClear() { if (fcCards.length && confirm('Delete all cards?')) { fcCards = []; fcIndex = 0; fcRender(); } }
@@ -167,13 +167,13 @@ function renderFcList() {
     `<div class="fc-item"><span><strong>${c.q}</strong> — ${c.a}</span><button onclick="fcDelete(${i})" aria-label="Delete card">✕</button></div>`
   ).join('');
 }
-fcRender();
+try{fcRender();}catch(_e){}
 
 // =========================================================
 // GPA CALCULATOR
 // =========================================================
-const gradeMap = { 'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0 };
-const grades = Object.keys(gradeMap);
+var gradeMap = { 'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0 };
+var grades = Object.keys(gradeMap);
 
 function gpaAddRow() {
   const row = document.createElement('div');
@@ -205,16 +205,16 @@ function gpaCalc() {
     wCredits += creds;
   });
   const gpa = wCredits > 0 ? (wTotal / wCredits).toFixed(2) : '—';
-  document.getElementById('gpaVal').textContent = gpa;
+  (_gel('gpaVal')).textContent = gpa;
 }
 
 // Seed 3 default rows
-gpaAddRow(); gpaAddRow(); gpaAddRow();
+try{if(document.getElementById('gpaRows')){gpaAddRow();gpaAddRow();gpaAddRow();}}catch(_e){}
 
 // =========================================================
 // UNIT CONVERTER
 // =========================================================
-const convCategories = {
+var convCategories = {
   Length: {
     units: ['mm','cm','m','km','in','ft','yd','mi'],
     toBase: { mm:0.001, cm:0.01, m:1, km:1000, in:0.0254, ft:0.3048, yd:0.9144, mi:1609.344 }
@@ -237,7 +237,7 @@ const convCategories = {
     toBase: { 'm/s':1, 'km/h':1/3.6, 'mph':0.44704, 'knot':0.514444 }
   },
 };
-let convCat = 'Length';
+var convCat = 'Length';
 
 function convBuildTabs() {
   const wrap = document.getElementById('convTabs');
@@ -289,12 +289,12 @@ function convSwap() {
   convCalc();
 }
 
-convBuildTabs(); convBuildSelects(); convCalc();
+try{convBuildTabs(); convBuildSelects(); convCalc();}catch(_e){}
 
 // =========================================================
 // FORMULA REFERENCE
 // =========================================================
-const formulaData = {
+var formulaData = {
   Algebra: [
     { name: 'Quadratic Formula', eq: 'x = (−b ± √(b²−4ac)) / 2a', desc: 'Solves ax² + bx + c = 0' },
     { name: 'Slope', eq: 'm = (y₂ − y₁) / (x₂ − x₁)', desc: 'Gradient of a line' },
@@ -373,12 +373,12 @@ function buildFormulas() {
     first = false;
   }
 }
-buildFormulas();
+try{buildFormulas();}catch(_e){}
 
 // =========================================================
 // ESSAY OUTLINE
 // =========================================================
-let essayBodyCount = 3;
+var essayBodyCount = 3;
 
 function essayAddBody() {
   essayBodyCount++;
@@ -427,13 +427,13 @@ function buildDefaultBodies() {
     wrap.appendChild(div);
   }
 }
-buildDefaultBodies();
+try{buildDefaultBodies();}catch(_e){}
 
 function essayCount() {
   const all = document.querySelectorAll('#essay textarea');
   let total = 0;
   all.forEach(t => { total += t.value.trim().split(/\s+/).filter(w => w.length > 0).length; });
-  document.getElementById('essayWordCount').textContent = `Words: ${total}`;
+  (_gel('essayWordCount')).textContent = `Words: ${total}`;
 }
 
 function essayCopy() {
@@ -454,7 +454,7 @@ function essayCopy() {
 // =========================================================
 // TO-DO LIST
 // =========================================================
-let todos = [];
+var todos = [];
 
 function todoAdd() {
   const text = document.getElementById('todoInput').value.trim();
@@ -484,7 +484,7 @@ function todoRender() {
   const el = document.getElementById('todoList');
   if (todos.length === 0) {
     el.innerHTML = '<div class="todo-empty">Nothing here yet — add a task above</div>';
-    document.getElementById('todoCount').textContent = '0 tasks';
+    (_gel('todoCount')).textContent = '0 tasks';
     return;
   }
   // Sort: undone first, then by priority (high > normal > low)
@@ -501,9 +501,9 @@ function todoRender() {
     </div>
   `).join('');
   const done = todos.filter(t => t.done).length;
-  document.getElementById('todoCount').textContent = `${todos.length} task${todos.length !== 1 ? 's' : ''} · ${done} done`;
+  (_gel('todoCount')).textContent = `${todos.length} task${todos.length !== 1 ? 's' : ''} · ${done} done`;
 }
-todoRender();
+try{todoRender();}catch(_e){}
 
 // =========================================================
 // SCRATCH NOTEPAD
@@ -511,7 +511,7 @@ todoRender();
 function noteCount() {
   const v = document.getElementById('scratchPad').value;
   const words = v.trim().split(/\s+/).filter(w => w.length > 0).length;
-  document.getElementById('noteWordCount').textContent = `Words: ${words} · Chars: ${v.length}`;
+  (_gel('noteWordCount')).textContent = `Words: ${words} · Chars: ${v.length}`;
 }
 
 function noteCopy() {
@@ -535,7 +535,7 @@ function noteClear() {
 // CLASS DIFFICULTY GUIDE
 // =========================================================
 // AP pass rates = national 3+ rate from College Board 2024 score distributions
-const diffLevels = [
+var diffLevels = [
   {
     id: 'regular',
     label: 'Regular',
@@ -641,7 +641,7 @@ const diffLevels = [
 ];
 
 // AP classes with 2024 national pass rates (College Board score distributions, 3+)
-const apClasses = [
+var apClasses = [
   // English
   { name: 'AP English Language & Composition', dept: 'English', passRate: 54.6, difficulty: 3, note: 'Heavy writing focus; DBQ and synthesis essays on exam' },
   { name: 'AP English Literature & Composition', dept: 'English', passRate: 72.4, difficulty: 2, note: 'Literary analysis; poetry and prose on exam' },
@@ -770,12 +770,12 @@ function buildDiffGuide() {
     panels.appendChild(panel);
   });
 }
-buildDiffGuide();
+try{buildDiffGuide();}catch(_e){}
 
 // =========================================================
 // PERIODIC TABLE
 // =========================================================
-const elements = [
+var elements = [
   {n:1,sym:'H',name:'Hydrogen',mass:1.008,cat:'nonmetal',group:1,period:1,config:'1s¹',state:'Gas'},
   {n:2,sym:'He',name:'Helium',mass:4.003,cat:'noble',group:18,period:1,config:'1s²',state:'Gas'},
   {n:3,sym:'Li',name:'Lithium',mass:6.941,cat:'alkali',group:1,period:2,config:'[He] 2s¹',state:'Solid'},
@@ -896,7 +896,7 @@ const elements = [
   {n:118,sym:'Og',name:'Oganesson',mass:294,cat:'noble',group:18,period:7,config:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶',state:'Synthetic'},
 ];
 
-const ptCategoryColors = {
+var ptCategoryColors = {
   alkali:     { label: 'Alkali Metal',     color: '#f59e0b' },
   alkaline:   { label: 'Alkaline Earth',   color: '#10b981' },
   transition: { label: 'Transition Metal', color: '#3b82f6' },
@@ -993,7 +993,7 @@ function ptFilter() {
   });
 }
 
-ptBuild();
+try{ptBuild();}catch(_e){}
 
 // =========================================================
 // STUDY TIPS
@@ -1001,7 +1001,7 @@ ptBuild();
 // =========================================================
 // STUDY TIPS — categorized, AP-focused
 // =========================================================
-const tipsData = {
+var tipsData = {
   'Test Prep': [
     { title: 'Do past FRQs for AP', body: 'College Board posts every old free-response question with scoring guidelines. Working through 3–4 timed FRQs per unit is more useful than any review book.' },
     { title: 'Practice under real conditions', body: 'Silence, timer running, no notes. Doing even one timed practice test before an AP or honors exam reveals gaps you didn\'t know existed.' },
@@ -1129,21 +1129,21 @@ function buildTips() {
 
 // Ensure all builders that were called at the bottom of the old script are called
 // (most are already called inline; explicitly call any that weren't)
-buildTips();
-buildDiffGuide();
-ptBuild();
+try{buildTips();}catch(_e){}
+try{buildDiffGuide();}catch(_e){}
+try{ptBuild();}catch(_e){}
 
 // =========================================================
 // DASHBOARD INIT
 // =========================================================
-(function initDashboard() {
+try{(function initDashboard() {
   // Greeting + date
   const now = new Date();
   const hour = now.getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  document.getElementById('dashGreeting').textContent = greeting + '.';
-  document.getElementById('dashDay').textContent = now.getDate();
-  document.getElementById('dashDateStr').textContent =
+  (_gel('dashGreeting')).textContent = greeting + '.';
+  (_gel('dashDay')).textContent = now.getDate();
+  (_gel('dashDateStr')).textContent =
     now.toLocaleDateString('en-US', { weekday:'long', month:'long', year:'numeric' });
 
   // AP Exam Countdowns — 2026 dates (College Board schedule)
@@ -1215,7 +1215,7 @@ ptBuild();
       </div>`;
     }).join('');
   }
-})();
+})();}catch(_e){}
 
 // =========================================================
 // WHAT-IF GPA
@@ -1254,7 +1254,7 @@ function vocab(items)    { return { type:'vocab',    items }; }
 function tips(items)     { return { type:'tips',     items }; }
 function frq(items)      { return { type:'frq',      items }; }
 
-const apGuides = {
+var apGuides = {
   apcalcab: {
     title: 'AP Calculus AB',
     exam: 'May 2026 · 3 hrs · MCQ + FRQ',
@@ -3201,7 +3201,7 @@ apGuides.apcsa = {
 // =========================================================
 // QUIZ UI RENDERER
 // =========================================================
-let quizStates = {};
+var quizStates = {};
 
 function quizId(courseKey, chNum) {
   return courseKey + '_ch' + chNum;
@@ -3381,7 +3381,7 @@ function quizRestart(id) {
 }
 
 
-buildGuidesSidebar();
+try{buildGuidesSidebar();}catch(_e){}
 
 
 
@@ -3390,7 +3390,7 @@ buildGuidesSidebar();
 // =========================================================
 
 // Class definitions — each maps to a portal with available features
-const classPortalData = [
+var classPortalData = [
   {
     dept: 'Math',
     classes: [
@@ -3457,7 +3457,7 @@ const classPortalData = [
 ];
 
 // Printable data keyed by class id (pulled from existing printables logic)
-const classPrintables = {
+var classPrintables = {
   apcalcab:   [{ title:'AP Calculus AB — Full Study Guide', desc:'All 8 units: limits, derivatives, integrals, differential equations, applications.', frqUrl:'https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions', guideKey:'apcalcab' }],
   apcalcbc:   [{ title:'AP Calculus BC — Full Study Guide', desc:'AB content + series, sequences, parametric, polar, vector functions.', frqUrl:'https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions', guideKey:'apcalcbc' }],
   apstats:    [{ title:'AP Statistics — Full Study Guide', desc:'Exploring data, sampling, probability, inference, regression.', frqUrl:'https://apcentral.collegeboard.org/courses/ap-statistics/exam/past-exam-questions', guideKey:null }],
@@ -3533,8 +3533,8 @@ function openClassPortal(classId) {
   if (!cls) return;
 
   // Set title/meta
-  document.getElementById('classPortalTitle').textContent = cls.name;
-  document.getElementById('classPortalMeta').textContent =
+  (_gel('classPortalTitle')).textContent = cls.name;
+  (_gel('classPortalMeta')).textContent =
     [deptName, cls.exam].filter(Boolean).join(' · ');
 
   // Build tabs
@@ -3794,5 +3794,5 @@ function buildGuidePreviewPills() {
 }
 
 // Initialize everything
-buildClassesMenu();
-buildGuidePreviewPills();
+try{buildClassesMenu();}catch(_e){}
+try{buildGuidePreviewPills();}catch(_e){}
