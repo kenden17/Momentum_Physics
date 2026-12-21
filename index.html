@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"/>
 <meta name="theme-color" content="#151828" media="(prefers-color-scheme:dark)"/>
 <title>Momentum Your All-Class Study Hub</title>
+<link rel="stylesheet" href="hub.css"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -473,6 +474,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
 
 <!-- HOME -->
 <div class="page-panel" id="panel-home">
+  <div id="hub-dashboard" class="hub-wrap"></div>
 
   <!-- SEARCH HERO -->
   <div class="sh-hero" id="shHero">
@@ -924,7 +926,7 @@ document.querySelectorAll('.tab-btn[data-panel]').forEach(function(b){b.addEvent
 document.querySelectorAll('.more-sheet-btn[data-panel]').forEach(function(b){b.addEventListener('click',function(){showPanel(b.dataset.panel);});});
 var moreTabBtn=document.getElementById('moreTabBtn'),moreSheet=document.getElementById('moreSheet'),msBackdrop=document.getElementById('moreSheetBackdrop');
 if(moreTabBtn&&moreSheet){moreTabBtn.addEventListener('click',function(e){e.stopPropagation();moreSheet.classList.toggle('open');});msBackdrop.addEventListener('click',function(){moreSheet.classList.remove('open');});}
-showPanel(location.hash.slice(1)||'practice');
+showPanel(location.hash.slice(1)||'home');
 
 // =========================================================
 // THEME
@@ -5314,5 +5316,6 @@ if(!location.hash || location.hash === '#home'){
 <script src="content2.js"></script>
 <script src="content3.js"></script>
 <script src="content4.js"></script>
+<script src="hub.js"></script>
 </body>
 </html>
