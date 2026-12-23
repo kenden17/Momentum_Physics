@@ -469,13 +469,46 @@
     return `<section class="hub-card hub-tone-${tone}"><div class="hub-card-head"><h2>${icon?`<span class="hub-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>`:''}${title}</h2>${action || ''}</div>${body}</section>`;
   }
   function renderHome() {
-    const ticks=Array.from({length:120},(_,i)=>`<line x1="200" y1="16" x2="200" y2="${i%5===0?29:21}" transform="rotate(${i*3} 200 200)"/>`).join('');
-    const artwork=`<div class="dashboard-art" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none">
-      <g class="dashboard-dial">${ticks}<circle cx="200" cy="200" r="178"/><circle cx="200" cy="200" r="146"/>
-      <circle cx="200" cy="200" r="112"/><circle cx="200" cy="200" r="72"/>
-      <path d="M200 40v320M40 200h320M87 87l226 226M313 87 87 313" opacity=".45"/>
-      <path d="m200 87 24 89 89 24-89 24-24 89-24-89-89-24 89-24z" opacity=".6"/></g>
-      <path d="m200 172 7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="currentColor" stroke="none"/></svg></div>`;
+    const ticks=Array.from({length:180},(_,i)=>`<path d="M220 35v-${i%5===0?11:4}" transform="rotate(${i*2} 220 220)" opacity="${i%5===0?'.95':'.48'}"/>`).join('');
+    const rays=Array.from({length:32},(_,i)=>`<path d="M220 97v25" transform="rotate(${i*11.25} 220 220)" opacity=".35"/>`).join('');
+    const petals=Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45} 220 220)">
+      <path d="m220 112 14 87-14 21z" fill="url(#dial-bright)"/>
+      <path d="m220 112-14 87 14 21z" fill="url(#dial-shade)"/></g>`).join('');
+    const artwork=`<div class="dashboard-art" aria-hidden="true"><svg viewBox="0 0 440 440" fill="none">
+      <defs>
+        <linearGradient id="dial-metal" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#68461d"/><stop offset=".19" stop-color="#e6c888"/><stop offset=".35" stop-color="#fff0c2"/>
+          <stop offset=".52" stop-color="#9c7030"/><stop offset=".73" stop-color="#d3ad64"/><stop offset="1" stop-color="#563719"/>
+        </linearGradient>
+        <linearGradient id="dial-bright" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6df9e"/><stop offset="1" stop-color="#9c702e"/></linearGradient>
+        <linearGradient id="dial-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a7136"/><stop offset="1" stop-color="#49301b"/></linearGradient>
+        <radialGradient id="dial-face"><stop stop-color="#40321d"/><stop offset=".56" stop-color="#211b12"/><stop offset="1" stop-color="#100f0c"/></radialGradient>
+        <filter id="dial-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <ellipse cx="225" cy="365" rx="160" ry="24" fill="#000" opacity=".55" filter="url(#dial-shadow)"/>
+      <g class="dial-instrument" transform="rotate(-13 220 220) translate(0 17) scale(1 .92)">
+        <circle cx="220" cy="224" r="195" fill="#493016" stroke="#21160c" stroke-width="6"/>
+        <circle cx="220" cy="220" r="195" fill="url(#dial-face)" stroke="url(#dial-metal)" stroke-width="7"/>
+        <circle cx="220" cy="220" r="186" stroke="#edca81" stroke-width="1" opacity=".8"/>
+        <g class="dashboard-dial" stroke="url(#dial-metal)" stroke-width="1.4">${ticks}</g>
+        <circle cx="220" cy="220" r="169" stroke="url(#dial-metal)" stroke-width="2.5"/>
+        <circle cx="220" cy="220" r="163" stroke="#a47b3b" stroke-width=".8"/>
+        <circle cx="220" cy="220" r="145" stroke="#8b6934" stroke-width=".8"/>
+        <g stroke="#c19a50" stroke-width="1">${rays}</g>
+        <circle cx="220" cy="220" r="119" stroke="url(#dial-metal)" stroke-width="2"/>
+        <circle cx="220" cy="220" r="110" stroke="#8c6936" stroke-width=".8"/>
+        <g stroke="#b18c4c" opacity=".5" stroke-width=".8"><path d="M220 74v292M74 220h292M116 116l208 208M324 116 116 324"/></g>
+        <g class="dial-rose">${petals}</g>
+        <circle cx="220" cy="220" r="15" fill="url(#dial-metal)" stroke="#f6d994" stroke-width="1.5"/>
+        <circle cx="220" cy="220" r="5" fill="#4a3318"/>
+        <g fill="#dfbb73" font-family="Georgia,serif" font-size="12" text-anchor="middle">
+          <text x="220" y="70">N</text><text x="373" y="224">E</text><text x="220" y="380">S</text><text x="67" y="224">W</text>
+        </g>
+      </g>
+      <path d="M32 278C-4 200 80 102 224 72c133-28 205 17 191 71" stroke="url(#dial-metal)" stroke-width="1.5" opacity=".7"/>
+      <path d="M408 162c-23 65-115 132-228 151C96 328 46 307 32 278" stroke="url(#dial-metal)" stroke-width="2" opacity=".8"/>
+      <circle cx="32" cy="278" r="3" fill="#e5c483"/><circle cx="415" cy="143" r="3" fill="#e5c483"/>
+      </svg><span class="dial-caption">MOMENTUM <i></i> STUDY INSTRUMENT 01</span></div>`;
     const upcoming=state.events.filter(e=>visibleEvent(e) && (e.endDate || e.date)>=today())
       .sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')).slice(0,4);
     const calendarSection=`<section class="dashboard-section"><div class="dashboard-section-head"><div><div class="hub-eyebrow">SCHEDULE</div><h2>School calendar</h2></div>
@@ -497,13 +530,13 @@
       <div class="dashboard-hero-content"><div class="hub-eyebrow">STUDENT WORKSPACE · ${escape(asDate(today()).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))}</div>
       <div class="hub-title-row"><div><h1>${state.settings.name?'Welcome, <em>'+escape(state.settings.name)+'</em>':'Your learning <em>hub</em>'}</h1>
       <p>Explore class lessons, practice recall, and track your progress.</p>
-      <button class="hub-primary learning-hero-action" data-go="workspace">Open class learning →</button></div></div><div class="dashboard-search"></div></div>
-      <button class="dashboard-customize" data-go="settings">Customize</button></div>
+      <div class="dashboard-actions"><button class="hub-primary learning-hero-action" data-go="workspace">Open class learning →</button>
+      <button class="dashboard-customize" data-go="settings">Customize</button></div></div></div><div class="dashboard-search"></div></div></div>
       ${learningSpotlight(true)}
       <div class="dashboard-sections">${widgets.map(w=>sections[w]).join('')}</div>
       <section class="dashboard-quick"><div class="dashboard-section-head"><div><div class="hub-eyebrow">STUDY SPACE</div><h2>Quick access</h2></div></div>
       <div class="dashboard-quick-links">${quick.map(([id,name,desc,icon])=>`<button class="dashboard-quick-link" data-go="${id}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cardIcons[icon]}</svg>
+        <span class="quick-icon">${navIcon(id)}</span>
         <span><strong>${name}</strong><small>${desc}</small></span><span class="dashboard-arrow">→</span></button>`).join('')}</div></section>
       <div class="hub-status-row"><span id="hub-status" role="status">${email?'Account workspace':'Local workspace'}</span><button class="hub-link" id="hub-retry">Retry save</button></div>`;
     $('hub-dashboard').querySelector('.dashboard-search').append(searchArea);

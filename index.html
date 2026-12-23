@@ -491,7 +491,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
         <span class="sh-search-icon">&#x2315;</span>
         <input id="homeSearch" class="sh-input" type="text"
           autocomplete="off" spellcheck="false"
-          placeholder="Search classes, topics, notes, or math&hellip;"
+          placeholder="Search classes, notes, math&hellip;"
           oninput="homeSearchInput(this.value)"
           onkeydown="homeSearchKey(event)"
           aria-label="Unified search" />
@@ -5266,8 +5266,6 @@ function _syncHomePanel(){
 if(!location.hash || location.hash === '#home'){
   setTimeout(function(){
     _syncHomePanel();
-    var inp = document.getElementById('homeSearch');
-    if(inp) inp.focus();
   }, 350);
 }
 
