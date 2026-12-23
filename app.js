@@ -19,7 +19,6 @@ window._baseShowPanel = function(id) {
     try { link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch(e) {}
   }
   try { window.scrollTo(0, 0); } catch(e) {}
-  try { history.replaceState(null, '', '#' + id); } catch(e) {}
 };
 // Do NOT redeclare showPanel here — the inline script already defined it and
 // wrapped it. We only provide the real DOM implementation via _baseShowPanel.

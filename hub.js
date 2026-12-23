@@ -64,14 +64,22 @@
     <div class="hub-account-actions"><button class="hub-account" id="hub-account">Sign in</button><button class="hub-create-account" id="hub-create-account">Create account</button></div><button class="hub-menu-toggle" id="hub-menu-toggle" aria-expanded="false" aria-controls="hub-menu">Menu</button></div>
     <nav class="hub-menu" id="hub-menu" aria-label="More navigation" hidden>${navigationItems.map(navButton).join('')}</nav>`;
   document.body.prepend(nav);
+  const moreMenu=nav.querySelector('#hub-menu');
+  document.body.append(moreMenu);
   const mobileDock=document.createElement('nav'); mobileDock.className='hub-mobile-dock'; mobileDock.setAttribute('aria-label','Quick navigation');
   mobileDock.innerHTML=navigationItems.slice(0,3).map(navButton).join('')+
     `<button id="hub-dock-more" aria-expanded="false" aria-controls="hub-menu">${navIcon('more')}<span>More</span></button>`;
   document.body.append(mobileDock);
   const contextBar=document.createElement('div'); contextBar.className='hub-context-bar';
-  contextBar.innerHTML=`<nav class="hub-breadcrumbs" aria-label="Breadcrumb"></nav>
-    <button class="hub-find-trigger" aria-haspopup="dialog">${navIcon('search')}<span>Find anything</span><kbd>Ctrl K</kbd></button>`;
+  contextBar.innerHTML=`<div class="hub-location"><button class="hub-back" aria-label="Go back"><span aria-hidden="true">←</span><span class="back-label">Back</span></button>
+    <nav class="hub-breadcrumbs" aria-label="Breadcrumb"></nav>
+    <nav class="hub-mobile-location" aria-label="Current location"></nav></div>
+    <button class="hub-find-trigger" aria-label="Find anything" aria-haspopup="dialog">${navIcon('search')}<span>Find anything</span><kbd>Ctrl K</kbd></button>`;
   nav.after(contextBar);
+  const measureHeader=()=>document.documentElement.style.setProperty('--hub-header-height',nav.getBoundingClientRect().height+'px');
+  if (typeof ResizeObserver!=='undefined') new ResizeObserver(measureHeader).observe(nav);
+  window.addEventListener('resize',measureHeader);
+  measureHeader();
   const finder=document.createElement('dialog'); finder.className='hub-dialog hub-finder'; finder.setAttribute('aria-label','Find anything');
   finder.innerHTML=`<div class="finder-input-row">${navIcon('search')}<input type="search" aria-label="Search workspace" placeholder="Find a class, page, or tool…" autocomplete="off">
     <button class="finder-close" aria-label="Close search">Esc</button></div><div class="finder-results" role="listbox" aria-label="Quick find results"></div>
@@ -220,31 +228,109 @@
   }
   $('hub-menu-toggle').onclick=toggleMenu;
   $('hub-dock-more').onclick=toggleMenu;
+  let currentPanel=null, historyNavigating=false, courseOrigin='';
+  function panelLabel(id) {
+    return navigationItems.find(n=>n[0]===id)?.[1] ||
+      ({catalog:'Course library','course-detail':'Course path','learning-lesson':'Lesson','flashcard-set':'Flashcard set'}[id]) ||
+      tools.find(t=>t[0]===id)?.[1] || 'Study resource';
+  }
+  function routeSnapshot(id) {
+    return {
+      momentumPanel:id,
+      courseKey:['course-detail','learning-lesson'].includes(id)?activeCourseKey:'',
+      courseOrigin:['course-detail','learning-lesson'].includes(id)?courseOrigin:'',
+      lesson:id==='learning-lesson' && learningSession?JSON.parse(JSON.stringify(learningSession)):null,
+      flashId:id==='flashcard-set'?flashSetId:'',
+      flashMode:id==='flashcard-set'?flashMode:'overview',
+      flashSession:id==='flashcard-set' && flashSession?JSON.parse(JSON.stringify(flashSession)):null
+    };
+  }
+  function restoreRoute(snapshot) {
+    if (!snapshot) return;
+    if (snapshot.courseKey) activeCourseKey=snapshot.courseKey;
+    if (snapshot.courseKey) courseOrigin=snapshot.courseOrigin || '';
+    if (snapshot.lesson) learningSession=snapshot.lesson;
+    if (snapshot.flashId) {
+      flashSetId=snapshot.flashId; flashMode=snapshot.flashMode || 'overview'; flashSession=snapshot.flashSession;
+    }
+  }
+  function recordRoute(id) {
+    const snapshot=routeSnapshot(id), previous=history.state;
+    const changed=currentPanel!==id || (snapshot.courseKey && snapshot.courseKey!==previous?.courseKey) ||
+      (snapshot.flashId && snapshot.flashId!==previous?.flashId);
+    try {
+      if (currentPanel===null || historyNavigating) {
+        const existing=previous?.momentumPanel===id?previous:null;
+        history.replaceState({...snapshot,depth:existing?.depth || 0,
+          previousLabel:existing?.previousLabel || ''},'', '#'+id);
+      } else if (changed) {
+        history.pushState({...snapshot,depth:(previous?.depth || 0)+1,previousLabel:panelLabel(currentPanel)},'', '#'+id);
+      }
+    } catch (_) {}
+    currentPanel=id;
+  }
+  function goBack() {
+    if (history.state?.depth>0) { history.back(); return; }
+    if (currentPanel==='learning-lesson' && activeCourseKey) { openCourse(activeCourseKey); return; }
+    const parent=({'course-detail':'workspace',catalog:'workspace','flashcard-set':'flashcards',
+      'class-portal':'workspace'})[currentPanel] || (tools.some(t=>t[0]===currentPanel)?'tools':null);
+    if (parent) go(parent); else if (currentPanel!=='home') go('home');
+  }
   function syncNavigation(id) {
-    const navId=id==='flashcard-set'?'flashcards':['course-detail','learning-lesson','catalog'].includes(id)?'workspace':
+    const navId=id==='flashcard-set'?'flashcards':['course-detail','learning-lesson','catalog','class-portal'].includes(id)?'workspace':
       tools.some(t=>t[0]===id) && !navigationItems.some(n=>n[0]===id)?'tools':id;
     for (const root of [nav,mobileDock]) root.querySelectorAll('[data-go]').forEach(b=>{
       b.classList.toggle('selected',b.dataset.go===navId);
       if (b.dataset.go===navId) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
-    const item=navigationItems.find(n=>n[0]===navId) || navigationItems[0];
+    moreMenu.querySelectorAll('[data-go]').forEach(b=>{
+      b.classList.toggle('selected',b.dataset.go===navId);
+      if (b.dataset.go===navId) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    $('hub-dock-more').classList.toggle('selected',!['home','workspace','calendar'].includes(navId));
+    const item=navigationItems.find(n=>n[0]===navId) || ['tools','Study tools','','study'];
     contextBar.dataset.section=item[0];
     let detail='';
     if (id==='catalog') detail='Course library';
     if (id==='course-detail') detail=resolveCourse(activeCourseKey)?.name || 'Course';
     if (id==='learning-lesson') detail='Lesson';
     if (id==='flashcard-set') detail=currentFlashSet()?.title || 'Set';
+    if (id==='class-portal') detail='Class overview';
     if (id!==navId && !detail) detail=tools.find(t=>t[0]===id)?.[1] || 'Study resource';
     const crumb=contextBar.querySelector('.hub-breadcrumbs');
-    crumb.innerHTML=(navId==='home'?'':`<button data-context-go="home">Dashboard</button><span class="crumb-separator" aria-hidden="true">/</span>`)+
-      (detail?`<button data-context-go="${item[0]}">${item[1]}</button><span class="crumb-separator" aria-hidden="true">/</span><span aria-current="page">${escape(detail)}</span>`:
+    const divider='<span class="crumb-separator" aria-hidden="true">/</span>';
+    const libraryParent=['course-detail','learning-lesson'].includes(id) && courseOrigin==='catalog'?
+      `<button data-context-go="catalog">Course library</button>${divider}`:'';
+    const courseParent=id==='learning-lesson' && activeCourseKey? `<button data-context-course>${escape(resolveCourse(activeCourseKey)?.name || 'Course path')}</button>${divider}`:'';
+    crumb.innerHTML=(navId==='home'?'':`<button data-context-go="home">Dashboard</button>${divider}`)+
+      (detail?`<button data-context-go="${item[0]}">${item[1]}</button>${divider}${libraryParent}${courseParent}<span aria-current="page">${escape(detail)}</span>`:
       `<span class="crumb-current" aria-current="page">${navIcon(item[0])}${item[1]}</span>`);
+    const mobileLocation=contextBar.querySelector('.hub-mobile-location');
+    const parent=id==='learning-lesson' && activeCourseKey?{course:true,label:resolveCourse(activeCourseKey)?.name || 'Course path'}:
+      libraryParent?{id:'catalog',label:'Course library'}:detail?{id:navId,label:item[1]}:
+      navId==='home'?null:{id:'home',label:'Dashboard'};
+    const locationName=detail || item[1];
+    mobileLocation.innerHTML=`${parent?`<button ${parent.course?'data-context-course':`data-context-go="${parent.id}"`}>${escape(parent.label)}</button>`:'<span>Workspace</span>'}
+      <span class="mobile-location-current" aria-current="page" title="${escape(locationName)}">${escape(locationName)}</span>`;
+    const back=contextBar.querySelector('.hub-back');
+    back.hidden=id==='home' && !(history.state?.depth>0);
+    back.title=history.state?.previousLabel? 'Back to '+history.state.previousLabel:'Back to parent page';
   }
   function go(id) {
-    if (id === 'planner') id = 'calendar';
-    if (!document.getElementById('panel-'+id)) id = 'home';
+    window.showPanel(id);
+  }
+  const originalShow = window.showPanel;
+  window.showPanel = function(id) {
+    if (id==='planner') id='calendar';
+    if (id==='classes') id='workspace';
+    if (!document.getElementById('panel-'+id)) id='home';
     if (id!=='home') hideWorkspaceResults();
-    window.showPanel(id); closeMenu();
+    const prior=currentPanel;
+    if (prior==='journal' && id!=='journal') flushNotes();
+    originalShow(id);
+    recordRoute(id);
+    syncNavigation(id);
+    closeMenu();
     if (id === 'home') renderHome();
     if (id === 'workspace') renderClasses();
     if (id === 'calendar') { renderCalendar(); syncCalendars(); }
@@ -256,19 +342,20 @@
     if (id === 'learning-lesson') renderLearningLesson();
     if (id === 'flashcards') renderFlashcards();
     if (id === 'flashcard-set') renderFlashcardSet();
-  }
-  const originalShow = window.showPanel;
-  window.showPanel = function(id) {
-    if (id === 'planner') id = 'calendar';
-    const valid = document.getElementById('panel-'+id) ? id : 'home';
-    originalShow(valid);
-    syncNavigation(valid);
-    closeMenu();
+    if (prior && prior!==id) {
+      const heading=document.querySelector('.page-panel.active h1');
+      if (heading) { heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
+    }
   };
   nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  moreMenu.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
   mobileDock.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-  contextBar.addEventListener('click',e=>{ const b=e.target.closest('[data-context-go]'); if (b) go(b.dataset.contextGo); });
-  document.addEventListener('click',e=>{ if (!$('hub-menu').hidden && !nav.contains(e.target) && !mobileDock.contains(e.target)) closeMenu(); });
+  contextBar.addEventListener('click',e=>{
+    if (e.target.closest('.hub-back')) { goBack(); return; }
+    if (e.target.closest('[data-context-course]')) { openCourse(activeCourseKey); return; }
+    const b=e.target.closest('[data-context-go]'); if (b) go(b.dataset.contextGo);
+  });
+  document.addEventListener('click',e=>{ if (!$('hub-menu').hidden && !moreMenu.contains(e.target) && !nav.contains(e.target) && !mobileDock.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown',e=>{ if (e.key==='Escape') closeMenu(); });
   function modal(title, content, submit) {
     dialog.innerHTML = `<form id="hub-form"><div class="hub-dialog-head"><h2>${escape(title)}</h2><button type="button" class="hub-secondary" id="hub-close">Close</button></div>${content}<p class="hub-error" id="hub-error" role="alert"></p><button class="hub-primary" type="submit">Save</button></form>`;
@@ -508,6 +595,7 @@
   const dayNumber = () => Math.floor(Date.parse(today()+'T00:00:00Z')/86400000);
   try { activeCourseKey = sessionStorage.getItem('momentum_course') || ''; } catch (_) {}
   function resolveCourse(key) {
+    if (!key) return null;
     if (key.startsWith('personal:')) {
       const c = state.classes.find(x=>x.id===key.slice(9));
       if (c) return catalogMatch(c.name) || {id:key,name:c.name,dept:'Your class'};
@@ -516,6 +604,8 @@
   }
   function openCourse(key) {
     if (!resolveCourse(key)) return;
+    if (currentPanel!=='learning-lesson' && currentPanel!=='course-detail')
+      courseOrigin=currentPanel==='catalog'?'catalog':'';
     activeCourseKey = key; dailyIndex = 0; dailyRevealed = false; showAllTopics = false; learningShowAll=false;
     try { sessionStorage.setItem('momentum_course',key); } catch (_) {}
     go('course-detail');
@@ -603,6 +693,8 @@
   function startLearning(key,lessonId,missedOnly=false) {
     const x=learningContext(key), lesson=x?.lessons.find(l=>l.id===lessonId) || x?.stats.next;
     if (!x || !lesson) return;
+    if (currentPanel!=='course-detail' && currentPanel!=='learning-lesson') courseOrigin='';
+    activeCourseKey=x.key;
     learningSession=createLearningSession(x,lesson,missedOnly);
     state.learningProgress ||= {}; state.learningProgress[x.key] ||= {lessons:{}};
     state.learningProgress[x.key].lastLesson=lesson.id;
@@ -620,6 +712,7 @@
     if (location.hash!=='#learning-lesson') return;
     const last=state.learningLast, x=last?.courseKey?learningContext(last.courseKey):null;
     const lesson=x?.lessons.find(l=>l.id===last.lessonId);
+    if (x) activeCourseKey=x.key;
     learningSession=lesson?createLearningSession(x,lesson):null;
   }
   function renderLearningLesson() {
@@ -958,6 +1051,10 @@
       const oldText=leaf.querySelector('textarea'); if(oldText) oldText.value=$('notebook-writing').value;
       const oldTitle=leaf.querySelector('input'); if(oldTitle) oldTitle.value=$('notebook-page-title').value;
       leaf.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      leaf.querySelectorAll('input,textarea').forEach(el=>{
+        const copy=document.createElement('div'); copy.className=el.className+' notebook-flip-text';
+        copy.textContent=el.value || el.placeholder || ''; el.replaceWith(copy);
+      });
     }
     state.notebookSelection.pageId=book.pages[index].id; book.lastPageId=book.pages[index].id;
     persistNotebook(); renderJournal();
@@ -1340,7 +1437,15 @@
     if (!e.target.dataset.check) return;
     const task = state.tasks.find(t=>t.id===e.target.dataset.check); if (task) { task.done=e.target.checked; save(); refresh(); }
   });
-  window.addEventListener('hashchange', () => go(location.hash.slice(1) || 'home'));
+  function navigateFromLocation(snapshot) {
+    historyNavigating=true;
+    try { restoreRoute(snapshot); go(location.hash.slice(1) || 'home'); }
+    finally { historyNavigating=false; }
+  }
+  window.addEventListener('popstate',e=>navigateFromLocation(e.state));
+  window.addEventListener('hashchange',()=>{
+    if (currentPanel!==(location.hash.slice(1) || 'home')) navigateFromLocation(history.state);
+  });
   const duePopup=document.createElement('aside');
   duePopup.className='due-popup'; duePopup.hidden=true; duePopup.setAttribute('aria-label','Deadline reminders');
   duePopup.setAttribute('aria-live','polite'); document.body.append(duePopup);
@@ -1369,18 +1474,26 @@
     shownDueKey=key;
     const first=dueItems[0], hours=(first.at-now)/3600000;
     const timing=hours<0?'Recently due':hours<24?'Due within 24 hours':'Due within 48 hours';
+    duePopup.classList.remove('is-expanded');
     duePopup.innerHTML=`<div class="due-popup-top"><span class="due-popup-icon" aria-hidden="true">◷</span>
-      <div><small>DEADLINE REMINDER</small><strong>${timing}</strong></div>
+      <div class="due-popup-heading"><small>${timing}</small><strong>${escape(first.item.title)}</strong></div>
+      <button class="due-expand" data-due-expand aria-expanded="false" aria-controls="due-details" aria-label="Show reminder options">⌄</button>
       <button class="due-close" data-due-dismiss aria-label="Dismiss reminders">×</button></div>
-      <p><strong>${escape(first.item.title)}</strong><br>${escape(dateLabel(first.item.date))}${first.type==='event' && first.item.time?' · '+escape(clockLabel(first.item.time)):''}
+      <div class="due-details" id="due-details"><p>${escape(dateLabel(first.item.date))}${first.type==='event' && first.item.time?' · '+escape(clockLabel(first.item.time)):''}
       ${dueItems.length>1?`<br><small>+${dueItems.length-1} more approaching</small>`:''}</p>
       <div class="due-popup-actions"><button class="hub-primary" data-due-open>View deadline</button>
-      <button class="hub-link" data-due-snooze>Remind in 1 hour</button></div>`;
+      <button class="hub-link" data-due-snooze>Remind in 1 hour</button></div></div>`;
     duePopup.hidden=false;
   }
   duePopup.addEventListener('click',e=>{
     const b=e.target.closest('button'); if (!b) return;
     const first=dueItems[0], now=Date.now();
+    if (b.hasAttribute('data-due-expand')) {
+      const expanded=duePopup.classList.toggle('is-expanded');
+      b.setAttribute('aria-expanded',String(expanded));
+      b.setAttribute('aria-label',expanded?'Hide reminder options':'Show reminder options');
+      return;
+    }
     if (b.hasAttribute('data-due-snooze')) {
       dueItems.forEach(x=>{ reminderPrefs[x.key]=now+3600000; });
     } else if (b.hasAttribute('data-due-dismiss')) {
@@ -1525,9 +1638,14 @@
   document.addEventListener('keydown',e=>{
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openFinder(); }
   });
-  restoreLearningSession(); refresh(); go(location.hash.slice(1) || 'home');
+  if (history.state?.momentumPanel===(location.hash.slice(1) || 'home')) restoreRoute(history.state);
+  if (!history.state?.lesson) restoreLearningSession();
+  refresh(); go(location.hash.slice(1) || 'home');
   api('/api/me').then(result => {
-    email=result.email; state=result.state; restoreLearningSession(); refresh();
+    email=result.email; state=result.state;
+    if (!history.state?.lesson) restoreLearningSession();
+    refresh(); syncNavigation(currentPanel || 'home');
+    if ($('panel-course-detail').classList.contains('active')) renderCourse();
     if ($('panel-learning-lesson').classList.contains('active')) renderLearningLesson();
   }).catch(() => {}).finally(()=>{
     remindersReady=true; checkDueReminders(); syncCalendars();
