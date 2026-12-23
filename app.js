@@ -3394,6 +3394,8 @@ var classPortalData = [
   {
     dept: 'Math',
     classes: [
+      { id: 'honalg1', name: 'Honors Algebra 1', icon: 'A', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'hongeo', name: 'Honors Geometry', icon: 'G', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
       { id: 'apcalcab', name: 'AP Calculus AB', icon: '📐', tags: ['ap','guide','print'], hasGuide: true, hasProjectile: false, printKey: 'apcalcab', exam: 'May 2026 · MCQ + FRQ' },
       { id: 'apcalcbc', name: 'AP Calculus BC', icon: '📐', tags: ['ap','guide','print'], hasGuide: true, hasProjectile: false, printKey: 'apcalcbc', exam: 'May 2026 · MCQ + FRQ' },
       { id: 'apstats',  name: 'AP Statistics',  icon: '📊', tags: ['ap','guide','print'], hasGuide: false, hasProjectile: false, printKey: 'apstats', exam: 'May 2026' },
@@ -3429,6 +3431,7 @@ var classPortalData = [
   {
     dept: 'Social Studies',
     classes: [
+      { id: 'globalstudies', name: 'Global Studies', icon: 'GS', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
       { id: 'apush',   name: 'AP U.S. History',       icon: '🇺🇸', tags: ['ap','guide','print'], hasGuide: true,  hasProjectile: false, printKey: 'apush', exam: 'May 2026' },
       { id: 'apworld', name: 'AP World History',      icon: '🌍', tags: ['ap','guide','print'], hasGuide: false, hasProjectile: false, printKey: 'apworld', exam: 'May 2026' },
       { id: 'apgov',   name: 'AP Gov & Politics',     icon: '🏛️', tags: ['ap','guide','print'], hasGuide: false, hasProjectile: false, printKey: 'apgov', exam: 'May 2026' },
@@ -3448,6 +3451,18 @@ var classPortalData = [
   {
     dept: 'Language',
     classes: [
+      { id: 'french1', name: 'French 1', icon: 'F1', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'french2', name: 'French 2', icon: 'F2', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'french3', name: 'French 3', icon: 'F3', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'french4', name: 'French 4', icon: 'F4', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'german1', name: 'German 1', icon: 'G1', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'german2', name: 'German 2', icon: 'G2', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'german3', name: 'German 3', icon: 'G3', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'german4', name: 'German 4', icon: 'G4', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'spanish1', name: 'Spanish 1', icon: 'S1', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'spanish2', name: 'Spanish 2', icon: 'S2', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'spanish3', name: 'Spanish 3', icon: 'S3', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
+      { id: 'spanish4', name: 'Spanish 4', icon: 'S4', tags: [], hasGuide: false, hasProjectile: false, printKey: null, exam: '' },
       { id: 'apspanish', name: 'AP Spanish Language', icon: '🇪🇸', tags: ['ap','print'], hasGuide: false, hasProjectile: false, printKey: 'apspanish', exam: 'May 2026' },
       { id: 'apfrench',  name: 'AP French Language',  icon: '🇫🇷', tags: ['ap','print'], hasGuide: false, hasProjectile: false, printKey: 'apfrench', exam: 'May 2026' },
       { id: 'apgerman',  name: 'AP German Language',  icon: '🇩🇪', tags: ['ap','print'], hasGuide: false, hasProjectile: false, printKey: 'apgerman', exam: 'May 2026' },

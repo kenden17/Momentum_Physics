@@ -1,17 +1,21 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
+<script>
+try {
+  var savedTheme=localStorage.getItem('momentum_theme');
+  document.documentElement.dataset.theme=(savedTheme==='light'||savedTheme==='dark')?savedTheme:'dark';
+} catch (_) {}
+</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"/>
-<meta name="theme-color" content="#151828" media="(prefers-color-scheme:dark)"/>
+<meta name="theme-color" content="#100f0d"/>
 <title>Momentum Your All-Class Study Hub</title>
-<link rel="stylesheet" href="hub.css"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --bg:#f7f8fc;--surface:#ffffff;--surface2:#eef0f9;--border:#dde0f0;
@@ -421,6 +425,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
 .phet-card:hover .phet-tag{border-color:var(--accent);color:var(--accent);background:#4f46e510;}
 @media(min-width:600px){.phet-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}}
 </style>
+<link rel="stylesheet" href="hub.css"/>
 </head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6JC6N3JF1J"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6JC6N3JF1J');</script>
@@ -486,7 +491,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
         <span class="sh-search-icon">&#x2315;</span>
         <input id="homeSearch" class="sh-input" type="text"
           autocomplete="off" spellcheck="false"
-          placeholder="Search topics, solve math, open any tool&hellip;"
+          placeholder="Search classes, topics, notes, or math&hellip;"
           oninput="homeSearchInput(this.value)"
           onkeydown="homeSearchKey(event)"
           aria-label="Unified search" />
@@ -847,6 +852,7 @@ footer{text-align:center;padding:24px 16px;font-size:.8rem;color:var(--muted);bo
       <button class="pf-btn" onclick="practiceSetFilter('history',this)">History</button>
       <button class="pf-btn" onclick="practiceSetFilter('social',this)">Social Studies</button>
       <button class="pf-btn" onclick="practiceSetFilter('english',this)">English</button>
+      <button class="pf-btn" onclick="practiceSetFilter('language',this)">Languages</button>
     </div>
     <div id="practiceResults"></div>
     <div id="practiceQuizArea" style="margin-top:16px;"></div>
@@ -932,9 +938,8 @@ showPanel(location.hash.slice(1)||'home');
 // THEME
 // =========================================================
 var themeToggle=document.getElementById('themeToggle');
-function setTheme(dark){document.documentElement.setAttribute('data-theme',dark?'dark':'light');themeToggle.textContent=dark?'\u2600\uFE0F':'\uD83C\uDF19';}
+function setTheme(dark){document.documentElement.setAttribute('data-theme',dark?'dark':'light');themeToggle.textContent=dark?'\u2600\uFE0F':'\uD83C\uDF19';try{localStorage.setItem('momentum_theme',dark?'dark':'light');}catch(_){}}
 themeToggle.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')!=='dark');};
-if(window.matchMedia('(prefers-color-scheme: dark)').matches)setTheme(true);
 
 // =========================================================
 // POMODORO
@@ -5291,7 +5296,6 @@ if(!location.hash || location.hash === '#home'){
   _register('home', function(){
     setTimeout(function(){
       if(typeof _syncHomePanel==='function') _syncHomePanel();
-      var inp=document.getElementById('homeSearch'); if(inp) inp.focus();
     }, 80);
   });
   // Startup
@@ -5316,6 +5320,8 @@ if(!location.hash || location.hash === '#home'){
 <script src="content2.js"></script>
 <script src="content3.js"></script>
 <script src="content4.js"></script>
+<script src="course-data.js"></script>
+<script src="flashcard-engine.js"></script>
 <script src="hub.js"></script>
 </body>
 </html>
