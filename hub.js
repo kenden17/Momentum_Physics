@@ -243,6 +243,7 @@
   }
   function syncNavigation(id) {
     nav.dataset.panel=id;
+    document.body.dataset.currentPanel=id;
   }
   function go(id) {
     window.showPanel(id);
@@ -386,72 +387,16 @@
     return `<section class="hub-card hub-tone-${tone}"><div class="hub-card-head"><h2>${icon?`<span class="hub-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>`:''}${title}</h2>${action || ''}</div>${body}</section>`;
   }
   function renderHome() {
-    const ticks=Array.from({length:180},(_,i)=>`<path d="M220 35v-${i%5===0?11:4}" transform="rotate(${i*2} 220 220)" opacity="${i%5===0?'.95':'.48'}"/>`).join('');
-    const rays=Array.from({length:32},(_,i)=>`<path d="M220 97v25" transform="rotate(${i*11.25} 220 220)" opacity=".35"/>`).join('');
-    const petals=Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45} 220 220)">
-      <path d="m220 112 14 87-14 21z" fill="url(#dial-bright)"/>
-      <path d="m220 112-14 87 14 21z" fill="url(#dial-shade)"/></g>`).join('');
-    const artwork=`<div class="dashboard-art" aria-hidden="true"><svg viewBox="0 0 440 440" fill="none">
-      <defs>
-        <linearGradient id="dial-metal" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop stop-color="#68461d"/><stop offset=".19" stop-color="#e6c888"/><stop offset=".35" stop-color="#fff0c2"/>
-          <stop offset=".52" stop-color="#9c7030"/><stop offset=".73" stop-color="#d3ad64"/><stop offset="1" stop-color="#563719"/>
-        </linearGradient>
-        <linearGradient id="dial-bright" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6df9e"/><stop offset="1" stop-color="#9c702e"/></linearGradient>
-        <linearGradient id="dial-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a7136"/><stop offset="1" stop-color="#49301b"/></linearGradient>
-        <radialGradient id="dial-face"><stop stop-color="#40321d"/><stop offset=".56" stop-color="#211b12"/><stop offset="1" stop-color="#100f0c"/></radialGradient>
-        <filter id="dial-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
-      </defs>
-      <ellipse cx="225" cy="365" rx="160" ry="24" fill="#000" opacity=".55" filter="url(#dial-shadow)"/>
-      <g class="dial-instrument" transform="rotate(-13 220 220) translate(0 17) scale(1 .92)">
-        <circle cx="220" cy="224" r="195" fill="#493016" stroke="#21160c" stroke-width="6"/>
-        <circle cx="220" cy="220" r="195" fill="url(#dial-face)" stroke="url(#dial-metal)" stroke-width="7"/>
-        <circle cx="220" cy="220" r="186" stroke="#edca81" stroke-width="1" opacity=".8"/>
-        <g class="dashboard-dial" stroke="url(#dial-metal)" stroke-width="1.4">${ticks}</g>
-        <circle cx="220" cy="220" r="169" stroke="url(#dial-metal)" stroke-width="2.5"/>
-        <circle cx="220" cy="220" r="163" stroke="#a47b3b" stroke-width=".8"/>
-        <circle cx="220" cy="220" r="145" stroke="#8b6934" stroke-width=".8"/>
-        <g stroke="#c19a50" stroke-width="1">${rays}</g>
-        <circle cx="220" cy="220" r="119" stroke="url(#dial-metal)" stroke-width="2"/>
-        <circle cx="220" cy="220" r="110" stroke="#8c6936" stroke-width=".8"/>
-        <g stroke="#b18c4c" opacity=".5" stroke-width=".8"><path d="M220 74v292M74 220h292M116 116l208 208M324 116 116 324"/></g>
-        <g class="dial-rose">${petals}</g>
-        <circle cx="220" cy="220" r="15" fill="url(#dial-metal)" stroke="#f6d994" stroke-width="1.5"/>
-        <circle cx="220" cy="220" r="5" fill="#4a3318"/>
-        <g fill="#dfbb73" font-family="Georgia,serif" font-size="12" text-anchor="middle">
-          <text x="220" y="70">N</text><text x="373" y="224">E</text><text x="220" y="380">S</text><text x="67" y="224">W</text>
-        </g>
-      </g>
-      <path d="M32 278C-4 200 80 102 224 72c133-28 205 17 191 71" stroke="url(#dial-metal)" stroke-width="1.5" opacity=".7"/>
-      <path d="M408 162c-23 65-115 132-228 151C96 328 46 307 32 278" stroke="url(#dial-metal)" stroke-width="2" opacity=".8"/>
-      <circle cx="32" cy="278" r="3" fill="#e5c483"/><circle cx="415" cy="143" r="3" fill="#e5c483"/>
-      </svg><span class="dial-caption">MOMENTUM <i></i> STUDY INSTRUMENT 01</span></div>`;
-    const upcoming=state.events.filter(e=>visibleEvent(e) && (e.endDate || e.date)>=today())
-      .sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')).slice(0,4);
-    const calendarSection=`<section class="dashboard-section"><div class="dashboard-section-head"><h2>Calendar</h2>
-      <button class="hub-link" data-go="calendar">View →</button></div>
-      ${upcoming.length?`<div class="dashboard-list">${upcoming.map(e=>`<button class="dashboard-row" data-cal-event="${escape(e.id)}">
-        <span class="dashboard-date"><strong>${asDate(e.date).getDate()}</strong><small>${escape(asDate(e.date).toLocaleDateString(undefined,{month:'short'}))}</small></span>
-        <span class="dashboard-row-text"><strong>${escape(e.title)}</strong><small>${escape(e.time?clockLabel(e.time):'All day')} · ${escape(sourceName(e.sourceId))}</small></span><span class="dashboard-arrow">→</span></button>`).join('')}</div>`:
-        '<button class="hub-link" data-add="events">+ Add event</button>'}</section>`;
-    const classSection=`<section class="dashboard-section"><div class="dashboard-section-head"><h2>Classes</h2>
-      <button class="hub-link" data-go="workspace">View →</button></div>
-      ${state.classes.length?`<div class="dashboard-list">${state.classes.map((c,i)=>`<button class="dashboard-row" data-personal-course="${escape(c.id)}">
-        <span class="dashboard-class-mark">${String(i+1).padStart(2,'0')}</span><span class="dashboard-row-text"><strong>${escape(courseDisplayName(c.name))}</strong></span><span class="dashboard-arrow">→</span></button>`).join('')}</div>`:
-        '<button class="hub-link" data-add="class">+ Add class</button>'}</section>`;
-    const sections={events:calendarSection,classes:classSection};
-    const widgets=[...new Set(state.settings.widgets)].filter(w=>sections[w]);
-    $('hub-dashboard').innerHTML = `<div class="hub-dashboard-hero dashboard-hero">${artwork}
-      <div class="dashboard-hero-content"><div class="hub-eyebrow">${escape(asDate(today()).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
-      <div class="hub-title-row"><div><h1>${state.settings.name?'Welcome, <em>'+escape(state.settings.name)+'</em>':'Welcome back'}</h1>
-      <div class="dashboard-actions"><button class="hub-primary learning-hero-action" data-go="workspace">Continue learning →</button>
-      <button class="dashboard-customize" data-go="settings">Edit</button></div></div></div><div class="dashboard-search"></div></div></div>
-      ${learningSpotlight(true)}
-      <div class="dashboard-sections">${widgets.map(w=>sections[w]).join('')}</div>
-      <div class="hub-status-row"><span id="hub-status" role="status"></span><button class="hub-link" id="hub-retry" aria-label="Retry save" title="Retry save" hidden>Retry</button></div>`;
-    $('hub-dashboard').querySelector('.dashboard-search').append(searchArea);
-    drawWorkspaceResults();
-    $('hub-retry').onclick = save;
+    const date=asDate(today()).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+    const welcome=state.settings.name?`Welcome, ${escape(state.settings.name)}`:'Welcome back';
+    $('hub-dashboard').innerHTML=`<main class="hub-home-minimal">
+      <p class="hub-home-date">${escape(date)}</p>
+      <h1>${welcome}</h1>
+      <button class="hub-find-trigger hub-home-search" aria-label="Find anything" aria-haspopup="dialog" aria-expanded="false">
+        ${navIcon('search')}<span>Find anything</span><kbd>Ctrl K</kbd><i class="find-spark" aria-hidden="true"></i>
+      </button>
+    </main>`;
+    $('hub-dashboard').querySelector('.hub-home-search').onclick=openFinder;
   }
   function renderClasses() {
     const courses=state.classes.map(c=>({saved:c,context:learningContext(catalogMatch(c.name)?.id || 'personal:'+c.id)})).filter(x=>x.context);
@@ -1541,7 +1486,23 @@
     } else finderInput.removeAttribute('aria-activedescendant');
   }
   function drawFinder() {
-    const entries=navigationItems.map(([id,label,description])=>({label,description,icon:id,action:()=>go(id)}));
+    const query=searchWords(finderInput.value);
+    const quick=[
+      {label:'Classes',description:'Your courses',icon:'workspace',action:()=>go('workspace')},
+      {label:'Notes',description:'Your notebooks',icon:'journal',action:()=>go('journal')},
+      {label:'Flashcards',description:'Your saved sets',icon:'flashcards',action:()=>go('flashcards')}
+    ];
+    const paint=()=>{
+      finderResults.innerHTML=finderMatches.length?finderMatches.map((x,i)=>
+        `<button type="button" role="option" id="finder-option-${i}" data-finder-index="${i}" tabindex="-1">${navIcon(x.icon)}<span><strong>${escape(x.label)}</strong><small>${escape(x.description)}</small></span>${finderResults.dataset.mode==='quick'?'':'<span class="finder-arrow" aria-hidden="true">↗</span>'}</button>`).join(''):
+        '<p class="finder-empty">Nothing found. Try a class, assignment, page, or tool.</p>';
+      chooseFinder(finderMatches.length?0:-1);
+    };
+    if (!query.length) {
+      finderResults.dataset.mode='quick'; finderMatches=quick; paint(); return;
+    }
+    finderResults.dataset.mode='results';
+    const entries=[...quick,...navigationItems.filter(([,label])=>!quick.some(item=>item.label===label)).map(([id,label,description])=>({label,description,icon:id,action:()=>go(id)}))];
     for (const c of state.classes || []) {
       const key=catalogMatch(c.name)?.id || 'personal:'+c.id;
       entries.push({label:c.name,description:'Class',icon:'workspace',action:()=>openCourse(key)});
@@ -1581,7 +1542,7 @@
       if (!(state.classes || []).some(saved=>sameCourse(saved.name,c.name)))
         entries.push({label:c.name,description:'Course library · '+c.dept,icon:'workspace',action:()=>openCourse(c.id)});
     }
-    for (const [id,label,description] of tools) if (!navigationItems.some(n=>n[0]===id))
+    for (const [id,label,description] of tools) if (!navigationItems.some(n=>n[0]===id) && !quick.some(item=>item.label===label))
       entries.push({label,description,keywords:id==='notes'?state.notes:'',icon:'tools',action:()=>go(id)});
     const knownPages=new Set([...navigationItems.map(n=>n[0]),...tools.map(t=>t[0]),'classes','journal','flashcard-set','course-detail','learning-lesson','settings']);
     for (const panel of document.querySelectorAll('.page-panel')) {
@@ -1591,21 +1552,17 @@
       const label=heading?.textContent.trim() || id.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
       entries.push({label,description:'Workspace page',icon:'tools',action:()=>go(id)});
     }
-    const query=searchWords(finderInput.value);
     finderMatches=entries.map((entry,order)=>{
       const title=searchWords(entry.label), all=searchWords(entry.label+' '+entry.description+' '+entry.keywords);
       const score=query.length?query.map(q=>Math.max(0,...all.map(w=>wordMatch(q,w)))).reduce((a,b)=>a && b?a+b:0,1):1;
       return {entry,order,score:score+(query.length && title.join(' ').startsWith(query.join(' '))?20:0)};
-    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.order-b.order).slice(0,query.length?20:8).map(x=>x.entry);
-    finderResults.innerHTML=finderMatches.length?finderMatches.map((x,i)=>
-      `<button type="button" role="option" id="finder-option-${i}" data-finder-index="${i}" tabindex="-1">${navIcon(x.icon)}<span><strong>${escape(x.label)}</strong><small>${escape(x.description)}</small></span><span class="finder-arrow" aria-hidden="true">↗</span></button>`).join(''):
-      '<p class="finder-empty">Nothing found. Try a class, assignment, page, or tool.</p>';
-    chooseFinder(finderMatches.length?0:-1);
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.order-b.order).slice(0,20).map(x=>x.entry);
+    paint();
   }
   function openFinder() {
     if (finder.open || document.querySelector('dialog[open]')) return;
-    finderInput.value=''; drawFinder(); nav.classList.add('finder-active'); finder.showModal();
-    finderTrigger.setAttribute('aria-expanded','true');
+    finderInput.value=''; drawFinder(); nav.classList.add('finder-active'); document.body.classList.add('finder-open'); finder.showModal();
+    document.querySelectorAll('.hub-find-trigger').forEach(trigger=>trigger.setAttribute('aria-expanded','true'));
     finderInput.setAttribute('aria-expanded','true'); finderInput.focus();
   }
   function runFinder(index) {
@@ -1626,7 +1583,7 @@
     if (b) runFinder(Number(b.dataset.finderIndex));
     else if (e.target===finder || e.target.closest('.finder-close')) finder.close();
   });
-  finder.addEventListener('close',()=>{ finderInput.setAttribute('aria-expanded','false'); finderTrigger.setAttribute('aria-expanded','false'); finderInput.removeAttribute('aria-activedescendant'); nav.classList.remove('finder-active'); });
+  finder.addEventListener('close',()=>{ finderInput.setAttribute('aria-expanded','false'); document.querySelectorAll('.hub-find-trigger').forEach(trigger=>trigger.setAttribute('aria-expanded','false')); finderInput.removeAttribute('aria-activedescendant'); nav.classList.remove('finder-active'); document.body.classList.remove('finder-open'); });
   document.addEventListener('keydown',e=>{
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openFinder(); }
   });
