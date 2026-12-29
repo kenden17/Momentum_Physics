@@ -53,28 +53,18 @@
     more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
   };
   const navIcon=id=>`<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navPaths[id] || navPaths.tools}</svg>`;
-  const navButton=([id,label])=>`<button data-go="${id}">${navIcon(id)}<span>${label}</span></button>`;
   const nav = document.createElement('header');
   nav.className = 'hub-header';
-  nav.innerHTML = `<div class="hub-header-inner"><button class="hub-brand" data-go="home" aria-label="Momentum home"><span class="hub-mark">M</span><span class="hub-brand-name">Momentum</span></button>
-    <nav class="hub-desktop-nav" aria-label="Main navigation">${navigationItems.map(navButton).join('')}</nav>
+  nav.innerHTML = `<div class="hub-header-inner"><div class="hub-brand" aria-label="Momentum"><span class="hub-mark">M</span><span class="hub-brand-name">Momentum</span></div>
+    <button class="hub-find-trigger" aria-label="Find anything" aria-haspopup="dialog">${navIcon('search')}<span>Find anything</span><kbd>Ctrl K</kbd><i class="find-spark" aria-hidden="true"></i></button>
     <div class="hub-account-actions"><button class="hub-account" id="hub-account">Sign in</button><button class="hub-create-account" id="hub-create-account">Create account</button></div></div>`;
   document.body.prepend(nav);
-  const mobileDock=document.createElement('nav'); mobileDock.className='hub-mobile-dock'; mobileDock.setAttribute('aria-label','Quick navigation');
-  mobileDock.innerHTML=navigationItems.map(navButton).join('');
-  document.body.append(mobileDock);
-  const contextBar=document.createElement('div'); contextBar.className='hub-context-bar';
-  contextBar.innerHTML=`<div class="hub-location"><button class="hub-back" aria-label="Go back"><span aria-hidden="true">←</span><span class="back-label">Back</span></button>
-    <nav class="hub-breadcrumbs" aria-label="Breadcrumb"></nav>
-    <nav class="hub-mobile-location" aria-label="Current location"></nav></div>
-    <button class="hub-find-trigger" aria-label="Find anything" aria-haspopup="dialog">${navIcon('search')}<span>Find anything</span><kbd>Ctrl K</kbd></button>`;
-  nav.after(contextBar);
   const measureHeader=()=>document.documentElement.style.setProperty('--hub-header-height',nav.getBoundingClientRect().height+'px');
   if (typeof ResizeObserver!=='undefined') new ResizeObserver(measureHeader).observe(nav);
   window.addEventListener('resize',measureHeader);
   measureHeader();
   const finder=document.createElement('dialog'); finder.className='hub-dialog hub-finder'; finder.setAttribute('aria-label','Find anything');
-  finder.innerHTML=`<div class="finder-input-row">${navIcon('search')}<input type="search" aria-label="Search workspace" placeholder="Find a class, page, or tool…" autocomplete="off">
+  finder.innerHTML=`<div class="finder-input-row">${navIcon('search')}<input type="search" aria-label="Search workspace" placeholder="Search classes, assignments, notes…" autocomplete="off">
     <button class="finder-close" aria-label="Close search">Esc</button></div><div class="finder-results" role="listbox" aria-label="Quick find results"></div>
     <div class="finder-hint">↑ ↓ Navigate · Enter to open</div>`;
   document.body.append(finder);
@@ -210,7 +200,6 @@
     p.innerHTML = `<div class="hub-wrap" id="hub-${id}"></div>`; home.before(p);
   }
   const dialog = document.createElement('dialog'); dialog.className = 'hub-dialog'; dialog.id = 'hub-dialog'; document.body.append(dialog);
-  function closeMenu() {}
   let currentPanel=null, historyNavigating=false, courseOrigin='';
   function panelLabel(id) {
     return navigationItems.find(n=>n[0]===id)?.[1] ||
@@ -252,48 +241,8 @@
     } catch (_) {}
     currentPanel=id;
   }
-  function goBack() {
-    if (history.state?.depth>0) { history.back(); return; }
-    if (currentPanel==='learning-lesson' && activeCourseKey) { openCourse(activeCourseKey); return; }
-    const parent=({'course-detail':'workspace',catalog:'workspace','flashcard-set':'flashcards',
-      'class-portal':'workspace'})[currentPanel] || (tools.some(t=>t[0]===currentPanel)?'tools':null);
-    if (parent) go(parent); else if (currentPanel!=='home') go('home');
-  }
   function syncNavigation(id) {
-    const navId=['course-detail','learning-lesson','catalog','class-portal'].includes(id)?'workspace':
-      ['flashcard-set','flashcards','journal','settings'].includes(id) || (tools.some(t=>t[0]===id) && id!=='workspace')?'tools':id;
-    for (const root of [nav,mobileDock]) root.querySelectorAll('[data-go]').forEach(b=>{
-      b.classList.toggle('selected',b.dataset.go===navId);
-      if (b.dataset.go===navId) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
-    });
-    const item=navigationItems.find(n=>n[0]===navId) || ['tools','Study tools','','study'];
-    contextBar.dataset.section=item[0];
-    let detail='';
-    if (id==='catalog') detail='Course library';
-    if (id==='course-detail') detail=resolveCourse(activeCourseKey)?.name || 'Course';
-    if (id==='learning-lesson') detail='Lesson';
-    if (id==='flashcard-set') detail=currentFlashSet()?.title || 'Set';
-    if (id==='flashcards') detail='Flashcards';
-    if (id==='journal') detail='Notes';
-    if (id==='settings') detail='Customize';
-    if (id==='class-portal') detail='Class overview';
-    if (id!==navId && !detail) detail=tools.find(t=>t[0]===id)?.[1] || 'Study resource';
-    const mobileLocation=contextBar.querySelector('.hub-mobile-location');
-    const parent=id==='learning-lesson' && activeCourseKey?{course:true,label:resolveCourse(activeCourseKey)?.name || 'Course'}:
-      id==='course-detail'?{id:courseOrigin==='catalog'?'catalog':'workspace',label:courseOrigin==='catalog'?'Course library':'Classes'}:
-      id==='catalog'?{id:'workspace',label:'Classes'}:
-      ['flashcard-set','flashcards','journal','settings'].includes(id)?{id:'tools',label:'Study'}:
-      id==='class-portal'?{id:'workspace',label:'Classes'}:
-      tools.some(t=>t[0]===id)?{id:'tools',label:'Study'}:
-      id==='settings'?{id:'home',label:'Home'}:navId==='home'?null:{id:'home',label:'Home'};
-    const locationName=detail || item[1];
-    mobileLocation.innerHTML=`${parent?`<button ${parent.course?'data-context-course':`data-context-go="${parent.id}"`}>${escape(parent.label)}</button>`:'<span>Workspace</span>'}
-      <span class="mobile-location-current" aria-current="page" title="${escape(locationName)}">${escape(locationName)}</span>`;
-    const back=contextBar.querySelector('.hub-back');
-    back.hidden=id==='home' && !(history.state?.depth>0);
-    const backTarget=parent?.label || history.state?.previousLabel || 'previous page';
-    back.title='Back to '+backTarget;
-    back.querySelector('.back-label').textContent='Back to '+backTarget;
+    nav.dataset.panel=id;
   }
   function go(id) {
     window.showPanel(id);
@@ -309,7 +258,6 @@
     originalShow(id);
     recordRoute(id);
     syncNavigation(id);
-    closeMenu();
     if (id === 'home') renderHome();
     if (id === 'workspace') renderClasses();
     if (id === 'calendar') { renderCalendar(); syncCalendars(); }
@@ -326,14 +274,6 @@
       if (heading) { heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
     }
   };
-  nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-  mobileDock.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-  contextBar.addEventListener('click',e=>{
-    if (e.target.closest('.hub-back')) { goBack(); return; }
-    if (e.target.closest('[data-context-course]')) { openCourse(activeCourseKey); return; }
-    const b=e.target.closest('[data-context-go]'); if (b) go(b.dataset.contextGo);
-  });
-  document.addEventListener('keydown',e=>{ if (e.key==='Escape') closeMenu(); });
   function modal(title, content, submit) {
     dialog.innerHTML = `<form id="hub-form"><div class="hub-dialog-head"><h2>${escape(title)}</h2><button type="button" class="hub-secondary" id="hub-close">Close</button></div>${content}<p class="hub-error" id="hub-error" role="alert"></p><button class="hub-primary" type="submit">Save</button></form>`;
     $('hub-close').onclick = () => dialog.close();
@@ -1602,36 +1542,79 @@
   }
   function drawFinder() {
     const entries=navigationItems.map(([id,label,description])=>({label,description,icon:id,action:()=>go(id)}));
-    for (const c of state.classes || []) entries.push({label:c.name,description:'Your class',icon:'workspace',action:()=>openCourse('personal:'+c.id)});
-    for (const n of state.notebooks || []) entries.push({label:n.title,description:'Notebook',icon:'journal',action:()=>{selectNotebook(n.id);go('journal');}});
-    for (const s of flashSets()) entries.push({label:s.title,description:'Flashcard set',icon:'flashcards',action:()=>openFlashSet(s.id)});
+    for (const c of state.classes || []) {
+      const key=catalogMatch(c.name)?.id || 'personal:'+c.id;
+      entries.push({label:c.name,description:'Class',icon:'workspace',action:()=>openCourse(key)});
+      try {
+        const learning=learningContext(key);
+        for (const lesson of learning?.lessons || []) entries.push({label:lesson.title,description:c.name+' · Lesson',icon:'workspace',keywords:Array.isArray(lesson.prompts)?lesson.prompts.map(p=>typeof p==='string'?p:p.question || p.prompt || '').join(' '):'',action:()=>startLearning(key,lesson.id)});
+        for (const topic of learning?.course?courseTopics(learning.course,courseProfile(learning.course)):[]) entries.push({label:topic.name,description:c.name+' · Practice',icon:'tools',keywords:topic.tags,action:()=>openPractice(topic.name)});
+      } catch (_) {}
+    }
+    for (const n of state.notebooks || []) {
+      entries.push({label:n.title,description:'Notebook',icon:'journal',action:()=>{selectNotebook(n.id);go('journal');}});
+      for (const [pageIndex,page] of (n.pages || []).entries()) entries.push({
+        label:page.title || `Page ${pageIndex+1}`,description:n.title+' · Notes',icon:'journal',keywords:page.text,
+        action:()=>{state.notebookSelection={bookId:n.id,pageId:page.id};n.lastPageId=page.id;persistNotebook();go('journal');}
+      });
+    }
+    for (const s of flashSets()) {
+      entries.push({label:s.title,description:'Flashcard set',icon:'flashcards',action:()=>openFlashSet(s.id)});
+      for (const card of s.cards || []) entries.push({label:card.front,description:s.title+' · Flashcard',icon:'flashcards',keywords:card.back,action:()=>openFlashSet(s.id)});
+    }
+    for (const event of state.events || []) entries.push({
+      label:event.title,description:'Calendar · '+dateLabel(event.date)+(event.classId?' · '+className(event.classId):''),icon:'calendar',keywords:event.location+' '+event.description,
+      action:()=>{calendarDate=event.date;calendarView='agenda';showTasks=true;go('calendar');}
+    });
+    for (const task of state.tasks || []) entries.push({
+      label:task.title,description:'Due '+dateLabel(task.date)+(task.classId?' · '+className(task.classId):''),icon:'calendar',keywords:task.notes,
+      action:()=>{calendarDate=task.date;calendarView='agenda';showTasks=true;go('calendar');}
+    });
+    for (const source of state.calendarSources || []) entries.push({label:source.name,description:'Imported calendar',icon:'calendar',action:()=>go('calendar')});
+    if (typeof practiceTopics!=='undefined') for (const topic of practiceTopics) if (topic?.name) entries.push({
+      label:topic.name,description:topic.subject || 'Practice topic',icon:'tools',keywords:Array.isArray(topic.tags)?topic.tags.join(' '):String(topic.tags || ''),action:()=>openPractice(topic.name)
+    });
+    if (state.notes && !(state.notebooks || []).length) entries.push({label:'Scratch notes',description:'Notes',icon:'journal',keywords:state.notes,action:()=>go('notes')});
+    entries.push({label:'Customize dashboard',description:'Settings',icon:'settings',action:()=>go('settings')});
+    entries.push({label:email?'Account':'Sign in',description:'Account and workspace sync',icon:'settings',action:account});
     if (finderInput.value.trim()) for (const c of catalog) {
       if (!(state.classes || []).some(saved=>sameCourse(saved.name,c.name)))
         entries.push({label:c.name,description:'Course library · '+c.dept,icon:'workspace',action:()=>openCourse(c.id)});
     }
     for (const [id,label,description] of tools) if (!navigationItems.some(n=>n[0]===id))
-      entries.push({label,description,icon:'tools',action:()=>go(id)});
+      entries.push({label,description,keywords:id==='notes'?state.notes:'',icon:'tools',action:()=>go(id)});
+    const knownPages=new Set([...navigationItems.map(n=>n[0]),...tools.map(t=>t[0]),'classes','journal','flashcard-set','course-detail','learning-lesson','settings']);
+    for (const panel of document.querySelectorAll('.page-panel')) {
+      const id=panel.id.replace(/^panel-/,'');
+      if (!id || knownPages.has(id)) continue;
+      const heading=panel.querySelector('h1,.panel-hero-title,.panel-title,h2');
+      const label=heading?.textContent.trim() || id.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+      entries.push({label,description:'Workspace page',icon:'tools',action:()=>go(id)});
+    }
     const query=searchWords(finderInput.value);
     finderMatches=entries.map((entry,order)=>{
-      const title=searchWords(entry.label), all=searchWords(entry.label+' '+entry.description);
+      const title=searchWords(entry.label), all=searchWords(entry.label+' '+entry.description+' '+entry.keywords);
       const score=query.length?query.map(q=>Math.max(0,...all.map(w=>wordMatch(q,w)))).reduce((a,b)=>a && b?a+b:0,1):1;
       return {entry,order,score:score+(query.length && title.join(' ').startsWith(query.join(' '))?20:0)};
-    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.order-b.order).slice(0,14).map(x=>x.entry);
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.order-b.order).slice(0,query.length?20:8).map(x=>x.entry);
     finderResults.innerHTML=finderMatches.length?finderMatches.map((x,i)=>
       `<button type="button" role="option" id="finder-option-${i}" data-finder-index="${i}" tabindex="-1">${navIcon(x.icon)}<span><strong>${escape(x.label)}</strong><small>${escape(x.description)}</small></span><span class="finder-arrow" aria-hidden="true">↗</span></button>`).join(''):
-      '<p class="finder-empty">No matches yet. Try a class name or a tool.</p>';
+      '<p class="finder-empty">Nothing found. Try a class, assignment, page, or tool.</p>';
     chooseFinder(finderMatches.length?0:-1);
   }
   function openFinder() {
     if (finder.open || document.querySelector('dialog[open]')) return;
-    closeMenu(); finderInput.value=''; drawFinder(); finder.showModal();
+    finderInput.value=''; drawFinder(); nav.classList.add('finder-active'); finder.showModal();
+    finderTrigger.setAttribute('aria-expanded','true');
     finderInput.setAttribute('aria-expanded','true'); finderInput.focus();
   }
   function runFinder(index) {
     const match=finderMatches[index]; if (!match) return;
     finder.close(); match.action();
   }
-  contextBar.querySelector('.hub-find-trigger').onclick=openFinder;
+  const finderTrigger=nav.querySelector('.hub-find-trigger');
+  finderTrigger.setAttribute('aria-expanded','false');
+  finderTrigger.onclick=openFinder;
   finderInput.addEventListener('input',drawFinder);
   finderInput.addEventListener('keydown',e=>{
     if (['ArrowDown','ArrowUp'].includes(e.key) && finderMatches.length) {
@@ -1643,7 +1626,7 @@
     if (b) runFinder(Number(b.dataset.finderIndex));
     else if (e.target===finder || e.target.closest('.finder-close')) finder.close();
   });
-  finder.addEventListener('close',()=>{ finderInput.setAttribute('aria-expanded','false'); finderInput.removeAttribute('aria-activedescendant'); });
+  finder.addEventListener('close',()=>{ finderInput.setAttribute('aria-expanded','false'); finderTrigger.setAttribute('aria-expanded','false'); finderInput.removeAttribute('aria-activedescendant'); nav.classList.remove('finder-active'); });
   document.addEventListener('keydown',e=>{
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openFinder(); }
   });
