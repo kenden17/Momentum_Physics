@@ -2266,6 +2266,102 @@ html .finder-results[data-mode="quick"] button[aria-selected="true"] {
   html .finder-results[data-mode="quick"] button .nav-icon { width:39px; height:39px; padding:9px; }
   html .finder-results[data-mode="quick"] button small { font-size:.65rem; }
 }
+
+/* More breathing room throughout every workspace tab */
+html .hub-wrap:not(#hub-dashboard) { padding-top:clamp(52px,7vh,96px); padding-bottom:clamp(88px,10vh,140px); }
+html .hub-wrap:not(#hub-dashboard) > .hub-title-row { margin-bottom:clamp(38px,5vw,66px); }
+html .hub-wrap .hub-title-row p, html .learning-heading p { margin-top:14px; }
+html .hub-wrap .hub-grid, html .hub-wrap .hub-search-matches,
+html .hub-course-layout, html .learning-course-grid, html .flash-set-grid,
+html .study-shortcuts, html .hub-tool-grid { gap:clamp(16px,2.2vw,28px); }
+html .hub-wrap .hub-card { padding:clamp(27px,3.5vw,42px); }
+html .hub-wrap .hub-card-head { margin-bottom:26px; }
+html .hub-item { min-height:72px; padding:17px 0; gap:18px; }
+html .hub-actions { gap:14px; margin-top:22px; }
+html .hub-wrap .hub-tool { min-height:92px; padding:21px; }
+html .hub-tool-grid { margin-top:22px; }
+html .study-shortcut { min-height:96px; padding:22px; }
+html .learning-heading { margin:0 0 46px; padding-bottom:32px; }
+html .learning-summary { gap:12px; margin-bottom:34px; }
+html .learning-summary span { padding:10px 15px; }
+html .page-panel:not(#panel-home) .learning-spotlight { margin:34px 0 48px; padding:clamp(30px,4vw,52px); }
+html .learning-course-card, html .learning-path, html .learning-session-card { padding:clamp(28px,3.4vw,42px); }
+html .learning-course-card h2 { margin:22px 0 12px; }
+html .learning-course-card p { margin:12px 0 20px; }
+html .learning-card-actions, html .learning-card-manage { gap:12px 20px; margin-top:22px; }
+html .learning-support-heading { margin:60px 0 24px; padding-top:30px; }
+html .learning-lesson-list { margin-top:24px; }
+html .learning-lesson-row { min-height:76px; padding:19px 8px; }
+html .learning-lesson-row strong { margin-bottom:5px; }
+html .learning-question { margin:32px 0; }
+html .learning-answer { margin:24px 0; padding:22px; }
+html .cal-shell { gap:26px; }
+html .cal-toolbar { min-height:78px; padding:22px 26px; gap:16px; }
+html .cal-sidebar { padding:25px; gap:18px; }
+html .cal-agenda { padding:24px; gap:18px; }
+html .cal-agenda-day { padding:20px; border-radius:16px; }
+html .cal-agenda-heading { margin-bottom:14px; }
+html .cal-agenda-item { min-height:68px; margin-top:11px; padding:14px 16px; gap:16px; }
+html .cal-cell { min-height:clamp(104px,10vw,150px); padding:10px; }
+html .notebook-layout { gap:28px; }
+html .notebook-sidebar { padding:24px; }
+html .notebook-search { margin:14px 0 20px !important; }
+html .notebook-list { gap:8px; }
+html .notebook-choice { min-height:70px; padding:14px; }
+html .notebook-workspace { min-width:0; }
+html .notebook-toolbar { margin-bottom:24px; gap:20px; }
+html .notebook-book { margin:24px 0 30px; }
+html .notebook-sheet { padding:36px 34px 34px 74px; }
+html .notebook-writing { min-height:460px; }
+html .notebook-navigation { gap:13px; margin-top:20px; }
+html .notebook-status-row { margin-top:18px; padding:12px 2px; }
+html .flash-cards-section { margin-top:38px; }
+html .flash-set-grid { margin:28px 0 48px; }
+html .flash-set-card { min-height:220px; padding:30px; }
+html .flash-card-list { display:grid; gap:12px; margin-top:20px; }
+html .flash-flip-card, html .flash-learn-card { min-height:360px; padding:32px; }
+html .flash-study-options, html .flash-test-options { gap:14px; margin:24px 0; }
+html .settings-studio { padding:clamp(26px,4vw,44px); }
+html .settings-studio fieldset { margin:26px 0; padding:20px; }
+html .settings-choices { gap:14px; }
+html .settings-choice { min-height:72px; padding:16px; }
+@media (max-width:760px) {
+  html .hub-wrap:not(#hub-dashboard) { padding:38px 20px 88px; }
+  html .hub-wrap:not(#hub-dashboard) > .hub-title-row { margin-bottom:34px; }
+  html .hub-wrap .hub-card { padding:24px; }
+  html .learning-heading { margin-bottom:34px; }
+  html .learning-course-grid, html .flash-set-grid, html .hub-wrap .hub-grid,
+  html .hub-course-layout, html .hub-tool-grid { gap:16px; }
+  html .page-panel:not(#panel-home) .learning-spotlight { margin:22px 0 34px; padding:25px; }
+  html .cal-toolbar { padding:16px; }
+  html .cal-sidebar { padding:20px; }
+  html .cal-agenda { padding:16px; gap:14px; }
+  html .cal-agenda-day { padding:16px; }
+  html .cal-cell { min-height:78px; padding:5px; }
+  html .notebook-sidebar { padding:17px; }
+  html .notebook-sheet { padding:22px 18px 20px 46px; }
+  html .notebook-writing { min-height:400px; }
+  html .flash-set-card { min-height:180px; padding:24px; }
+  html .flash-flip-card, html .flash-learn-card { min-height:300px; padding:24px; }
+  html .settings-studio { padding:22px; }
+}
+/* Give the older utility panels the same relaxed rhythm */
+html .panel-hero { padding:clamp(28px,4vw,46px) clamp(22px,5vw,64px) clamp(22px,3vw,34px); }
+html .panel-hero-inner, html .panel-inner { width:min(100%,1200px); }
+html .panel-hero-title { font-size:clamp(1.7rem,3vw,2.25rem); letter-spacing:-.04em; }
+html .panel-hero-sub { margin-top:10px; line-height:1.55; }
+html .panel-inner { gap:clamp(22px,3vw,36px); padding:clamp(28px,4vw,48px) clamp(20px,4vw,46px) 88px; }
+html .panel-inner .card { gap:22px; padding:clamp(26px,3.4vw,40px); }
+html .classes-row, html .formula-tabs, html .phet-grid, html .proj-grid { gap:clamp(14px,2vw,24px); }
+html .gpa-rows, html .formula-list, html .todo-list { gap:14px; }
+html .formula-item { padding:20px 22px; }
+html .conv-fields { gap:20px; }
+@media (max-width:600px) {
+  html .panel-hero { padding:25px 20px 22px; }
+  html .panel-inner { gap:18px; padding:22px 16px 60px; }
+  html .panel-inner .card { gap:18px; padding:21px; }
+  html .formula-item { padding:17px; }
+}
 @media (min-width:1101px) {
   html #hub-dashboard .dashboard-hero, html #hub-dashboard .learning-spotlight {
     width:calc(100vw - 250px);
