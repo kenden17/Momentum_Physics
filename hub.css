@@ -1668,3 +1668,103 @@ html .hub-mobile-dock .nav-icon { width:20px; height:20px; }
   .study-shortcut { min-height:66px; padding:12px; }
   html .hub-mobile-dock button { min-height:55px; font-size:.68rem; }
 }
+
+/* Quiet materials, precise movement */
+html[data-theme="dark"] {
+  --hub-bg:#111210; --hub-surface:#1b1c19; --hub-ink:#f0eee8;
+  --hub-muted:#aaa99f; --hub-line:#353630; --hub-soft:#292a24;
+  --hero-start:#1c1d19; --hero-end:#1c1d19; --hero-line:#4c4739;
+}
+html[data-theme="light"] {
+  --hub-bg:#f3f1eb; --hub-surface:#fffefa; --hub-ink:#22231f;
+  --hub-muted:#696b63; --hub-line:#deddd5; --hub-soft:#eeece5;
+  --hero-start:#eae8e0; --hero-end:#eae8e0; --hero-line:#c9c4b7;
+}
+html[data-theme][data-hub-accent] { --hub-accent:#a88950; --hub-link:#ae925b; }
+html[data-theme="light"][data-hub-accent] { --hub-link:#806532; }
+html .hub-header {
+  background:var(--hub-bg); backdrop-filter:none; box-shadow:0 1px 0 var(--hub-line);
+}
+html .hub-brand-name {
+  font:650 .88rem/1 var(--font-body); letter-spacing:.16em; text-transform:uppercase;
+}
+html .hub-mark {
+  background:#9a7b43; color:#fffdf7; border:0; border-radius:8px; box-shadow:none;
+}
+html .hub-wrap h1 { font-size:clamp(2.2rem,4.4vw,3.65rem); line-height:1.02; }
+html .hub-wrap h1 em { color:inherit; }
+html .hub-dashboard-hero, html #hub-dashboard .dashboard-hero {
+  background:var(--hero-start); border-color:var(--hero-line); box-shadow:none;
+}
+html .hub-dashboard-hero::before { display:none; }
+html .hub-create-account, html .hub-primary {
+  color:#1e1d19; background:#c1a36b; border-color:#c1a36b; box-shadow:none;
+}
+html .hub-create-account:hover, html .hub-primary:hover { background:#d0b77f; border-color:#d0b77f; }
+html .hub-wrap .hub-card, html .hub-wrap .hub-card:hover,
+html .hub-wrap .hub-tool, html .hub-wrap .hub-catalog-card,
+html .study-shortcut, html .cal-main, html .cal-sidebar,
+html .notebook-sidebar, html .flash-set-card, html .learning-course-card,
+html .learning-session-card, html .learning-spotlight, html .learning-path {
+  background:var(--hub-surface); border-color:var(--hub-line); box-shadow:none;
+}
+html .study-shortcut { border-radius:12px; }
+html .study-shortcut > .nav-icon { color:var(--hub-link); border-color:var(--hub-line); }
+html .hub-wrap .hub-class-chip, html .hub-answer, html .hub-plan-list span,
+html .hub-desktop-nav button.selected, html .hub-mobile-dock button.selected {
+  background:var(--hub-soft); border-color:var(--hub-soft);
+}
+html .hub-progress-track span, html .learning-meter span { background:#b99a5e; }
+html .cal-toolbar { background:var(--hub-surface); }
+html .hub-dialog { background:var(--hub-surface); box-shadow:0 22px 60px #0005; }
+html .hub-desktop-nav button { position:relative; overflow:hidden; transition:color .22s ease,background-color .22s ease; }
+html .hub-desktop-nav button::before {
+  content:""; position:absolute; left:0; top:8px; bottom:8px; width:2px;
+  background:#b99a5e; transform:scaleY(0); transform-origin:center;
+  transition:transform .26s cubic-bezier(.2,.8,.2,1);
+}
+html .hub-desktop-nav button.selected::before { transform:scaleY(1); }
+html .hub-mobile-dock button { transition:color .2s ease,background-color .2s ease,transform .2s ease; }
+html .hub-mobile-dock button.selected .nav-icon { animation:nav-arrive .28s cubic-bezier(.2,.8,.2,1) both; }
+html .hub-wrap button, html .hub-header button, html .hub-dialog button {
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s ease,
+    border-color .2s ease,color .2s ease,box-shadow .22s ease;
+}
+html .hub-wrap button:active, html .hub-header button:active, html .hub-dialog button:active { transform:scale(.97); }
+html .hub-wrap .hub-card, html .hub-wrap .hub-tool, html .hub-wrap .hub-catalog-card,
+html .study-shortcut, html .learning-course-card {
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .2s ease,box-shadow .25s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  html .hub-wrap .hub-card:hover, html .hub-wrap .hub-tool:hover,
+  html .hub-wrap .hub-catalog-card:hover, html .study-shortcut:hover,
+  html .learning-course-card:hover {
+    transform:translateY(-3px); border-color:#aa925f; box-shadow:0 12px 28px #00000012;
+  }
+}
+html .page-panel.active { animation:premium-page-enter .42s cubic-bezier(.2,.8,.2,1) both; }
+html .page-panel.active .hub-card, html .page-panel.active .study-shortcut {
+  animation:premium-card-enter .42s cubic-bezier(.2,.8,.2,1) both;
+}
+html .page-panel.active .hub-card:nth-child(2), html .page-panel.active .study-shortcut:nth-child(2) { animation-delay:45ms; }
+html .page-panel.active .hub-card:nth-child(3), html .page-panel.active .study-shortcut:nth-child(3) { animation-delay:90ms; }
+@keyframes premium-page-enter {
+  from { opacity:.7; transform:translateY(9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes premium-card-enter {
+  from { opacity:.55; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes nav-arrive {
+  from { opacity:.5; transform:translateY(3px) scale(.86); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html .page-panel.active, html .page-panel.active .hub-card,
+  html .page-panel.active .study-shortcut, html .hub-mobile-dock button.selected .nav-icon {
+    animation:none !important;
+  }
+  html .hub-wrap button, html .hub-header button, html .hub-dialog button,
+  html .hub-wrap .hub-card, html .study-shortcut, html .learning-course-card { transition:none !important; }
+}
