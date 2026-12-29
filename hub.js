@@ -38,10 +38,8 @@
     ['todo','Original to-do list','Open the existing task tool'], ['notes','Scratch pad','Open the existing notes tool']
   ];
   const navigationItems=[
-    ['home','Dashboard','Home','workspace'],['workspace','Class learning','Courses','workspace'],
-    ['calendar','Calendar','Schedule and deadlines','workspace'],
-    ['journal','Notes','Notebooks and writing','study'],['flashcards','Flashcards','Sets and reviews','study'],
-    ['tools','Study tools','Practice and calculators','study'],['settings','Customize','Appearance and preferences','preferences']
+    ['home','Home','Dashboard','workspace'],['workspace','Classes','Your learning paths','workspace'],
+    ['calendar','Calendar','Classes and deadlines','workspace'],['tools','Study','Notes, flashcards, and tools','study']
   ];
   const navPaths={
     home:'<path d="m3 10 9-7 9 7v10H3z M9 20v-7h6v7"/>',
@@ -58,17 +56,12 @@
   const navButton=([id,label])=>`<button data-go="${id}">${navIcon(id)}<span>${label}</span></button>`;
   const nav = document.createElement('header');
   nav.className = 'hub-header';
-  nav.innerHTML = `<div class="hub-header-inner"><button class="hub-brand" data-go="home" aria-label="Momentum dashboard"><span class="hub-mark">M</span><span class="hub-brand-name">Momentum</span></button>
-    <nav class="hub-desktop-nav" aria-label="Workspace navigation">${[['workspace','Workspace'],['study','Study materials'],['preferences','Preferences']].map(([group,label])=>
-      `<div class="nav-group"><div class="nav-group-label">${label}</div>${navigationItems.filter(x=>x[3]===group).map(navButton).join('')}</div>`).join('')}</nav>
-    <div class="hub-account-actions"><button class="hub-account" id="hub-account">Sign in</button><button class="hub-create-account" id="hub-create-account">Create account</button></div><button class="hub-menu-toggle" id="hub-menu-toggle" aria-expanded="false" aria-controls="hub-menu">Menu</button></div>
-    <nav class="hub-menu" id="hub-menu" aria-label="More navigation" hidden>${navigationItems.map(navButton).join('')}</nav>`;
+  nav.innerHTML = `<div class="hub-header-inner"><button class="hub-brand" data-go="home" aria-label="Momentum home"><span class="hub-mark">M</span><span class="hub-brand-name">Momentum</span></button>
+    <nav class="hub-desktop-nav" aria-label="Main navigation">${navigationItems.map(navButton).join('')}</nav>
+    <div class="hub-account-actions"><button class="hub-account" id="hub-account">Sign in</button><button class="hub-create-account" id="hub-create-account">Create account</button></div></div>`;
   document.body.prepend(nav);
-  const moreMenu=nav.querySelector('#hub-menu');
-  document.body.append(moreMenu);
   const mobileDock=document.createElement('nav'); mobileDock.className='hub-mobile-dock'; mobileDock.setAttribute('aria-label','Quick navigation');
-  mobileDock.innerHTML=navigationItems.slice(0,3).map(navButton).join('')+
-    `<button id="hub-dock-more" aria-expanded="false" aria-controls="hub-menu">${navIcon('more')}<span>More</span></button>`;
+  mobileDock.innerHTML=navigationItems.map(navButton).join('');
   document.body.append(mobileDock);
   const contextBar=document.createElement('div'); contextBar.className='hub-context-bar';
   contextBar.innerHTML=`<div class="hub-location"><button class="hub-back" aria-label="Go back"><span aria-hidden="true">←</span><span class="back-label">Back</span></button>
@@ -217,17 +210,7 @@
     p.innerHTML = `<div class="hub-wrap" id="hub-${id}"></div>`; home.before(p);
   }
   const dialog = document.createElement('dialog'); dialog.className = 'hub-dialog'; dialog.id = 'hub-dialog'; document.body.append(dialog);
-  function closeMenu() {
-    $('hub-menu').hidden=true;
-    for (const id of ['hub-menu-toggle','hub-dock-more']) $(id).setAttribute('aria-expanded','false');
-  }
-  function toggleMenu() {
-    const open=$('hub-menu').hidden;
-    $('hub-menu').hidden=!open;
-    for (const id of ['hub-menu-toggle','hub-dock-more']) $(id).setAttribute('aria-expanded',String(open));
-  }
-  $('hub-menu-toggle').onclick=toggleMenu;
-  $('hub-dock-more').onclick=toggleMenu;
+  function closeMenu() {}
   let currentPanel=null, historyNavigating=false, courseOrigin='';
   function panelLabel(id) {
     return navigationItems.find(n=>n[0]===id)?.[1] ||
@@ -277,17 +260,12 @@
     if (parent) go(parent); else if (currentPanel!=='home') go('home');
   }
   function syncNavigation(id) {
-    const navId=id==='flashcard-set'?'flashcards':['course-detail','learning-lesson','catalog','class-portal'].includes(id)?'workspace':
-      tools.some(t=>t[0]===id) && !navigationItems.some(n=>n[0]===id)?'tools':id;
+    const navId=['course-detail','learning-lesson','catalog','class-portal'].includes(id)?'workspace':
+      ['flashcard-set','flashcards','journal','settings'].includes(id) || (tools.some(t=>t[0]===id) && id!=='workspace')?'tools':id;
     for (const root of [nav,mobileDock]) root.querySelectorAll('[data-go]').forEach(b=>{
       b.classList.toggle('selected',b.dataset.go===navId);
       if (b.dataset.go===navId) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
-    moreMenu.querySelectorAll('[data-go]').forEach(b=>{
-      b.classList.toggle('selected',b.dataset.go===navId);
-      if (b.dataset.go===navId) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
-    });
-    $('hub-dock-more').classList.toggle('selected',!['home','workspace','calendar'].includes(navId));
     const item=navigationItems.find(n=>n[0]===navId) || ['tools','Study tools','','study'];
     contextBar.dataset.section=item[0];
     let detail='';
@@ -295,26 +273,27 @@
     if (id==='course-detail') detail=resolveCourse(activeCourseKey)?.name || 'Course';
     if (id==='learning-lesson') detail='Lesson';
     if (id==='flashcard-set') detail=currentFlashSet()?.title || 'Set';
+    if (id==='flashcards') detail='Flashcards';
+    if (id==='journal') detail='Notes';
+    if (id==='settings') detail='Customize';
     if (id==='class-portal') detail='Class overview';
     if (id!==navId && !detail) detail=tools.find(t=>t[0]===id)?.[1] || 'Study resource';
-    const crumb=contextBar.querySelector('.hub-breadcrumbs');
-    const divider='<span class="crumb-separator" aria-hidden="true">/</span>';
-    const libraryParent=['course-detail','learning-lesson'].includes(id) && courseOrigin==='catalog'?
-      `<button data-context-go="catalog">Course library</button>${divider}`:'';
-    const courseParent=id==='learning-lesson' && activeCourseKey? `<button data-context-course>${escape(resolveCourse(activeCourseKey)?.name || 'Course path')}</button>${divider}`:'';
-    crumb.innerHTML=(navId==='home'?'':`<button data-context-go="home">Dashboard</button>${divider}`)+
-      (detail?`<button data-context-go="${item[0]}">${item[1]}</button>${divider}${libraryParent}${courseParent}<span aria-current="page">${escape(detail)}</span>`:
-      `<span class="crumb-current" aria-current="page">${navIcon(item[0])}${item[1]}</span>`);
     const mobileLocation=contextBar.querySelector('.hub-mobile-location');
-    const parent=id==='learning-lesson' && activeCourseKey?{course:true,label:resolveCourse(activeCourseKey)?.name || 'Course path'}:
-      libraryParent?{id:'catalog',label:'Course library'}:detail?{id:navId,label:item[1]}:
-      navId==='home'?null:{id:'home',label:'Dashboard'};
+    const parent=id==='learning-lesson' && activeCourseKey?{course:true,label:resolveCourse(activeCourseKey)?.name || 'Course'}:
+      id==='course-detail'?{id:courseOrigin==='catalog'?'catalog':'workspace',label:courseOrigin==='catalog'?'Course library':'Classes'}:
+      id==='catalog'?{id:'workspace',label:'Classes'}:
+      ['flashcard-set','flashcards','journal','settings'].includes(id)?{id:'tools',label:'Study'}:
+      id==='class-portal'?{id:'workspace',label:'Classes'}:
+      tools.some(t=>t[0]===id)?{id:'tools',label:'Study'}:
+      id==='settings'?{id:'home',label:'Home'}:navId==='home'?null:{id:'home',label:'Home'};
     const locationName=detail || item[1];
     mobileLocation.innerHTML=`${parent?`<button ${parent.course?'data-context-course':`data-context-go="${parent.id}"`}>${escape(parent.label)}</button>`:'<span>Workspace</span>'}
       <span class="mobile-location-current" aria-current="page" title="${escape(locationName)}">${escape(locationName)}</span>`;
     const back=contextBar.querySelector('.hub-back');
     back.hidden=id==='home' && !(history.state?.depth>0);
-    back.title=history.state?.previousLabel? 'Back to '+history.state.previousLabel:'Back to parent page';
+    const backTarget=parent?.label || history.state?.previousLabel || 'previous page';
+    back.title='Back to '+backTarget;
+    back.querySelector('.back-label').textContent='Back to '+backTarget;
   }
   function go(id) {
     window.showPanel(id);
@@ -348,14 +327,12 @@
     }
   };
   nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-  moreMenu.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
   mobileDock.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
   contextBar.addEventListener('click',e=>{
     if (e.target.closest('.hub-back')) { goBack(); return; }
     if (e.target.closest('[data-context-course]')) { openCourse(activeCourseKey); return; }
     const b=e.target.closest('[data-context-go]'); if (b) go(b.dataset.contextGo);
   });
-  document.addEventListener('click',e=>{ if (!$('hub-menu').hidden && !moreMenu.contains(e.target) && !nav.contains(e.target) && !mobileDock.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown',e=>{ if (e.key==='Escape') closeMenu(); });
   function modal(title, content, submit) {
     dialog.innerHTML = `<form id="hub-form"><div class="hub-dialog-head"><h2>${escape(title)}</h2><button type="button" class="hub-secondary" id="hub-close">Close</button></div>${content}<p class="hub-error" id="hub-error" role="alert"></p><button class="hub-primary" type="submit">Save</button></form>`;
@@ -1323,7 +1300,13 @@
       <div class="hub-actions">${missed.length?'<button class="hub-primary" data-flash-action="learn-missed">Learn missed cards</button>':''}<button class="hub-secondary" data-flash-action="overview">Done</button></div></div>`;
   }
   function renderTools() {
-    $('hub-tools').innerHTML = `<div class="hub-eyebrow">STUDY LIBRARY</div><h1>Tools</h1><p>Open your study resources and calculators.</p><label>Find a tool<input id="hub-tool-search" type="search" placeholder="Search tools"></label><div class="hub-tool-grid" id="hub-tool-results"></div>`;
+    $('hub-tools').innerHTML = `<div class="hub-eyebrow">STUDY SPACE</div><h1>Study</h1><p>Your notes, flashcards, and study tools in one place.</p>
+      <div class="study-shortcuts">
+        <button class="study-shortcut" data-go="journal">${navIcon('journal')}<span><strong>Notes</strong><small>Open your notebooks</small></span><span aria-hidden="true">→</span></button>
+        <button class="study-shortcut" data-go="flashcards">${navIcon('flashcards')}<span><strong>Flashcards</strong><small>Review and test yourself</small></span><span aria-hidden="true">→</span></button>
+        <button class="study-shortcut" data-go="catalog">${navIcon('workspace')}<span><strong>Course library</strong><small>Add a class or browse courses</small></span><span aria-hidden="true">→</span></button>
+      </div>
+      <label>Find a tool<input id="hub-tool-search" type="search" placeholder="Search practice, calculator, timer…"></label><div class="hub-tool-grid" id="hub-tool-results"></div>`;
     const draw = () => { const q = $('hub-tool-search').value.toLowerCase(); $('hub-tool-results').innerHTML = tools.filter(t=>t.join(' ').toLowerCase().includes(q)).map(([id,name,desc])=>`<button class="hub-tool" data-go="${id}"><strong>${name}</strong><small>${desc}</small></button>`).join('') || '<p class="hub-empty">No tools found.</p>'; };
     $('hub-tool-search').oninput = draw; draw();
   }
