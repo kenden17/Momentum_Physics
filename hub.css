@@ -1812,3 +1812,163 @@ html #hub-dashboard .hub-status-row:has(#hub-status:empty) { display:none; }
   html #hub-dashboard .learning-spotlight-progress span { font-size:.57rem; }
   html #hub-dashboard .dashboard-sections { gap:32px; margin-bottom:34px; }
 }
+
+/* Editorial color system: graphic, playful, and built for study */
+html[data-theme="dark"] {
+  --bg:#101116; --surface:#191b22; --surface2:#22252e; --border:#383a45;
+  --text:#f4f1e9; --muted:#afb1b8; --accent:#d8ff3e; --accent2:#9fca13;
+  --green:#83e4b2; --red:#ff705d; --blue:#70a1ff; --purple:#d48bff;
+  --hub-bg:#101116; --hub-surface:#191b22; --hub-ink:#f4f1e9; --hub-muted:#afb1b8;
+  --hub-line:#383a45; --hub-soft:#292c35; --hub-accent:#d8ff3e; --hub-link:#8db6ff;
+  --hero-start:#ff624d; --hero-end:#ff624d; --hero-line:#ff624d;
+  color-scheme:dark;
+}
+html[data-theme="light"] {
+  --bg:#f5f3ec; --surface:#fffefa; --surface2:#e9e7df; --border:#d9d6cc;
+  --text:#17191f; --muted:#62646a; --accent:#2448d8; --accent2:#1733aa;
+  --green:#167a54; --red:#d73f2d; --blue:#2448d8; --purple:#8435bd;
+  --hub-bg:#f5f3ec; --hub-surface:#fffefa; --hub-ink:#17191f; --hub-muted:#62646a;
+  --hub-line:#d9d6cc; --hub-soft:#e8e7e0; --hub-accent:#2448d8; --hub-link:#2448d8;
+  --hero-start:#2448d8; --hero-end:#2448d8; --hero-line:#2448d8;
+  color-scheme:light;
+}
+html[data-theme][data-hub-accent] { --hub-accent:#d8ff3e; --hub-link:#8db6ff; }
+html[data-theme="light"][data-hub-accent] { --hub-accent:#2448d8; --hub-link:#2448d8; }
+html body { background:var(--hub-bg); color:var(--hub-ink); }
+html .hub-header { background:var(--hub-bg); border-bottom:2px solid var(--hub-ink); box-shadow:none; }
+html .hub-header-inner { min-height:84px; }
+html .hub-brand-name { font:700 1.42rem/1 var(--font-display); letter-spacing:-.045em; text-transform:none; }
+html .hub-mark { width:39px; height:39px; border-radius:3px; background:#ff624d; color:#111116; font-weight:800; }
+html .hub-desktop-nav button, html .hub-menu button {
+  border-radius:2px; font:700 .96rem/1.2 var(--font-body); letter-spacing:.01em;
+}
+html .hub-desktop-nav button.selected, html .hub-menu button.selected {
+  color:var(--hub-ink); background:var(--hub-accent); border-color:var(--hub-accent);
+}
+html .hub-desktop-nav button::before { width:4px; background:#ff624d; }
+html .hub-account, html .hub-secondary { border-radius:3px; border-width:1.5px; }
+html .hub-create-account, html .hub-primary {
+  color:#101116; background:var(--hub-accent); border:2px solid var(--hub-accent);
+  border-radius:3px; box-shadow:none; font-weight:800 !important;
+}
+html[data-theme="light"] .hub-create-account, html[data-theme="light"] .hub-primary { color:#fff; }
+html .hub-create-account:hover, html .hub-primary:hover { filter:none; transform:translateY(-2px); }
+html .hub-wrap { max-width:1380px; padding:clamp(28px,4vw,62px) clamp(18px,4vw,58px) 72px; }
+html .hub-wrap h1 { font-size:clamp(2.7rem,6vw,5.4rem); letter-spacing:-.055em; }
+html .hub-wrap h2, html .hub-dialog h2 { font-size:clamp(1.45rem,2.1vw,2rem); letter-spacing:-.035em; }
+html .hub-eyebrow { color:var(--hub-accent); font-weight:850; letter-spacing:.16em; }
+html .hub-wrap .hub-card, html .hub-wrap .hub-card:hover,
+html .hub-wrap .hub-tool, html .hub-wrap .hub-catalog-card,
+html .study-shortcut, html .learning-course-card, html .learning-session-card,
+html .learning-spotlight, html .learning-path, html .cal-main, html .cal-sidebar,
+html .notebook-sidebar, html .flash-set-card {
+  color:var(--hub-ink); background:var(--hub-surface); border:1px solid var(--hub-line);
+  border-radius:5px; box-shadow:none;
+}
+html .hub-wrap .hub-card { border-top:4px solid var(--hub-accent); padding:24px; }
+html .hub-wrap .hub-card:nth-child(3n+2) { border-top-color:#ff624d; }
+html .hub-wrap .hub-card:nth-child(3n) { border-top-color:#6287ff; }
+html .hub-card-icon { border-radius:3px; background:var(--hub-accent); color:#111116; border:0; }
+html .hub-wrap .hub-tool, html .hub-wrap .hub-catalog-card,
+html .study-shortcut, html .learning-course-card { border-radius:4px; }
+html .hub-wrap .hub-tool:hover, html .hub-wrap .hub-catalog-card:hover,
+html .study-shortcut:hover, html .learning-course-card:hover {
+  border-color:var(--hub-ink); box-shadow:5px 5px 0 #ff624d; transform:translate(-2px,-2px);
+}
+html .hub-wrap .hub-class-chip { border-radius:2px; color:var(--hub-ink); background:var(--hub-accent); border:0; }
+html .hub-wrap label input, html .hub-wrap label textarea, html .hub-wrap label select,
+html .hub-dialog input, html .hub-dialog textarea, html .hub-dialog select,
+html .hub-search-area .sh-search-box {
+  border:1.5px solid var(--hub-ink); border-radius:3px; background:var(--hub-surface);
+}
+html .hub-dialog { border-radius:5px; border:2px solid var(--hub-ink); box-shadow:10px 10px 0 #ff624d; }
+html .hub-context-bar { border-color:var(--hub-line); background:var(--hub-bg); }
+html .hub-back { border-radius:3px; border-color:var(--hub-ink); }
+html .hub-mobile-dock { border-top:2px solid var(--hub-ink); background:var(--hub-bg); }
+html .hub-mobile-dock button { border-radius:2px; font-weight:750; }
+html .hub-mobile-dock button.selected { color:var(--hub-ink); background:var(--hub-accent); }
+html .hub-dashboard-hero, html #hub-dashboard .dashboard-hero {
+  position:relative; isolation:isolate; min-height:410px; overflow:hidden;
+  color:#111116; background:var(--hero-start); border:0; border-radius:0;
+}
+html[data-theme="light"] .hub-dashboard-hero, html[data-theme="light"] #hub-dashboard .dashboard-hero { color:#fff; }
+html #hub-dashboard .dashboard-hero { margin-bottom:76px; }
+html #hub-dashboard .dashboard-hero h1 { color:inherit; font-size:clamp(3.7rem,7vw,7rem); max-width:650px; }
+html #hub-dashboard .dashboard-hero h1 em { color:inherit; }
+html #hub-dashboard .dashboard-hero .hub-eyebrow { color:inherit; opacity:.78; }
+html #hub-dashboard .dashboard-hero .hub-primary {
+  color:#111116; background:#d8ff3e; border-color:#111116; box-shadow:4px 4px 0 #111116;
+}
+html[data-theme="light"] #hub-dashboard .dashboard-hero .hub-primary { color:#fff; background:#ff624d; border-color:#17191f; }
+html #hub-dashboard .dashboard-customize { color:inherit; font-weight:800 !important; }
+html #hub-dashboard .dashboard-art {
+  right:clamp(20px,7vw,100px); width:clamp(250px,31vw,410px); aspect-ratio:1;
+  border:3px solid #111116; border-radius:50%; background:#2448d8; opacity:1;
+  transform:translateY(-50%) rotate(-8deg); overflow:visible;
+  animation:art-orbit 14s ease-in-out infinite alternate;
+}
+html #hub-dashboard .dashboard-art svg { display:none; }
+html #hub-dashboard .dashboard-art .dial-caption { display:none; }
+html #hub-dashboard .dashboard-art::before, html #hub-dashboard .dashboard-art::after {
+  content:""; position:absolute; display:block; border:3px solid #111116;
+}
+html #hub-dashboard .dashboard-art::before {
+  width:72%; height:28%; top:18%; left:10%; background:#d8ff3e;
+  transform:rotate(-28deg); animation:art-swing 6s ease-in-out infinite alternate;
+}
+html #hub-dashboard .dashboard-art::after {
+  width:34%; aspect-ratio:1; right:3%; bottom:6%; border-radius:50%; background:#ff624d;
+  animation:art-bob 4s ease-in-out infinite alternate;
+}
+@keyframes art-orbit { to { transform:translateY(calc(-50% - 10px)) rotate(3deg); } }
+@keyframes art-swing { to { transform:rotate(-18deg) translateY(13px); } }
+@keyframes art-bob { to { transform:translateY(-12px) scale(1.06); } }
+html #hub-dashboard .learning-spotlight {
+  min-height:260px; padding:38px; margin-bottom:82px; border-radius:5px;
+  background:#2448d8; color:#fff; border:0;
+}
+html #hub-dashboard .learning-spotlight .hub-eyebrow { color:#d8ff3e; }
+html #hub-dashboard .learning-spotlight h2 { font-size:clamp(2.7rem,5vw,4.5rem); color:#fff; }
+html #hub-dashboard .learning-spotlight p { color:#e0e5ff; }
+html #hub-dashboard .learning-spotlight .hub-primary { color:#111116; background:#d8ff3e; border-color:#111116; }
+html #hub-dashboard .learning-spotlight-progress { background:#ff624d; color:#111116; border:2px solid #111116; }
+html #hub-dashboard .learning-spotlight-progress strong, html #hub-dashboard .learning-spotlight-progress span { color:#111116; }
+html #hub-dashboard .dashboard-section { border-top:3px solid var(--hub-ink); }
+html #hub-dashboard .dashboard-section:nth-child(2) { border-top-color:#ff624d; }
+html #hub-dashboard .dashboard-section:nth-child(3) { border-top-color:#2448d8; }
+html #hub-dashboard .dashboard-section-head h2 { font:700 clamp(1.6rem,2.4vw,2.4rem)/1 var(--font-body); }
+html #hub-dashboard .dashboard-row { border-bottom:1px solid var(--hub-line); }
+html #hub-dashboard .dashboard-date, html #hub-dashboard .dashboard-class-mark {
+  color:#111116; background:#d8ff3e; border:0; border-radius:2px;
+}
+html .learning-heading, html .cal-toolbar { border-bottom:2px solid var(--hub-ink); }
+html .learning-path, html .learning-session-card { border-top:4px solid #2448d8; }
+html .learning-lesson-row { border-radius:2px; }
+html .learning-lesson-row:hover { background:#d8ff3e; color:#111116; }
+html .cal-toolbar { background:var(--hub-surface); }
+html .cal-cell { border-radius:2px; }
+html .cal-cell.cal-selected, html .cal-cell.cal-today { background:#d8ff3e; color:#111116; border-color:#111116; }
+html .notebook-sidebar { border-radius:4px; }
+html .flash-set-card { border-top:4px solid #ff624d; }
+html .flash-learn-card, html .flash-card-face { border-radius:4px; }
+html .hub-wrap .hub-link { font-weight:800 !important; }
+html .hub-wrap button:focus-visible, html .hub-header button:focus-visible, html .hub-dialog button:focus-visible {
+  outline:3px solid #ff624d; outline-offset:4px;
+}
+@media (max-width:650px) {
+  html .hub-header-inner { min-height:62px; }
+  html .hub-brand-name { font-size:1.1rem; }
+  html #hub-dashboard .dashboard-hero { min-height:330px; margin-bottom:48px; padding:38px 22px; }
+  html #hub-dashboard .dashboard-hero h1 { max-width:calc(100% - 20px); font-size:clamp(3.1rem,13vw,5rem); }
+  html #hub-dashboard .dashboard-art { width:124px; right:-26px; opacity:.55; }
+  html #hub-dashboard .dashboard-actions { gap:8px; margin-top:26px; }
+  html #hub-dashboard .dashboard-customize { color:inherit; min-height:42px; }
+  html #hub-dashboard .learning-spotlight { min-height:230px; margin-bottom:48px; padding:24px; }
+  html #hub-dashboard .learning-spotlight h2 { font-size:2.5rem; }
+  html #hub-dashboard .learning-spotlight-progress { width:64px; height:64px; }
+  html .hub-wrap .hub-card { padding:18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html #hub-dashboard .dashboard-art, html #hub-dashboard .dashboard-art::before,
+  html #hub-dashboard .dashboard-art::after { animation:none !important; }
+}
