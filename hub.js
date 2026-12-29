@@ -25,8 +25,8 @@
     status('Saving…');
     saveChain = saveChain.catch(() => {}).then(async () => {
       await api('/api/state','PUT',snapshot); savedRevision = current;
-      if (current === revision) status('Saved to your account');
-    }).catch(() => { status('Could not save. Use Retry save.'); });
+      if (current === revision) { status('Saved to your account'); $('hub-retry')?.setAttribute('hidden',''); }
+    }).catch(() => { status('Could not save.'); $('hub-retry')?.removeAttribute('hidden'); });
   }
   const tools = [
     ['practice','Practice','Questions and topic practice'], ['formulas','Formulas','Quick reference'],
@@ -488,34 +488,27 @@
       </svg><span class="dial-caption">MOMENTUM <i></i> STUDY INSTRUMENT 01</span></div>`;
     const upcoming=state.events.filter(e=>visibleEvent(e) && (e.endDate || e.date)>=today())
       .sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')).slice(0,4);
-    const calendarSection=`<section class="dashboard-section"><div class="dashboard-section-head"><div><div class="hub-eyebrow">SCHEDULE</div><h2>School calendar</h2></div>
-      <button class="hub-link" data-go="calendar">Open calendar →</button></div>
+    const calendarSection=`<section class="dashboard-section"><div class="dashboard-section-head"><h2>Calendar</h2>
+      <button class="hub-link" data-go="calendar">View →</button></div>
       ${upcoming.length?`<div class="dashboard-list">${upcoming.map(e=>`<button class="dashboard-row" data-cal-event="${escape(e.id)}">
         <span class="dashboard-date"><strong>${asDate(e.date).getDate()}</strong><small>${escape(asDate(e.date).toLocaleDateString(undefined,{month:'short'}))}</small></span>
         <span class="dashboard-row-text"><strong>${escape(e.title)}</strong><small>${escape(e.time?clockLabel(e.time):'All day')} · ${escape(sourceName(e.sourceId))}</small></span><span class="dashboard-arrow">→</span></button>`).join('')}</div>`:
-        '<p class="dashboard-empty">Your upcoming events will appear here.</p><button class="hub-link" data-add="events">+ Add an event</button>'}</section>`;
-    const classSection=`<section class="dashboard-section"><div class="dashboard-section-head"><div><div class="hub-eyebrow">COURSES</div><h2>Your classes</h2></div>
-      <button class="hub-link" data-go="workspace">View classes →</button></div>
+        '<button class="hub-link" data-add="events">+ Add event</button>'}</section>`;
+    const classSection=`<section class="dashboard-section"><div class="dashboard-section-head"><h2>Classes</h2>
+      <button class="hub-link" data-go="workspace">View →</button></div>
       ${state.classes.length?`<div class="dashboard-list">${state.classes.map((c,i)=>`<button class="dashboard-row" data-personal-course="${escape(c.id)}">
-        <span class="dashboard-class-mark">${String(i+1).padStart(2,'0')}</span><span class="dashboard-row-text"><strong>${escape(courseDisplayName(c.name))}</strong><small>Course workspace</small></span><span class="dashboard-arrow">→</span></button>`).join('')}</div>`:
-        '<p class="dashboard-empty">Add a class to personalize your workspace.</p><button class="hub-link" data-add="class">+ Add a class</button>'}</section>`;
+        <span class="dashboard-class-mark">${String(i+1).padStart(2,'0')}</span><span class="dashboard-row-text"><strong>${escape(courseDisplayName(c.name))}</strong></span><span class="dashboard-arrow">→</span></button>`).join('')}</div>`:
+        '<button class="hub-link" data-add="class">+ Add class</button>'}</section>`;
     const sections={events:calendarSection,classes:classSection};
     const widgets=[...new Set(state.settings.widgets)].filter(w=>sections[w]);
-    const quick=[['flashcards','Flashcards','Learn and test','Notebook'],['journal','Notebooks','Write and organize','Notebook'],
-      ['calendar','Calendar','View your schedule','Calendar'],['tools','Study tools','Explore resources','Study tools']];
     $('hub-dashboard').innerHTML = `<div class="hub-dashboard-hero dashboard-hero">${artwork}
-      <div class="dashboard-hero-content"><div class="hub-eyebrow">STUDENT WORKSPACE · ${escape(asDate(today()).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))}</div>
-      <div class="hub-title-row"><div><h1>${state.settings.name?'Welcome, <em>'+escape(state.settings.name)+'</em>':'Your learning <em>hub</em>'}</h1>
-      <p>Explore class lessons, practice recall, and track your progress.</p>
-      <div class="dashboard-actions"><button class="hub-primary learning-hero-action" data-go="workspace">Open class learning →</button>
-      <button class="dashboard-customize" data-go="settings">Customize</button></div></div></div><div class="dashboard-search"></div></div></div>
+      <div class="dashboard-hero-content"><div class="hub-eyebrow">${escape(asDate(today()).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
+      <div class="hub-title-row"><div><h1>${state.settings.name?'Welcome, <em>'+escape(state.settings.name)+'</em>':'Welcome back'}</h1>
+      <div class="dashboard-actions"><button class="hub-primary learning-hero-action" data-go="workspace">Continue learning →</button>
+      <button class="dashboard-customize" data-go="settings">Edit</button></div></div></div><div class="dashboard-search"></div></div></div>
       ${learningSpotlight(true)}
       <div class="dashboard-sections">${widgets.map(w=>sections[w]).join('')}</div>
-      <section class="dashboard-quick"><div class="dashboard-section-head"><div><div class="hub-eyebrow">STUDY SPACE</div><h2>Quick access</h2></div></div>
-      <div class="dashboard-quick-links">${quick.map(([id,name,desc,icon])=>`<button class="dashboard-quick-link" data-go="${id}">
-        <span class="quick-icon">${navIcon(id)}</span>
-        <span><strong>${name}</strong><small>${desc}</small></span><span class="dashboard-arrow">→</span></button>`).join('')}</div></section>
-      <div class="hub-status-row"><span id="hub-status" role="status">${email?'Account workspace':'Local workspace'}</span><button class="hub-link" id="hub-retry">Retry save</button></div>`;
+      <div class="hub-status-row"><span id="hub-status" role="status"></span><button class="hub-link" id="hub-retry" aria-label="Retry save" title="Retry save" hidden>Retry</button></div>`;
     $('hub-dashboard').querySelector('.dashboard-search').append(searchArea);
     drawWorkspaceResults();
     $('hub-retry').onclick = save;
@@ -667,13 +660,13 @@
     }
     const lesson=x?.stats.next;
     return `<section class="learning-spotlight"><div class="learning-spotlight-art" aria-hidden="true">✦</div>
-      <div class="learning-spotlight-content"><div class="hub-eyebrow">CLASS LEARNING</div>
-      <h2>${x?escape(x.course.name):'Start a learning path'}</h2>
-      <p>${x?escape(lesson.title)+' · '+x.stats.completed+'/'+x.stats.total+' lessons reviewed':'Choose a class and work through focused lessons, recall practice, and review.'}</p>
-      <div class="learning-spotlight-actions">${x?`<button class="hub-primary" data-learn-course="${escape(x.key)}" data-learn-start="${escape(lesson.id)}">${x.stats.percent===100?'Review learning path':'Continue learning'} →</button>`:
-        (inStudio?'<button class="hub-primary" data-go="catalog">Browse course library →</button>':'<button class="hub-primary" data-go="workspace">Explore class learning →</button>')}
-      ${inStudio?'':'<button class="hub-link" data-go="workspace">Learning studio</button>'}</div></div>
-      ${x?`<div class="learning-spotlight-progress"><strong>${x.stats.percent}%</strong><span>Path progress</span></div>`:''}</section>`;
+      <div class="learning-spotlight-content"><div class="hub-eyebrow">UP NEXT</div>
+      <h2>${x?escape(x.course.name):'Choose a class'}</h2>
+      ${x?`<p>${escape(lesson.title)}</p>`:''}
+      <div class="learning-spotlight-actions">${x?`<button class="hub-primary" data-learn-course="${escape(x.key)}" data-learn-start="${escape(lesson.id)}">Continue →</button>`:
+        (inStudio?'<button class="hub-primary" data-go="catalog">Add a class →</button>':'<button class="hub-primary" data-go="workspace">Add a class →</button>')}
+      </div></div>
+      ${x?`<div class="learning-spotlight-progress"><strong>${x.stats.percent}%</strong><span>Complete</span></div>`:''}</section>`;
   }
   function learningPath(x) {
     const next=x.stats.next;

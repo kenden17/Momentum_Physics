@@ -1768,3 +1768,47 @@ html .page-panel.active .hub-card:nth-child(3), html .page-panel.active .study-s
   html .hub-wrap button, html .hub-header button, html .hub-dialog button,
   html .hub-wrap .hub-card, html .study-shortcut, html .learning-course-card { transition:none !important; }
 }
+
+/* Dashboard: fewer labels, more room */
+html #hub-dashboard .dashboard-hero {
+  min-height:360px; margin-bottom:64px; padding:clamp(38px,6vw,76px);
+}
+html #hub-dashboard .dashboard-hero-content { width:min(58%,700px); }
+html #hub-dashboard .dashboard-hero-content > .hub-eyebrow { margin-bottom:24px; letter-spacing:.13em; }
+html #hub-dashboard .dashboard-hero .hub-title-row { margin:0; }
+html #hub-dashboard .dashboard-hero h1 { max-width:620px; font-size:clamp(3.25rem,5.5vw,5rem); line-height:.98; }
+html #hub-dashboard .dashboard-actions { gap:18px; margin-top:34px; }
+html #hub-dashboard .dashboard-customize { position:static; min-height:46px; padding:10px 12px; border:0; background:transparent; }
+html #hub-dashboard .dashboard-hero .hub-primary { min-height:50px; padding:12px 19px; }
+html #hub-dashboard .learning-spotlight {
+  min-height:230px; margin:0 0 68px; padding:34px 38px;
+  background:var(--hub-surface); border:1px solid var(--hub-line); box-shadow:none;
+}
+html #hub-dashboard .learning-spotlight::before, html #hub-dashboard .learning-spotlight-art { display:none; }
+html #hub-dashboard .learning-spotlight h2 { font-size:clamp(2.2rem,4vw,3.2rem); }
+html #hub-dashboard .learning-spotlight p { margin:8px 0 0; }
+html #hub-dashboard .learning-spotlight-actions { margin-top:24px; }
+html #hub-dashboard .learning-spotlight-progress { width:88px; height:88px; background:var(--hub-bg); box-shadow:none; }
+html #hub-dashboard .dashboard-sections { gap:clamp(38px,7vw,92px); margin-bottom:48px; }
+html #hub-dashboard .dashboard-section, html #hub-dashboard .dashboard-quick {
+  border-top-color:var(--hub-line); padding-top:22px;
+}
+html #hub-dashboard .dashboard-section-head { align-items:center; margin-bottom:22px; }
+html #hub-dashboard .dashboard-section-head h2 { font:600 1.5rem/1.1 var(--font-body); letter-spacing:-.025em; }
+html #hub-dashboard .dashboard-row { min-height:65px; padding:14px 4px; }
+html #hub-dashboard .dashboard-row-text strong { font-weight:600; }
+html #hub-dashboard .dashboard-status-row:has(#hub-status:empty),
+html #hub-dashboard .hub-status-row:has(#hub-status:empty) { display:none; }
+@media (max-width:650px) {
+  html #hub-dashboard .dashboard-hero { min-height:285px; margin-bottom:38px; padding:32px 20px; }
+  html #hub-dashboard .dashboard-hero-content { width:100%; }
+  html #hub-dashboard .dashboard-hero-content > .hub-eyebrow { min-height:0; margin:0 0 28px; max-width:none; font-size:.68rem; }
+  html #hub-dashboard .dashboard-hero h1 { max-width:calc(100% - 45px); font-size:clamp(2.8rem,11vw,4.1rem); }
+  html #hub-dashboard .dashboard-actions { margin-top:30px; }
+  html #hub-dashboard .dashboard-customize { position:absolute; top:10px; right:10px; }
+  html #hub-dashboard .learning-spotlight { min-height:0; margin-bottom:42px; padding:22px; }
+  html #hub-dashboard .learning-spotlight-progress { width:64px; height:64px; }
+  html #hub-dashboard .learning-spotlight-progress strong { font-size:1.35rem; }
+  html #hub-dashboard .learning-spotlight-progress span { font-size:.57rem; }
+  html #hub-dashboard .dashboard-sections { gap:32px; margin-bottom:34px; }
+}
